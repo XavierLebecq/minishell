@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2024/12/05 15:08:19 by xlebecq          ###   ########.fr       */
+/*   Updated: 2024/12/05 15:13:19 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,4 +16,5 @@ int main(void)
 {
 	printf("TEST\n");
 	printf("AJOUT\n");
+	printf("changement\n");
 }
