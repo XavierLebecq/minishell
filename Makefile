@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2024/12/05 01:18:10 by xlebecq          ###   ########.fr        #
+#    Updated: 2024/12/05 01:22:21 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,7 +23,7 @@ HEADER_DIR = ./header/
 
 SRCS_DIR = ./srcs/
 
-OBJS_DIR = objs/
+OBJS_DIR = .objs/
 
 
 
