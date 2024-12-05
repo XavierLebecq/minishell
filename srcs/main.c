@@ -6,28 +6,15 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2024/12/05 23:07:49 by xlebecq          ###   ########.fr       */
+/*   Updated: 2024/12/05 23:08:57 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-// JE FAIS DES TEST
-
 int main(void)
 {
 	printf("TEST\n");
 }
+// JE FAIS DES TEST
