@@ -6,14 +6,13 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2024/12/05 23:11:48 by xlebecq          ###   ########.fr       */
+/*   Updated: 2024/12/05 23:24:13 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int main(void)
+int	main(void)
 {
-	printf("TEST\n");
+		char	*input;
 }
-// JE FAIS DES TEST
