@@ -6,36 +6,73 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2024/12/06 22:40:47 by xlebecq          ###   ########.fr        #
+#    Updated: 2024/12/07 00:33:17 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = minishell
 
+#==============================================================================#
+#                               CONFIGURATION                                  #
+#==============================================================================#
+
+NAME = minishell
 CC = cc
-# Added -MMD to automatically generate header dependency files (.d)
-CFLAGS = -Wall -Wextra -Werror -MMD -I$(HEADER_DIR)
+CFLAGS = -Wall -Wextra -Werror -MMD
 RM = rm -f
 
+
+# Directories
 HEADER_DIR = ./header/
 SRCS_DIR = ./srcs/
 OBJS_DIR = .objs/
+
+
+# Libraries
 LIBS = -lreadline
+
+CFLAGS += -I$(HEADER_DIR)
+
+
+#==============================================================================#
+#                               SOURCES & OBJS                                 #
+#==============================================================================#
+
 
 SRC_FILES = main.c \
 			display.c
+
 SRCS = $(addprefix $(SRCS_DIR), $(SRC_FILES))
 OBJS = $(addprefix $(OBJS_DIR), $(SRC_FILES:.c=.o))
 
+
+#==============================================================================#
+#                                  TARGETS                                     #
+#==============================================================================#
+
+
 all: $(NAME)
+
 
 $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LIBS) 
+
+
+#==============================================================================#
+#                             OBJECT COMPILATION                               #
+#==============================================================================#
+
+
 $(OBJS_DIR)%.o: $(SRCS_DIR)%.c | $(OBJS_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(OBJS_DIR):
 	mkdir -p $(OBJS_DIR)
+
+
+#==============================================================================#
+#                                 CLEANING                                     #
+#==============================================================================#
+
 
 clean:
 	$(RM) -r $(OBJS_DIR)
@@ -45,14 +82,38 @@ fclean: clean
 
 re: fclean all
 
+
+#==============================================================================#
+#                                 EXECUTION                                    #
+#==============================================================================#
+
+
 run: all
 	./$(NAME)
 
+
+#==============================================================================#
+#                                 DEBUGGING                                    #
+#==============================================================================#
+
+
 debug: $(NAME)
 	$(CC) $(CFLAGS) -g3 $(OBJS) -o $(NAME) $(LIBS)
-	valgrind --suppressions=./tests/readline_leaks_supp.txt --leak-check=full --show-leak-kinds=all ./$(NAME)
+	valgrind --suppressions=./tests/readline_leaks_supp.txt --leak-check=full \
+	--show-leak-kinds=all ./$(NAME)
 
-# Includes the generated dependency files to track changes in header files
+
+#==============================================================================#
+#                              DEPENDENCY FILES                                #
+#==============================================================================#
+
+
 -include $(OBJS:.o=.d)
+
+
+#==============================================================================#
+#                               PHONY TARGETS                                  #
+#==============================================================================#
+
 
 .PHONY: all clean fclean re run debug
