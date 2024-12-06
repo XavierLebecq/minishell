@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2024/12/06 17:50:58 by xlebecq          ###   ########.fr        #
+#    Updated: 2024/12/06 18:24:55 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,7 +14,7 @@ NAME = minishell
 
 CC = cc
 
-C_FLAGS = -Wall -Wextra -Werror -g3
+C_FLAGS = -Wall -Wextra -Werror
 
 RM = rm -f
 
@@ -37,9 +37,6 @@ INCLUDES = -I$(HEADER_DIR)
 
 LIBS = -lreadline
 
-VALGRIND_FLAGS = --suppressions=rlsupp.txt --leak-check=full --show-leak-kinds=all
-
-
 
 all: $(NAME)
 
@@ -60,7 +57,11 @@ fclean: clean
 
 re: fclean all
 
-valgrind: $(NAME)
-	valgrind $(VALGRIND_FLAGS) ./$(NAME)
+run: fclean all
+	./$(NAME)
 
-.PHONY: all clean fclean re valgrind
+debug: $(NAME)
+	$(CC) $(CFLAGS) -g3 $(OBJS) -o $(NAME) $(INCLUDES) $(LIBS)
+	valgrind --suppressions=./tests/readline_leaks_supp.txt --leak-check=full --show-leak-kinds=all ./$(NAME)
+
+.PHONY: all clean fclean re run exec
