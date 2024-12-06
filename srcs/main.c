@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2024/12/06 00:30:50 by xlebecq          ###   ########.fr       */
+/*   Updated: 2024/12/06 02:56:21 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,7 @@
 
 int	main(void)
 {
-		char	*input;
+		printf("minishell> ");
+		return (0);
 }
 
-
-
-TEST TEST

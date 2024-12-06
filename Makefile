@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2024/12/05 01:22:21 by xlebecq          ###   ########.fr        #
+#    Updated: 2024/12/06 02:55:15 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -40,7 +40,7 @@ INCLUDES = -I$(HEADER_DIR)
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CC) $(C_FLAGES) $(OBJS) -o $(NAME) $(INCLUDES)
+	$(CC) $(C_FLAGS) $(OBJS) -o $(NAME) $(INCLUDES)
 
 $(OBJS_DIR)%.o: $(SRCS_DIR)%.c | $(OBJS_DIR)
 	$(CC) $(C_FLAGS) -c $< -o $@ $(INCLUDES)
