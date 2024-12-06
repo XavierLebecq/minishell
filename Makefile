@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2024/12/06 18:24:55 by xlebecq          ###   ########.fr        #
+#    Updated: 2024/12/06 19:35:44 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,7 +14,7 @@ NAME = minishell
 
 CC = cc
 
-C_FLAGS = -Wall -Wextra -Werror
+C_FLAGS = -Wall -Wextra -Werror -MMD # Added -MMD to automatically generate header dependency files (.d)
 
 RM = rm -f
 
@@ -57,11 +57,13 @@ fclean: clean
 
 re: fclean all
 
-run: fclean all
+run: all
 	./$(NAME)
 
 debug: $(NAME)
 	$(CC) $(CFLAGS) -g3 $(OBJS) -o $(NAME) $(INCLUDES) $(LIBS)
 	valgrind --suppressions=./tests/readline_leaks_supp.txt --leak-check=full --show-leak-kinds=all ./$(NAME)
+
+-include $(OBJS:.o=.d) # Includes the generated dependency files to track changes in header files
 
 .PHONY: all clean fclean re run exec
