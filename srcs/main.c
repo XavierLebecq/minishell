@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2024/12/06 02:56:21 by xlebecq          ###   ########.fr       */
+/*   Updated: 2024/12/06 03:28:21 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 int	main(void)
 {
-		printf("minishell> ");
-		return (0);
+	ft_display_prompt();
+	return (0);
 }
-
