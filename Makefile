@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2024/12/06 03:26:18 by xlebecq          ###   ########.fr        #
+#    Updated: 2024/12/06 17:50:58 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -37,6 +37,8 @@ INCLUDES = -I$(HEADER_DIR)
 
 LIBS = -lreadline
 
+VALGRIND_FLAGS = --suppressions=rlsupp.txt --leak-check=full --show-leak-kinds=all
+
 
 
 all: $(NAME)
@@ -58,4 +60,7 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+valgrind: $(NAME)
+	valgrind $(VALGRIND_FLAGS) ./$(NAME)
+
+.PHONY: all clean fclean re valgrind

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 03:18:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2024/12/06 03:33:53 by xlebecq          ###   ########.fr       */
+/*   Updated: 2024/12/06 17:47:26 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,12 @@ int	ft_display_prompt(void)
 		if (!input)
 		{
 			printf("exit\n");
+			free(input);
 			break ;
 		}
-		if (*input)
-			add_history(input);
-		free(input);
+		//if (*input)
+		//	add_history(input);
+		//free(input);
 	}
 	return (0);
 }
