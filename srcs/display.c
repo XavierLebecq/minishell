@@ -6,11 +6,13 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 03:18:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2024/12/06 03:28:57 by xlebecq          ###   ########.fr       */
+/*   Updated: 2024/12/06 03:33:53 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+/* Displays the minishell prompt */
 
 int	ft_display_prompt(void)
 {
