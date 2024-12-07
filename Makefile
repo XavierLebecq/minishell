@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2024/12/07 01:18:04 by xlebecq          ###   ########.fr        #
+#    Updated: 2024/12/07 17:18:26 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -67,7 +67,6 @@ $(OBJS_DIR)%.o: $(SRCS_DIR)%.c | $(OBJS_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(OBJS_DIR):
-	mkdir -p $(OBJS_DIR)
 	mkdir -p $(OBJS_DIR)/execution $(OBJS_DIR)/parsing $(OBJS_DIR)/utils
 
 #==============================================================================#
@@ -98,11 +97,16 @@ run: all
 #==============================================================================#
 
 
-debug: $(NAME)
+valgrind: $(NAME)
 	$(CC) $(CFLAGS) -g3 $(OBJS) -o $(NAME) $(LIBS)
 	valgrind --suppressions=./tests/readline_leaks_supp.txt --leak-check=full \
-	--show-leak-kinds=all ./$(NAME)
+	--show-leak-kinds=all --track-fds=yes --track-origins=yes \
+	--trace-children=yes \
+	--num-callers=20 ./$(NAME)
 
+asan: $(NAME)
+	$(CC) $(CFLAGS) -g3 -fsanitize=address,leak,undefined $(OBJS) -o $(NAME) $(LIBS) 
+	./$(NAME)
 
 #==============================================================================#
 #                              DEPENDENCY FILES                                #
@@ -117,4 +121,4 @@ debug: $(NAME)
 #==============================================================================#
 
 
-.PHONY: all clean fclean re run debug
+.PHONY: all clean fclean re run valgrind asan
