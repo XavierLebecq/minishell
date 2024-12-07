@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2024/12/07 01:00:51 by xlebecq          ###   ########.fr       */
+/*   Updated: 2024/12/07 01:45:15 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,8 @@
 /*                            FUNCTION_PROTOTYPES                             */
 /*----------------------------------------------------------------------------*/
 
-int		ft_display_prompt(void);
+int		handle_prompt_iteration(const char *user);
+int		ft_prompt_loop();
 char	*ft_strjoin(char const *s1, char const *s2);
 int		ft_strlen(const char *str);
 

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/07 00:46:09 by xlebecq           #+#    #+#             */
-/*   Updated: 2024/12/07 01:08:16 by xlebecq          ###   ########.fr       */
+/*   Updated: 2024/12/07 01:29:15 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,6 @@ char	*ft_strjoin(char const *s1, char const *s2)
 		str[i] = s1[i];
 		i++;
 	}
-
 	j = 0;
 	while (s2[j])
 	{
@@ -45,8 +44,7 @@ int	ft_strlen(const char *str)
 	int	i;
 
 	i = 0;
-	while(str[i])
+	while (str[i])
 		i++;
 	return (i);
 }
-
