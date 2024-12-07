@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2024/12/07 00:33:17 by xlebecq          ###   ########.fr        #
+#    Updated: 2024/12/07 01:18:04 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,7 +39,8 @@ CFLAGS += -I$(HEADER_DIR)
 
 
 SRC_FILES = main.c \
-			display.c
+			execution/display.c \
+			utils/utils.c
 
 SRCS = $(addprefix $(SRCS_DIR), $(SRC_FILES))
 OBJS = $(addprefix $(OBJS_DIR), $(SRC_FILES:.c=.o))
@@ -67,7 +68,7 @@ $(OBJS_DIR)%.o: $(SRCS_DIR)%.c | $(OBJS_DIR)
 
 $(OBJS_DIR):
 	mkdir -p $(OBJS_DIR)
-
+	mkdir -p $(OBJS_DIR)/execution $(OBJS_DIR)/parsing $(OBJS_DIR)/utils
 
 #==============================================================================#
 #                                 CLEANING                                     #

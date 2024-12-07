@@ -1,35 +1,52 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   display.c                                          :+:      :+:    :+:   */
+/*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/06 03:18:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2024/12/06 17:47:26 by xlebecq          ###   ########.fr       */
+/*   Created: 2024/12/07 00:46:09 by xlebecq           #+#    #+#             */
+/*   Updated: 2024/12/07 01:08:16 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-/* Displays the minishell prompt */
-
-int	ft_display_prompt(void)
+char	*ft_strjoin(char const *s1, char const *s2)
 {
-	char	*input;
+	size_t	i;
+	size_t	j;
+	char	*str;
 
-	while (1)
+	if (!s1 || !s2)
+		return (NULL);
+	i = 0;
+	str = (char *)malloc((ft_strlen(s1) + ft_strlen(s2)) + 1);
+	if (!str)
+		return (NULL);
+	while (s1[i])
 	{
-		input = readline("minishell> ");
-		if (!input)
-		{
-			printf("exit\n");
-			free(input);
-			break ;
-		}
-		//if (*input)
-		//	add_history(input);
-		//free(input);
+		str[i] = s1[i];
+		i++;
 	}
-	return (0);
+
+	j = 0;
+	while (s2[j])
+	{
+		str[j + i] = s2[j];
+		j++;
+	}
+	str[i + j] = '\0';
+	return (str);
 }
+
+int	ft_strlen(const char *str)
+{
+	int	i;
+
+	i = 0;
+	while(str[i])
+		i++;
+	return (i);
+}
+
