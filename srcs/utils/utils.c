@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/07 00:46:09 by xlebecq           #+#    #+#             */
-/*   Updated: 2024/12/07 01:29:15 by xlebecq          ###   ########.fr       */
+/*   Updated: 2024/12/10 13:50:46 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,4 +47,10 @@ int	ft_strlen(const char *str)
 	while (str[i])
 		i++;
 	return (i);
+}
+
+void	ft_putstr_fd(char *str, int fd)
+{
+	if (str !- NULL)
+		write(fd, str, ft_strlen(str));
 }
