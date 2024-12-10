@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 03:18:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2024/12/07 01:48:00 by xlebecq          ###   ########.fr       */
+/*   Updated: 2024/12/10 13:09:43 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,5 +49,6 @@ int	ft_prompt_loop(void)
 		if(!handle_prompt_iteration(user))
 			break ;
 	}
+	rl_clear_history();
 	return (0);
 }
