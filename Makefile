@@ -6,8 +6,8 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2024/12/10 13:22:27 by xlebecq          ###   ########.fr        #
-#                                                                              #
+#    Updated: 2024/12/10 13:40:48 by xlebecq          ###   ########.fr        #
+#                        :wLwq                                                      #
 # **************************************************************************** #
 
 
@@ -64,8 +64,8 @@ $(NAME): $(OBJS)
 
 
 $(OBJS_DIR)%.o: $(SRCS_DIR)%.c
-	mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
+	mkdir -p $(dir $@) && echo -e "\033[32mCreating directory: $(dir $@)\033[0m"
+	$(CC) $(CFLAGS) -c $< -o $@ && echo -e "\033[32mCompiled $<\033[0m"
 
 #==============================================================================#
 #                                 CLEANING                                     #
@@ -73,9 +73,11 @@ $(OBJS_DIR)%.o: $(SRCS_DIR)%.c
 
 
 clean:
+	@echo "\033[32mCleaning up object files and directories...\033[0m"
 	$(RM) -r $(OBJS_DIR)
 
 fclean: clean
+	@echo "\033[32mRemoving executable file $(NAME)...\033[0m"
 	$(RM) $(NAME)
 
 re: fclean all
