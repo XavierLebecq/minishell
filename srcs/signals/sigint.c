@@ -3,12 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   sigint.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anstuder <anstuder@student.42.fr>          +#+  +:+       +#+        */
+/*   By: anstuder <anstuder@student42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/19 11:49:04 by anstuder          #+#    #+#             */
-/*   Updated: 2024/12/19 12:06:14 by anstuder         ###   ########.fr       */
+/*   Created: 2024/12/19 12:27:34 by anstuder          #+#    #+#             */
+/*   Updated: 2024/12/19 12:29:00 by anstuder         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
+volatile sig_atomic_t	g_signal_received = 0;
