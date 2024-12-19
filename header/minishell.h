@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2024/12/12 09:35:45 by xlebecq          ###   ########.fr       */
+/*   Updated: 2024/12/19 12:46:04 by anstuder         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 /*                                 INCLUDES                                   */
 /*----------------------------------------------------------------------------*/
 
+# include <signal.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <readline/readline.h>
