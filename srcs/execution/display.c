@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 03:18:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2024/12/10 13:49:32 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/05 22:30:05 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,13 +40,13 @@ int	handle_prompt_iteration(const char *user)
 
 int	ft_prompt_loop(void)
 {
-	const char *user = getenv("USER");
+	const char	*user = getenv("USER");
 
 	if (!user)
 		user = "unknow";
 	while (1)
 	{
-		if(!handle_prompt_iteration(user))
+		if (!handle_prompt_iteration(user))
 			break ;
 	}
 	rl_clear_history();
