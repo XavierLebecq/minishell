@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/07 00:46:09 by xlebecq           #+#    #+#             */
-/*   Updated: 2024/12/12 09:36:16 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/06 09:25:46 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,4 +53,14 @@ void	ft_putstr_fd(char *str, int fd)
 {
 	if (str != NULL)
 		write(fd, str, ft_strlen(str));
+}
+
+int	ft_strcmp(const char *s1, const char *s2)
+{
+	size_t	i;
+
+	i = 0;
+	while (s1[i] != '\0' && s1[i] == s2[i])
+		i++;
+	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 }
