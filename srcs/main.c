@@ -6,14 +6,16 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2024/12/07 01:45:08 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/06 08:47:24 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	main(void)
+int	main(int argc, char **argv, char **envp)
 {
-	ft_prompt_loop();
+	(void)argc;
+	(void)argv;
+	ft_prompt_loop(envp);
 	return (0);
 }

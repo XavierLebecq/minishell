@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/05 22:27:13 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/06 11:13:46 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@
 # include <readline/readline.h>
 # include <readline/history.h>
 # include <unistd.h>
+# include <fcntl.h>
+# include <sys/wait.h>
 
 /*----------------------------------------------------------------------------*/
 /*								   STRUCTURES                                 */
@@ -41,9 +43,11 @@ typedef struct s_command
 /*                            FUNCTION_PROTOTYPES                             */
 /*----------------------------------------------------------------------------*/
 
-int		handle_prompt_iteration(const char *user);
-int		ft_prompt_loop(void);
+int		handle_prompt_iteration(const char *user, char **envp);
+int		ft_prompt_loop(char **envp);
+int		execute_command(t_command *cmd, char **envp);
 char	*ft_strjoin(char const *s1, char const *s2);
 int		ft_strlen(const char *str);
+int		ft_strcmp(const char *s1, const char *s2);
 
 #endif
