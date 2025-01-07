@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/06 11:13:46 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/07 17:33:40 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,11 +43,18 @@ typedef struct s_command
 /*                            FUNCTION_PROTOTYPES                             */
 /*----------------------------------------------------------------------------*/
 
-int		handle_prompt_iteration(const char *user, char **envp);
-int		ft_prompt_loop(char **envp);
-int		execute_command(t_command *cmd, char **envp);
-char	*ft_strjoin(char const *s1, char const *s2);
-int		ft_strlen(const char *str);
-int		ft_strcmp(const char *s1, const char *s2);
+int			handle_prompt_iteration(const char *user, char **envp);
+int			ft_prompt_loop(char **envp);
+int			execute_command(t_command *cmd, char **envp);
+char		*ft_strjoin(char const *s1, char const *s2);
+int			ft_strlen(const char *str);
+int			ft_strcmp(const char *s1, const char *s2);
+int			handle_input_file(const char *input_file);
+int			handle_output_file(const char *output_file);
+void		execute_child_process(t_command *cmd, char **envp);
+int			wait_for_child(pid_t pid);
+t_command	init_ls_command(void);
+char		*ft_strdup(const char *s);
+void		free_command(t_command *cmd);
 
 #endif

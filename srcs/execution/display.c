@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 03:18:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/06 11:10:31 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/07 17:33:23 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,14 +20,6 @@ int	handle_prompt_iteration(const char *user, char **envp)
 	char		*input;
 	t_command	cmd;
 
-	char	*args[] = {"/bin/ls", "-l", NULL};
-
-	cmd.cmd_name = "/bin/ls";
-	cmd.args = args;
-	cmd.input_file = NULL;
-	cmd.output_file = NULL;
-	cmd.input_file = NULL;
-	cmd.pipe = 0;
 	prompt = ft_strjoin(user, "@minishell> ");
 	if (!prompt)
 	{
@@ -43,8 +35,10 @@ int	handle_prompt_iteration(const char *user, char **envp)
 	}
 	if (*input)
 		add_history(input);
+	cmd = init_ls_command();
 	if (ft_strcmp(input, "ls -l") == 0)
 		execute_command(&cmd, envp);
+	free_command(&cmd);
 	free(input);
 	return (1);
 }
@@ -62,4 +56,31 @@ int	ft_prompt_loop(char **envp)
 	}
 	rl_clear_history();
 	return (0);
+}
+
+t_command	init_ls_command(void)
+{
+	t_command	cmd;
+	char		**args;
+
+	args = malloc(3 * sizeof(char *));
+	args[0] = ft_strdup("/bin/ls");
+	args[1] = ft_strdup("-l");
+	args[2] = NULL;
+	cmd.cmd_name = args[0];
+	cmd.args = args;
+	cmd.input_file = NULL;
+	cmd.output_file = NULL;
+	cmd.pipe = 0;
+	return (cmd);
+}
+
+void	free_command(t_command *cmd)
+{
+	if (cmd->args)
+	{
+		free(cmd->args[0]);
+		free(cmd->args[1]);
+		free(cmd->args);
+	}
 }

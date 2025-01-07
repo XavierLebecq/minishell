@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/06 11:13:03 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/06 16:20:20 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,43 +15,85 @@
 int	execute_command(t_command *cmd, char **envp)
 {
 	pid_t	pid;
-	int		input_fd;
-	int		output_fd;
-	int		status;
 
-	if (cmd->input_file)
+	if (handle_input_file(cmd->input_file) == -1)
+		return (-1);
+	if (handle_output_file(cmd->output_file) == -1)
+		return (-1);
+	pid = fork();
+	if (pid == -1)
 	{
-		input_fd = open(cmd->input_file, O_RDONLY);
+		perror("fork");
+		return (-1);
+	}
+	else if (pid == 0)
+		execute_child_process(cmd, envp);
+	else
+		return (wait_for_child(pid));
+	return (0);
+}
+
+int	handle_input_file(const char *input_file)
+{
+	int	input_fd;
+
+	if (input_file)
+	{
+		input_fd = open(input_file, O_RDONLY);
 		if (input_fd < 0)
 		{
 			perror("open input_file");
 			return (-1);
 		}
-		dup2(input_fd, STDIN_FILENO);
-		close(input_fd);
-	}
-	if (cmd->output_file)
-	{
-		output_fd = open(cmd->output_file, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-		if (output_fd < 0)
+		if (dup2(input_fd, STDIN_FILENO) == -1)
 		{
-			perror("opening output_file");
+			perror("dup2 input_file");
+			close(input_fd);
 			return (-1);
 		}
-		dup2(output_fd, STDOUT_FILENO);
-		close(output_fd);
-	}
-	pid = fork();
-	if (pid == 0)
-	{
-		execve(cmd->cmd_name, cmd->args, envp);
-		perror("execve");
-		exit(EXIT_FAILURE);
-	}
-	else
-	{
-		if (waitpid(pid, &status, 0) == -1)
-			perror("waitpid");
+		close(input_fd);
 	}
 	return (0);
+}
+
+int	handle_output_file(const char *output_file)
+{
+	int	output_fd;
+
+	if (output_file)
+	{
+		output_fd = open(output_file, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+		if (output_fd < 0)
+		{
+			perror("open output_file");
+			return (-1);
+		}
+		if (dup2(output_fd, STDOUT_FILENO) == -1)
+		{
+			perror("dup2 output_file");
+			close(output_fd);
+			return (-1);
+		}
+		close(output_fd);
+	}
+	return (0);
+}
+
+void	execute_child_process(t_command *cmd, char **envp)
+{
+	execve(cmd->cmd_name, cmd->args, envp);
+	perror("execve");
+	exit(EXIT_FAILURE);
+}
+
+int	wait_for_child(pid_t pid)
+{
+	int	status;
+
+	if (waitpid(pid, &status, 0) == -1)
+	{
+		perror("waitpid");
+		return (-1);
+	}
+	return (status);
 }
