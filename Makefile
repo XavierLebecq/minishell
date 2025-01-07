@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/01/06 08:15:45 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/01/07 19:05:23 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -41,7 +41,9 @@ CFLAGS += -I$(HEADER_DIR)
 SRC_FILES = main.c \
 			execution/display.c \
 			execution/execute.c \
-			utils/utils.c
+			utils/utils.c \
+			builtins/pwd.c
+			
 
 SRCS = $(addprefix $(SRCS_DIR), $(SRC_FILES))
 OBJS = $(addprefix $(OBJS_DIR), $(SRC_FILES:.c=.o))

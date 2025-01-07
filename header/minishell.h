@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/07 17:33:40 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/07 19:02:17 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,5 +56,6 @@ int			wait_for_child(pid_t pid);
 t_command	init_ls_command(void);
 char		*ft_strdup(const char *s);
 void		free_command(t_command *cmd);
+void		pwd(void);
 
 #endif
