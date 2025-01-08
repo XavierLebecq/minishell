@@ -6,13 +6,28 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 03:18:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/07 17:33:23 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/08 09:26:55 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
 /* Displays the minishell prompt */
+
+int	ft_prompt_loop(char **envp)
+{
+	const char	*user = getenv("USER");
+
+	if (!user)
+		user = "unknow";
+	while (1)
+	{
+		if (!handle_prompt_iteration(user, envp))
+			break ;
+	}
+	rl_clear_history();
+	return (0);
+}
 
 int	handle_prompt_iteration(const char *user, char **envp)
 {
@@ -41,21 +56,6 @@ int	handle_prompt_iteration(const char *user, char **envp)
 	free_command(&cmd);
 	free(input);
 	return (1);
-}
-
-int	ft_prompt_loop(char **envp)
-{
-	const char	*user = getenv("USER");
-
-	if (!user)
-		user = "unknow";
-	while (1)
-	{
-		if (!handle_prompt_iteration(user, envp))
-			break ;
-	}
-	rl_clear_history();
-	return (0);
 }
 
 t_command	init_ls_command(void)

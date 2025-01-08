@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/01/07 19:05:23 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/01/08 10:04:32 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -42,6 +42,7 @@ SRC_FILES = main.c \
 			execution/display.c \
 			execution/execute.c \
 			utils/utils.c \
+			utils/utils2.c \
 			builtins/pwd.c
 			
 
