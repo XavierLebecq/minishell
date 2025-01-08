@@ -6,16 +6,15 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/08 10:03:47 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/08 10:06:33 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/08 10:11:11 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-
 int	ft_isdigit(int c)
 {
-	if (c >= '0' && c c <= '9')
+	if (c >= '0' && c <= '9')
 		return (1);
 	else
 		return (0);

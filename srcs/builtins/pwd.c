@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:16 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/08 09:08:54 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/08 10:16:58 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	pwd(void)
 {
-	char *cwd;
+	char	*cwd;
 
 	cwd = NULL;
 	cwd = getcwd(cwd, 0);

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/07 19:02:17 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/08 10:16:14 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,19 +43,34 @@ typedef struct s_command
 /*                            FUNCTION_PROTOTYPES                             */
 /*----------------------------------------------------------------------------*/
 
+// Prompt handling functions
 int			handle_prompt_iteration(const char *user, char **envp);
 int			ft_prompt_loop(char **envp);
+
+// Command execution functions
 int			execute_command(t_command *cmd, char **envp);
+void		execute_child_process(t_command *cmd, char **envp);
+int			wait_for_child(pid_t pid);
+
+// Utility functions
 char		*ft_strjoin(char const *s1, char const *s2);
 int			ft_strlen(const char *str);
 int			ft_strcmp(const char *s1, const char *s2);
+void		ft_putstr_fd(char *s, int fd);
+int			ft_isdigit(int c);
+char		*ft_strdup(const char *s);
+
+// File handling functions
 int			handle_input_file(const char *input_file);
 int			handle_output_file(const char *output_file);
-void		execute_child_process(t_command *cmd, char **envp);
-int			wait_for_child(pid_t pid);
-t_command	init_ls_command(void);
-char		*ft_strdup(const char *s);
-void		free_command(t_command *cmd);
+
+// Built-in command functions
 void		pwd(void);
+
+// Initialization functions
+t_command	init_ls_command(void);
+
+// Cleanup functions
+void		free_command(t_command *cmd);
 
 #endif
