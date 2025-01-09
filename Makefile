@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/01/08 10:04:32 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/01/09 08:58:38 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -59,7 +59,9 @@ all: $(NAME)
 
 
 $(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LIBS) 
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LIBS)
+	@echo "\33[32mSuccessfully created executable: $(NAME).\033[0m"
+	@printf "\n"
 
 
 #==============================================================================#
@@ -68,8 +70,12 @@ $(NAME): $(OBJS)
 
 
 $(OBJS_DIR)%.o: $(SRCS_DIR)%.c
-	mkdir -p $(dir $@) && echo -e "\033[32mCreating directory: $(dir $@)\033[0m"
-	$(CC) $(CFLAGS) -c $< -o $@ && echo -e "\033[32mCompiled $<\033[0m"
+	mkdir -p $(dir $@)
+	@echo "\033[32mCreating directory: $(dir $@)\033[0m"	
+	@printf "\n"
+	$(CC) $(CFLAGS) -c $< -o $@
+	@echo "\033[32mCompiled $<\033[0m"
+	@printf "\n"
 
 #==============================================================================#
 #                                 CLEANING                                     #
@@ -77,12 +83,14 @@ $(OBJS_DIR)%.o: $(SRCS_DIR)%.c
 
 
 clean:
-	@echo "\033[32mCleaning up object files and directories...\033[0m"
 	$(RM) -r $(OBJS_DIR)
+	@echo "\033[32mCleaning up object files and directories...\033[0m"
+	@printf "\n"
 
 fclean: clean
-	@echo "\033[32mRemoving executable file $(NAME)...\033[0m"
 	$(RM) $(NAME)
+	@echo "\033[32mRemoving executable file $(NAME)...\033[0m"
+	@printf "\n"
 
 re: fclean all
 
