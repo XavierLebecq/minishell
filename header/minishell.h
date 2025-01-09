@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/08 10:16:14 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/09 09:46:16 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,8 @@ int			ft_strcmp(const char *s1, const char *s2);
 void		ft_putstr_fd(char *s, int fd);
 int			ft_isdigit(int c);
 char		*ft_strdup(const char *s);
+int			is_numeric(const char *str);
+long long	ft_atoll(const char *str);
 
 // File handling functions
 int			handle_input_file(const char *input_file);
@@ -73,4 +75,4 @@ t_command	init_ls_command(void);
 // Cleanup functions
 void		free_command(t_command *cmd);
 
-#endif
+#endif /* MINISHELL_H */
