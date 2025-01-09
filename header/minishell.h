@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/09 09:46:16 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/09 10:49:38 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@
 # include <unistd.h>
 # include <fcntl.h>
 # include <sys/wait.h>
+# include <limits.h>
 
 /*----------------------------------------------------------------------------*/
 /*								   STRUCTURES                                 */
@@ -68,9 +69,11 @@ int			handle_output_file(const char *output_file);
 
 // Built-in command functions
 void		pwd(void);
+void		ft_exit(t_command *cmd);
 
 // Initialization functions
 t_command	init_ls_command(void);
+t_command	init_exit_command(void);
 
 // Cleanup functions
 void		free_command(t_command *cmd);
