@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 03:18:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/09 10:23:23 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/09 14:02:25 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ int	handle_prompt_iteration(const char *user, char **envp)
 		execute_command(&cmd, envp);
 		free_command(&cmd);
 	}
-	if (ft_strcmp(input, "exit 42") == 0)
+	if (ft_strcmp(input, "exit") == 0)
 	{
 		cmd = init_exit_command();
 		ft_exit(&cmd);
@@ -71,7 +71,7 @@ t_command	init_ls_command(void)
 	t_command	cmd;
 	char		**args;
 
-	args = malloc(3 * sizeof(char *));
+args = malloc(3 * sizeof(char *));
 	args[0] = ft_strdup("/bin/ls");
 	args[1] = ft_strdup("-l");
 	args[2] = NULL;
@@ -90,7 +90,7 @@ t_command	init_exit_command(void)
 
 	args = malloc(3 * sizeof(char *));
 	args[0] = ft_strdup("exit");
-	args[1] = ft_strdup("42");
+	args[1] = NULL;
 	args[2] = NULL;
 	cmd.cmd_name = args[0];
 	cmd.args = args;

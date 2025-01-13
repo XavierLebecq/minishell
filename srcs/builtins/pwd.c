@@ -6,14 +6,15 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:16 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/08 10:16:58 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/09 18:34:20 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	pwd(void)
+void	ft_pwd(t_command *cmd)
 {
+	(void)cmd;
 	char	*cwd;
 
 	cwd = NULL;

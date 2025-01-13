@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/09 10:49:38 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/09 18:37:15 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,12 @@ typedef struct s_command
 	int		pipe;
 }	t_command;
 
+typedef struct	s_builtin
+{
+	char	*name;
+	void	(*func)(t_command *cmd);
+}	t_builtin;
+
 /*----------------------------------------------------------------------------*/
 /*                            FUNCTION_PROTOTYPES                             */
 /*----------------------------------------------------------------------------*/
@@ -68,8 +74,9 @@ int			handle_input_file(const char *input_file);
 int			handle_output_file(const char *output_file);
 
 // Built-in command functions
-void		pwd(void);
+void		ft_pwd(t_command *cmd);
 void		ft_exit(t_command *cmd);
+void		ft_echo(t_command *cmd);
 
 // Initialization functions
 t_command	init_ls_command(void);

@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/01/09 10:51:50 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/01/09 18:37:54 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -44,7 +44,9 @@ SRC_FILES = main.c \
 			utils/utils.c \
 			utils/utils2.c \
 			builtins/pwd.c \
-			builtins/exit.c
+			builtins/echo.c \
+			builtins/exit.c \
+			builtins/builtins.c
 			
 
 SRCS = $(addprefix $(SRCS_DIR), $(SRC_FILES))
