@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 03:18:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/13 16:32:51 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/14 16:26:19 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,9 @@
 
 int	ft_prompt_loop(t_env *env_list)
 {
-	const char	*user = getenv("USER");
+	const char	*user;
 
+	user = get_env_value(env_list, "USER");
 	if (!user)
 		user = "unknow";
 	while (1)
