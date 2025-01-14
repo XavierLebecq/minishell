@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/13 16:39:21 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/14 14:35:49 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,10 @@ int	handle_output_file(const char *output_file)
 
 void	execute_child_process(t_command *cmd, t_env *env_list)
 {
-	execve(cmd->cmd_name, cmd->args, env_list);
+	char **convert_env_list;
+
+	convert_env_list = convert_env_list_to_array(env_list);
+	execve(cmd->cmd_name, cmd->args, convert_env_list);
 	perror("execve");
 	exit(EXIT_FAILURE);
 }

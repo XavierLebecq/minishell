@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 16:47:33 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/13 16:50:59 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/14 14:32:03 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,5 +35,19 @@ char	**convert_env_list_to_array(t_env *env_list)
 	{
 		env_array[i] = malloc(ft_strlen(tmp->key) + ft_strlen(tmp->value) + 2);
 		if (!env_array[i])
+		{
+			while (i > 0)
+				free(env_array[--i]);
+			free(env_array);
 			return (NULL);
+		}
+		ft_strlcpy(env_array[i], tmp->key, ft_strlen(tmp->key) + 1);
+		ft_strlcat(env_array[i], "=", ft_strlen(tmp->key) + 2);
+		ft_strlcat(env_array[i], tmp->value, ft_strlen(tmp->key) + ft_strlen(tmp->value) + 2);
+		i++;
+		tmp = tmp->next;
+	}
+	env_array[i] = NULL;
+	return (env_array);
+}
 	
