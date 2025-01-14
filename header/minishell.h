@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/13 11:07:23 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/13 16:36:52 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,13 +57,22 @@ typedef struct	s_builtin
 /*                            FUNCTION_PROTOTYPES                             */
 /*----------------------------------------------------------------------------*/
 
+// Environment list functions
+
+t_env	*env_new_node(const char *key, const char *value);
+char	*get_key(const char *env_str);
+char	*get_value(const char *env_str);
+void	end_add_back(t_env **lst, t_env *new_node);
+t_env	*env_init_list(char **envp);
+void	print_env_list(t_env *env_list);
+
 // Prompt handling functions
-int			handle_prompt_iteration(const char *user, char **envp);
-int			ft_prompt_loop(char **envp);
+int			handle_prompt_iteration(const char *user, t_env *env_list);
+int			ft_prompt_loop(t_env *env_list);
 
 // Command execution functions
-int			execute_command(t_command *cmd, char **envp);
-void		execute_child_process(t_command *cmd, char **envp);
+int			execute_command(t_command *cmd, t_env *env_list);
+void		execute_child_process(t_command *cmd, t_env *list);
 int			wait_for_child(pid_t pid);
 
 // Utility functions
@@ -75,6 +84,9 @@ int			ft_isdigit(int c);
 char		*ft_strdup(const char *s);
 int			is_numeric(const char *str);
 long long	ft_atoll(const char *str);
+char		*ft_strchr(const char *s, int c);
+char		*ft_strncpy(char *dest, const char *src, size_t n);
+
 
 // File handling functions
 int			handle_input_file(const char *input_file);

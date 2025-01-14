@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/07 19:09:10 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/13 16:28:41 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,11 @@
 
 int	main(int argc, char **argv, char **envp)
 {
+	t_env	*env_list;
 	(void)argc;
 	(void)argv;
-	ft_prompt_loop(envp);
+
+	env_list = env_init_list(envp);
+	ft_prompt_loop(env_list);
 	return (0);
 }

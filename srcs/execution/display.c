@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 03:18:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/13 09:08:49 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/13 16:32:51 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 /* Displays the minishell prompt */
 
-int	ft_prompt_loop(char **envp)
+int	ft_prompt_loop(t_env *env_list)
 {
 	const char	*user = getenv("USER");
 
@@ -22,14 +22,14 @@ int	ft_prompt_loop(char **envp)
 		user = "unknow";
 	while (1)
 	{
-		if (!handle_prompt_iteration(user, envp))
+		if (!handle_prompt_iteration(user, env_list))
 			break ;
 	}
 	rl_clear_history();
 	return (0);
 }
 
-int	handle_prompt_iteration(const char *user, char **envp)
+int	handle_prompt_iteration(const char *user, t_env *env_list)
 {
 	char		*prompt;
 	char		*input;
@@ -52,7 +52,7 @@ int	handle_prompt_iteration(const char *user, char **envp)
 		add_history(input);
 	cmd = init_ls_command();
 	if (ft_strcmp(input, "ls -l") == 0)
-		execute_command(&cmd, envp);
+		execute_command(&cmd, env_list);
 	free_command(&cmd);
 	free(input);
 	return (1);

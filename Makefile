@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/01/09 18:37:54 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/01/13 16:47:03 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,6 +39,8 @@ CFLAGS += -I$(HEADER_DIR)
 
 
 SRC_FILES = main.c \
+			env_list/env_list.c \
+			env_list/env_conversion.c \
 			execution/display.c \
 			execution/execute.c \
 			utils/utils.c \

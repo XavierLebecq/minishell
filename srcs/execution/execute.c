@@ -6,13 +6,13 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/13 10:07:16 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/13 16:39:21 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	execute_command(t_command *cmd, char **envp)
+int	execute_command(t_command *cmd, t_env *env_list)
 {
 	pid_t	pid;
 
@@ -27,7 +27,7 @@ int	execute_command(t_command *cmd, char **envp)
 		return (-1);
 	}
 	else if (pid == 0)
-		execute_child_process(cmd, envp);
+		execute_child_process(cmd, env_list);
 	else
 		return (wait_for_child(pid));
 	return (0);
@@ -79,9 +79,9 @@ int	handle_output_file(const char *output_file)
 	return (0);
 }
 
-void	execute_child_process(t_command *cmd, char **envp)
+void	execute_child_process(t_command *cmd, t_env *env_list)
 {
-	execve(cmd->cmd_name, cmd->args, envp);
+	execve(cmd->cmd_name, cmd->args, env_list);
 	perror("execve");
 	exit(EXIT_FAILURE);
 }
