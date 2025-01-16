@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 11:11:38 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/13 16:19:05 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/16 10:34:50 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,6 +96,13 @@ t_env	*env_init_list(char **envp)
 		key = get_key(envp[i]);
 		value = get_value(envp[i]);
 		new_node = env_new_node(key, value);
+		if (!new_node)
+		{
+			free(key);
+			free(value);
+			free_env_list(&env_list);
+			return (NULL);
+		}
 		free(key);
 		free(value);
 		if (!new_node)
@@ -104,14 +111,4 @@ t_env	*env_init_list(char **envp)
 		i++;
 	}
 	return (env_list);
-}
-
-// fonction test
-void	print_env_list(t_env *env_list)
-{
-	while (env_list)
-	{
-		printf("key: %s\nvalue: %s\n\n", env_list->key, env_list->value);
-		env_list = env_list->next;
-	}
 }
