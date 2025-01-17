@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:08:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/09 18:40:28 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/16 19:15:04 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,9 @@ int	has_only_n_flag(const char *arg)
 	if (!arg || arg[0] != '-' || arg[1] != 'n')
 		return (0);
 	i = 1;
-	while(arg[++i])
+	while (arg[++i])
 	{
-		if(arg[i] != 'n')
+		if (arg[i] != 'n')
 			return (0);
 	}
 	return (1);

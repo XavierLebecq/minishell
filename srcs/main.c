@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/16 10:28:25 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/16 19:28:04 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,9 @@
 int	main(int argc, char **argv, char **envp)
 {
 	t_env	*env_list;
+
 	(void)argc;
 	(void)argv;
-
 	env_list = env_init_list(envp);
 	ft_prompt_loop(env_list);
 	free_env_list(&env_list);

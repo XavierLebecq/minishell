@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/16 10:32:46 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/17 10:48:38 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@
 /*								   STRUCTURES                                 */
 /*----------------------------------------------------------------------------*/
 
-typedef struct	s_env
+typedef struct s_env
 {
 	char			*key;
 	char			*value;
@@ -47,7 +47,7 @@ typedef struct s_command
 	int		pipe;
 }	t_command;
 
-typedef struct	s_builtin
+typedef struct s_builtin
 {
 	char	*name;
 	void	(*func)(t_command *cmd);
@@ -59,15 +59,15 @@ typedef struct	s_builtin
 
 // Environment list functions
 
-t_env	*env_new_node(const char *key, const char *value);
-char	*get_key(const char *env_str);
-char	*get_value(const char *env_str);
-void	env_add_back(t_env **lst, t_env *new_node);
-t_env	*env_init_list(char **envp);
-void	print_env_list(t_env *env_list);
-char	**convert_env_list_to_array(t_env *env_list);
-char	*get_env_value(t_env *env_list, const char *key);
-void	free_env_list(t_env **env);
+t_env		*env_new_node(const char *key, const char *value);
+char		*get_key(const char *env_str);
+char		*get_value(const char *env_str);
+void		env_add_back(t_env **lst, t_env *new_node);
+t_env		*env_init_list(char **envp);
+t_env		*create_env_node(char *env_str);
+char		**convert_env_list_to_array(t_env *env_list);
+char		*get_env_value(t_env *env_list, const char *key);
+void		free_env_list(t_env **env);
 
 // Prompt handling functions
 int			handle_prompt_iteration(const char *user, t_env *env_list);
@@ -100,6 +100,7 @@ int			handle_output_file(const char *output_file);
 void		ft_pwd(t_command *cmd);
 void		ft_exit(t_command *cmd);
 void		ft_echo(t_command *cmd);
+t_builtin	*get_builtins(void);
 
 // Initialization functions
 t_command	init_ls_command(void);

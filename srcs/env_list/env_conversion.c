@@ -6,48 +6,69 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 16:47:33 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/14 14:32:03 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/16 19:50:50 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
+int	count_env_list(t_env *env_list)
+{
+	int	count;
+
+	count = 0;
+	while (env_list)
+	{
+		count++;
+		env_list = env_list->next;
+	}
+	return (count);
+}
+
+char	*create_env_entry(t_env *node)
+{
+	char	*entry;
+	size_t	len;
+
+	len = ft_strlen(node->key) + ft_strlen(node->value) + 2;
+	entry = malloc(sizeof(char) * len);
+	if (!entry)
+		return (NULL);
+	ft_strlcpy(entry, node->key, ft_strlen(node->key) + 1);
+	ft_strlcat(entry, "=", len);
+	ft_strlcat(entry, node->value, len);
+	return (entry);
+}
+
+void	free_partial_env_array(char **env_array, int count)
+{
+	while (count > 0)
+		free(env_array[--count]);
+	free(env_array);
+}
+
 char	**convert_env_list_to_array(t_env *env_list)
 {
 	char	**env_array;
 	int		size;
-	t_env	*tmp;
 	int		i;
 
-	size = 0;
-	tmp = env_list;
-	while (tmp)
-	{
-		size++;
-		tmp = tmp->next;
-	}
-	env_array = malloc(sizeof(char *)*(size + 1));
+	size = count_env_list(env_list);
+	env_array = malloc(sizeof(char *) * (size + 1));
 	if (!env_array)
 		return (NULL);
 	i = 0;
-	tmp = env_list;
-	while (tmp)
+	while (env_list)
 	{
-		env_array[i] = malloc(ft_strlen(tmp->key) + ft_strlen(tmp->value) + 2);
+		env_array[i] = create_env_entry(env_list);
 		if (!env_array[i])
 		{
-			while (i > 0)
-				free(env_array[--i]);
-			free(env_array);
+			free_partial_env_array(env_array, i);
 			return (NULL);
 		}
-		ft_strlcpy(env_array[i], tmp->key, ft_strlen(tmp->key) + 1);
-		ft_strlcat(env_array[i], "=", ft_strlen(tmp->key) + 2);
-		ft_strlcat(env_array[i], tmp->value, ft_strlen(tmp->key) + ft_strlen(tmp->value) + 2);
+		env_list = env_list->next;
 		i++;
-		tmp = tmp->next;
 	}
 	env_array[i] = NULL;
 	return (env_array);
 }
-	

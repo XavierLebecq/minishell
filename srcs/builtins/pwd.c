@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:16 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/09 18:34:20 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/16 19:17:06 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 void	ft_pwd(t_command *cmd)
 {
-	(void)cmd;
 	char	*cwd;
 
+	(void)cmd;
 	cwd = NULL;
 	cwd = getcwd(cwd, 0);
 	if (cwd)

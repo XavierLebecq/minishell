@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 14:09:57 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/14 14:59:31 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/16 19:10:38 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize)
 		src_len++;
 	if (dstsize > 0)
 	{
-		while(src[i] && i < dstsize -1)
+		while (src[i] && i < dstsize -1)
 		{
 			dst[i] = src[i];
 			i++;

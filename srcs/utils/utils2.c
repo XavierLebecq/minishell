@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/08 10:03:47 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/13 15:31:39 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/16 19:09:07 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ char	*ft_strchr(const char *s, int c)
 	size_t	i;
 
 	i = 0;
-	while(s[i])
+	while (s[i])
 	{
 		if (s[i] == (unsigned char)c)
 			return ((char *)s + i);
@@ -80,7 +80,7 @@ char	*ft_strncpy(char *dest, const char *src, size_t n)
 	size_t	i;
 
 	i = 0;
-	while(src[i] && i < n)
+	while (src[i] && i < n)
 	{
 		dest[i] = src[i];
 		i++;

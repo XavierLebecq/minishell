@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 11:11:38 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/16 10:34:50 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/17 09:36:35 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ t_env	*env_new_node(const char *key, const char *value)
 	if (!new->key)
 	{
 		free(new);
-		return(NULL);
+		return (NULL);
 	}
 	new->value = ft_strdup(value);
 	if (!new->value)
@@ -34,34 +34,6 @@ t_env	*env_new_node(const char *key, const char *value)
 	}
 	new->next = NULL;
 	return (new);
-}
-
-char	*get_key(const char *env_str)
-{
-	size_t	len;
-	char	*key;
-	char	*equal_sign;
-
-	equal_sign = strchr(env_str, '=');
-	if (!equal_sign)
-		return (NULL);
-	len = equal_sign - env_str;
-	key = malloc(sizeof(char) * (len + 1));
-	if (!key)
-		return (NULL);
-	ft_strncpy(key, env_str, len);
-	key[len] = '\0';
-	return (key);
-}
-
-char	*get_value(const char *env_str)
-{
-	char	*equal_sign;
-
-	equal_sign = ft_strchr(env_str, '=');
-	if (!equal_sign)
-		return (NULL);
-	return ft_strdup(equal_sign + 1);
 }
 
 void	env_add_back(t_env	**lst, t_env *new_node)
@@ -81,32 +53,42 @@ void	env_add_back(t_env	**lst, t_env *new_node)
 	tmp->next = new_node;
 }
 
+t_env	*create_env_node(char *env_str)
+{
+	char	*key;
+	char	*value;
+	t_env	*new_node;
+
+	key = get_key(env_str);
+	value = get_value(env_str);
+	if (!key || !value)
+	{
+		free(key);
+		free(value);
+		return (NULL);
+	}
+	new_node = env_new_node(key, value);
+	free(key);
+	free(value);
+	return (new_node);
+}
+
 t_env	*env_init_list(char **envp)
 {
 	t_env	*env_list;
 	t_env	*new_node;
-	char	*key;
-	char	*value;
 	int		i;
 
 	env_list = NULL;
 	i = 0;
 	while (envp[i])
 	{
-		key = get_key(envp[i]);
-		value = get_value(envp[i]);
-		new_node = env_new_node(key, value);
+		new_node = create_env_node(envp[i]);
 		if (!new_node)
 		{
-			free(key);
-			free(value);
 			free_env_list(&env_list);
 			return (NULL);
 		}
-		free(key);
-		free(value);
-		if (!new_node)
-			return (env_list);
 		env_add_back(&env_list, new_node);
 		i++;
 	}
