@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/01/17 09:38:46 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/01/18 13:13:15 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,21 +16,23 @@
 #==============================================================================#
 
 NAME = minishell
-CC = cc
+CC = gcc
 CFLAGS = -Wall -Wextra -Werror -MMD
 RM = rm -f
 
 
 # Directories
 HEADER_DIR = ./header/
+LIBFT_DIR = ./libft/
 SRCS_DIR = ./srcs/
 OBJS_DIR = .objs/
 
 
 # Libraries
 LIBS = -lreadline
+LIBFT = $(LIBFT_DIR)/libft.a
 
-CFLAGS += -I$(HEADER_DIR)
+CFLAGS += -I$(HEADER_DIR) -I$(LIBFT_DIR)
 
 
 #==============================================================================#
@@ -47,8 +49,6 @@ SRC_FILES = main.c \
 			execution/display.c \
 			execution/execute.c \
 			utils/utils.c \
-			utils/utils2.c \
-			utils/utils3.c \
 			builtins/pwd.c \
 			builtins/echo.c \
 			builtins/exit.c \
@@ -64,11 +64,14 @@ OBJS = $(addprefix $(OBJS_DIR), $(SRC_FILES:.c=.o))
 #==============================================================================#
 
 
-all: $(NAME)
+all: $(LIBFT) $(NAME)
 
+$(LIBFT):
+	@echo "compiling libft..."
+	$(MAKE) -C $(LIBFT_DIR)
 
 $(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LIBS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LIBS) -L$(LIBFT_DIR) -lft
 	@echo "\33[32mSuccessfully created executable: $(NAME).\033[0m"
 	@printf "\n"
 
@@ -92,11 +95,13 @@ $(OBJS_DIR)%.o: $(SRCS_DIR)%.c
 
 
 clean:
+	$(MAKE) clean -C $(LIBFT_DIR)
 	$(RM) -r $(OBJS_DIR)
 	@echo "\033[32mCleaning up object files and directories...\033[0m"
 	@printf "\n"
 
 fclean: clean
+	$(MAKE) fclean -C $(LIBFT_DIR)
 	$(RM) $(NAME)
 	@echo "\033[32mRemoving executable file $(NAME)...\033[0m"
 	@printf "\n"

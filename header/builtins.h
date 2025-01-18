@@ -1,0 +1,29 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   builtins.h                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/17 15:33:32 by xlebecq           #+#    #+#             */
+/*   Updated: 2025/01/17 15:36:17 by xlebecq          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef BUILTINS_H
+# define BUILTINS_H
+
+# include "parser.h"
+
+typedef struct s_builtin
+{
+	char	*name;
+	void	(*func)(t_command *cmd);
+}	t_builtin;
+
+void		ft_pwd(t_command *cmd);
+void		ft_exit(t_command *cmd);
+void		ft_echo(t_command *cmd);
+t_builtin	*get_builtins(void);
+
+#endif
