@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 13:06:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/20 13:22:59 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/20 16:26:37 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ char	*join_path(const char *dir, const char *cmd)
 char	*find_executable(t_env *env_list, const char *cmd_name)
 {
 	char	*path_env;
-	char	**path;
+	char	**paths;
 	char	*full_path;
 	int		i;
 
@@ -51,7 +51,7 @@ char	*find_executable(t_env *env_list, const char *cmd_name)
 	i = 0;
 	while (paths[i])
 	{
-		full_path = joint_path(path[i], cmd_name);
+		full_path = join_path(paths[i], cmd_name);
 		if (!full_path)
 		{
 			free_partial_env_array(paths, i);
