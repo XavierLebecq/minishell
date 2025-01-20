@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 03:18:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/17 16:52:39 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/19 14:20:37 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ int	handle_prompt_iteration(const char *user, t_env *env_list)
 	}
 	if (*input)
 		add_history(input);
-	//execute_command(env_list);
+	simulate_command(input, env_list);
 	free(input);
 	return (1);
 }
