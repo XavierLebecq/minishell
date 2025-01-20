@@ -6,12 +6,14 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 15:25:21 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/17 15:46:29 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/18 21:06:32 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PARSER_H
 # define PARSER_H
+
+# include "env.h"
 
 typedef enum e_token_type
 {
@@ -39,5 +41,8 @@ typedef struct s_command
 	struct s_command	*next;
 	int					exit_status;
 }	t_command;
+
+t_command	*parse_input(const char *input);
+void	simulate_command(const char *input, t_env *env_list);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 15:36:30 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/17 16:48:33 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/20 15:30:08 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,4 +24,19 @@ int		wait_for_child(pid_t pid);
 int		handle_input_file(const char *input_file);
 int		handle_output_file(const char *output_file);
 
+
+void	close_all_pipes(int **pipes, int nb_pipes);
+int		get_command_count(t_command	*cmd_list);
+void	free_pipes_array(int **pipes, int nb_pipes);
+void	close_unused_pipes(int **pipes, int nb_pipes, int i);
+int		close_all_pipes_and_free(int **pipes, int nb_pipes);
+
+void	exec_child(t_command *cmd, int **pipes, int i, int nb_pipes, t_env *env_list);
+int		create_pipes(int **pipes, int nb_pipes);
+int		init_pipes_and_fork(t_command *cmd_list, int **pipes, int nb_pipes, t_env *env_list);
+int		execute_pipeline(t_command *cmd_list, t_env *env_list);
+void	wait_all_children(int nb_cmds);
+char	*find_executable(t_env *env_list, const char *cmd_name);
+
 #endif
+

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/18 13:45:30 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/19 14:27:20 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,5 +58,8 @@ int			ft_strcmp(const char *s1, const char *s2);
 int			is_numeric(const char *str);
 long long	ft_atoll(const char *str);
 char		*ft_strncpy(char *dest, const char *src, size_t n);
+
+void		free_command(t_command *cmd);
+
 
 #endif /* MINISHELL_H */

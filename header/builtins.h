@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 15:33:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/17 15:36:17 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/19 12:43:45 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,5 +25,7 @@ void		ft_pwd(t_command *cmd);
 void		ft_exit(t_command *cmd);
 void		ft_echo(t_command *cmd);
 t_builtin	*get_builtins(void);
+
+int			try_execute_builtin(t_command *cmd);
 
 #endif

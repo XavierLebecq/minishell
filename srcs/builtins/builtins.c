@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 14:25:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/17 10:54:14 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/19 12:46:32 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,4 +22,23 @@ t_builtin	*get_builtins(void)
 	};
 
 	return (builtins);
+}
+
+int	try_execute_builtin(t_command *cmd)
+{
+	int	i;
+	t_builtin	*builtins;
+
+	builtins = get_builtins();
+	i = 0;
+	while (builtins[i].name != NULL)
+	{
+		if (ft_strcmp(cmd->cmd_name, builtins[i].name) == 0)
+		{
+			builtins[i].func(cmd);
+			return (1);
+		}
+		i++;
+	}
+	return (0);
 }

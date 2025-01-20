@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/01/18 13:13:15 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/01/19 14:32:26 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -48,13 +48,15 @@ SRC_FILES = main.c \
 			env_list/env_cleanup.c \
 			execution/display.c \
 			execution/execute.c \
+			execution/execute_pipeline.c \
+			execution/utils_pipeline.c \
 			utils/utils.c \
 			builtins/pwd.c \
 			builtins/echo.c \
 			builtins/exit.c \
-			builtins/builtins.c
+			builtins/builtins.c \
+			parsing/simulation.c
 			
-
 SRCS = $(addprefix $(SRCS_DIR), $(SRC_FILES))
 OBJS = $(addprefix $(OBJS_DIR), $(SRC_FILES:.c=.o))
 
