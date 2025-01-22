@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/01/20 16:21:15 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/01/21 17:08:27 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -50,11 +50,16 @@ SRC_FILES = main.c \
 			execution/execute.c \
 			execution/execute_pipeline.c \
 			execution/utils_pipeline.c \
+			execution/utils_execution_pipeline.c \
 			execution/find_executable.c \
 			utils/utils.c \
 			builtins/pwd.c \
 			builtins/echo.c \
 			builtins/exit.c \
+			builtins/unset.c \
+			builtins/env.c \
+			builtins/cd.c \
+			builtins/export.c \
 			builtins/builtins.c \
 			parsing/simulation.c
 			
@@ -127,7 +132,7 @@ run: all
 
 
 valgrind: $(NAME)
-	$(CC) $(CFLAGS) -g3 $(OBJS) -o $(NAME) $(LIBS)
+	$(CC) $(CFLAGS) -g3 $(OBJS) -o $(NAME) $(LIBS) -L$(LIBFT_DIR) -lft
 	valgrind --suppressions=./tests/readline_leaks_supp.txt --leak-check=full \
 	--show-leak-kinds=all --track-fds=yes --track-origins=yes \
 	--trace-children=yes \

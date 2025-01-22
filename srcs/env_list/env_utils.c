@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 09:26:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/17 09:30:22 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/22 09:05:23 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,4 +38,15 @@ char	*get_value(const char *env_str)
 	if (!equal_sign)
 		return (NULL);
 	return (ft_strdup(equal_sign + 1));
+}
+
+t_env	*get_env_node(t_env *env_list, const char *key)
+{
+	while (env_list)
+	{
+		if (ft_strcmp(env_list->key, key) == 0)
+			return (env_list);
+		env_list = env_list->next;
+	}
+	return (NULL);
 }

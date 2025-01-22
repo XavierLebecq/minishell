@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 10:23:12 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/20 15:28:51 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/20 17:19:52 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,6 @@ void	free_env_array(char **env_array)
 
 	if (!env_array)
 		return ;
-
 	i = 0;
 	while (env_array[i])
 	{
@@ -46,4 +45,3 @@ void	free_env_array(char **env_array)
 	}
 	free(env_array);
 }
-
