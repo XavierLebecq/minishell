@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/01/19 14:32:26 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/01/22 10:31:35 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -50,6 +50,7 @@ SRC_FILES = main.c \
 			execution/execute.c \
 			execution/execute_pipeline.c \
 			execution/utils_pipeline.c \
+			execution/find_executable.c \
 			utils/utils.c \
 			builtins/pwd.c \
 			builtins/echo.c \
