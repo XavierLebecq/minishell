@@ -6,13 +6,13 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:25 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/22 11:11:08 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/22 16:04:46 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	is_valid_identifier(const char *str)
+static int	is_valid_identifier(const char *str)
 {
 	int	i;
 
@@ -46,11 +46,20 @@ void	update_or_add_env(t_env **env_list, const char *arg)
 void	ft_export(t_command *cmd, t_env **env_list)
 {
 	int	i;
+	char **env_array;
 
 	i = 1;
 	if (!cmd->args[1])
 	{
-		print_env_sorted(*env_list);
+		env_array = convert_env_list_to_array(*env_list);
+		if (!env_array)
+		{
+			ft_putstr_fd("Erreur de conversion de la liste d'environnement.\n", STDERR_FILENO);
+			return ;
+		}
+		sort_env_array(env_array);
+		print_env_sorted(env_array);
+		free_env_array(env_array);
 		return;
 	}
 	while (cmd->args[i])

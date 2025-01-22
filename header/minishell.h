@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/21 14:04:33 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/22 16:13:14 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@
 // Environment list functions
 
 t_env		*env_new_node(const char *key, const char *value);
-char		*get_key(const char *env_str);
+char		*get_key(char *env_str);
 char		*get_value(const char *env_str);
 void		env_add_back(t_env **lst, t_env *new_node);
 t_env		*env_init_list(char **envp);

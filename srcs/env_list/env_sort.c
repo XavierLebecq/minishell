@@ -6,15 +6,18 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/22 09:21:46 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/22 09:36:32 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/22 16:49:23 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-char	*get_key(char *env)
+static char	*get_key2(char *env)
 {
-	return (ft_substr(env, 0, ft_strchr(env, '=') - env));
+	char	*ptr = ft_strchr(env, '=');
+	if (!ptr)
+		return (ft_strdup(env));
+	return (ft_substr(env, 0, ptr - env));
 }
 
 void	free_keys(char *key_i, char *key_j)
@@ -47,14 +50,14 @@ void	sort_env_array(char **env_array)
 	i = 1;
 	while (env_array[i] != NULL)
 	{
-		key_i = get_key(env_array[i]);
-		j = i + 1;
+		key_i = get_key2(env_array[i]);
+		j = i - 1;
 		while (j >= 0)
 		{
-			key_j = get_key(env_array[j]);
+			key_j = get_key2(env_array[j]);
 			if (should_swap(key_j, key_i))
 			{
-				sort_env_until(env_array, j);
+				sort_env_util(env_array, j);
 				j--;
 			}
 			else

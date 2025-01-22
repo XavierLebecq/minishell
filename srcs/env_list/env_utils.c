@@ -6,13 +6,13 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 09:26:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/22 09:05:23 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/22 16:15:00 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-char	*get_key(const char *env_str)
+char	*get_key(char *env_str)
 {
 	size_t	len;
 	char	*key;

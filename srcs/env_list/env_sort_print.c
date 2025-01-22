@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/22 10:58:44 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/22 14:50:17 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/22 16:02:08 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	parse_env_entry(const char *env, char **key, char **value)
 	if (equal_sign)
 	{
 		key_len = equal_sign - env;
-		*key - ft_substr(env, 0, key_len);
+		*key = ft_substr(env, 0, key_len);
 		if (!*key)
 			return (-1);
 		*value = ft_strdup(equal_sign + 1);
@@ -44,11 +44,11 @@ int	parse_env_entry(const char *env, char **key, char **value)
 void	print_declare_x(const char *key, const char *value)
 {
 	ft_putstr_fd("declare -x ", STDOUT_FILENO);
-	ft_putstr_fd(key, STDOUT_FILENO);
+	ft_putstr_fd((char *)key, STDOUT_FILENO);
 	if (value)
 	{
 		ft_putstr_fd("=\"", STDOUT_FILENO);
-		ft_putstr_fd(value, STDOUT_FILENO);
+		ft_putstr_fd((char *)value, STDOUT_FILENO);
 		ft_putstr_fd("\"", STDOUT_FILENO);
 	}
 	ft_putstr_fd("\n", STDOUT_FILENO);
