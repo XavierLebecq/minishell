@@ -6,35 +6,11 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:25 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/21 17:15:18 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/22 11:11:08 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-void	print_env_sorted(t_env *env_list)
-{
-	char	**sorted_env;
-	int		i;
-
-	i = 0;
-	sorted_env = convert_env_list_to_array(env_list);
-	sort_env_array(sorted_env);
-	while (sorted_env[i])
-	{
-		ft_putstr_fd("declare -x ", STDOUT_FILENO);
-		ft_putstr_fd(sorted_env[i]->key, STDOUT_FILENO);
-		if (sorted_env[i]->value)
-		{
-			ft_putstr_fd("=\"", STDOUT_FILENO);
-			ft_putstr_fd(sorted_env[i]->value, STDOUT_FILENO);
-			ft_putstr_fd("\"", STDOUT_FILENO);
-		}
-		ft_putstr_fd("\n", STDOUT_FILENO);
-		i++;
-	}
-	free_env_array(sorted_env);
-}
 
 int	is_valid_identifier(const char *str)
 {

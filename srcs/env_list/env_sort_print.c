@@ -1,0 +1,80 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   env_sort_print.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/22 10:58:44 by xlebecq           #+#    #+#             */
+/*   Updated: 2025/01/22 14:50:17 by xlebecq          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "minishell.h"
+
+int	parse_env_entry(const char *env, char **key, char **value)
+{
+	char	*equal_sign;
+	size_t	key_len;
+
+	equal_sign = ft_strchr(env, '=');
+	if (equal_sign)
+	{
+		key_len = equal_sign - env;
+		*key - ft_substr(env, 0, key_len);
+		if (!*key)
+			return (-1);
+		*value = ft_strdup(equal_sign + 1);
+		if (!*value)
+		{
+			free(*key);
+			return (-1);
+		}
+	}
+	else
+	{
+		*key = ft_strdup(env);
+		if (!*key)
+			return (-1);
+		*value = NULL;
+	}
+	return (0);
+}
+
+void	print_declare_x(const char *key, const char *value)
+{
+	ft_putstr_fd("declare -x ", STDOUT_FILENO);
+	ft_putstr_fd(key, STDOUT_FILENO);
+	if (value)
+	{
+		ft_putstr_fd("=\"", STDOUT_FILENO);
+		ft_putstr_fd(value, STDOUT_FILENO);
+		ft_putstr_fd("\"", STDOUT_FILENO);
+	}
+	ft_putstr_fd("\n", STDOUT_FILENO);
+}
+
+void	ft_print_env_entry(const char *env)
+{
+	char	*key;
+	char	*value;
+
+	if (parse_env_entry(env, &key, &value) == -1)
+		return ;
+	print_declare_x(key, value);
+	free(key);
+	if (value)
+		free(value);
+}
+
+void	print_env_sorted(char **sorted_env)
+{
+	int	i;
+
+	i = 0;
+	while (sorted_env[i])
+	{
+		ft_print_env_entry(sorted_env[i]);
+		i++;
+	}
+}
