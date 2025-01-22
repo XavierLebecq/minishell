@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 19:00:16 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/19 14:33:23 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/21 10:55:01 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ t_command	*parse_input(const char *input)
 	tokens = ft_split(input, ' ');
 	if (!tokens || !tokens[0])
 		return (NULL);
-
 	cmd = malloc(sizeof(t_command));
 	if (!cmd)
 		return (NULL);
@@ -34,35 +33,20 @@ t_command	*parse_input(const char *input)
 	cmd->error_pipe = 0;
 	cmd->next = NULL;
 	cmd->exit_status = 0;
-
 	return (cmd);
 }
 
 void	simulate_command(const char *input, t_env *env_list)
 {
 	t_command	*cmd;
-	t_builtin	*builtins;
-	int			i;
 
 	cmd = parse_input(input);
 	if (!cmd)
 	{
 		printf("Error parsing input.\n");
-		return;
+		return ;
 	}
-	builtins = get_builtins();
-	i = 0;
-	while(builtins[i].name != NULL)
-	{
-		if (ft_strcmp(cmd->cmd_name, builtins[i].name) == 0)
-		{
-			builtins[i].func(cmd);
-			free_command(cmd);
-			return;
-		}
-		i++;
-	}
-	execute_command(cmd, env_list);
+	if (!try_execute_builtin(cmd, &env_list))
+		execute_command(cmd, env_list);
 	free_command(cmd);
 }
-

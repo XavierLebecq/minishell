@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 13:06:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/22 10:34:54 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/22 21:14:56 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,25 +29,32 @@ char	*join_path(const char *dir, const char *cmd)
 	return (path);
 }
 
-char	*find_executable(t_env *env_list, const char *cmd_name)
+char	*check_direct_path(const char *cmd_name)
 {
-	char	*path_env;
-	char	**paths;
-	char	*full_path;
-	int		i;
-
-	if (strchr(cmd_name, '/'))
+	if (ft_strchr(cmd_name, '/'))
 	{
 		if (access(cmd_name, X_OK) == 0)
 			return (ft_strdup(cmd_name));
 		return (NULL);
 	}
+	return (NULL);
+}
+
+char	**get_paths(t_env *env_list)
+{
+	char	*path_env;
+
 	path_env = get_env_value(env_list, "PATH");
 	if (!path_env)
 		return (NULL);
-	paths = ft_split(path_env, ':');
-	if (!paths)
-		return (NULL);
+	return (ft_split(path_env, ':'));
+}
+
+char	*find_in_paths(char **paths, const char *cmd_name)
+{
+	char	*full_path;
+	int		i;
+
 	i = 0;
 	while (paths[i])
 	{
@@ -59,13 +66,26 @@ char	*find_executable(t_env *env_list, const char *cmd_name)
 		}
 		if (access(full_path, X_OK) == 0)
 		{
-			free_partial_env_array(paths, i + 1);
+			free_partial_env_array(paths, i +1);
 			return (full_path);
 		}
 		free(full_path);
 		i++;
 	}
-	free_partial_env_array(paths, i);
 	return (NULL);
 }
 
+char	*find_executable(t_env *env_list, const char *cmd_name)
+{
+	char	**paths;
+	char	*result;
+
+	result = check_direct_path(cmd_name);
+	if (result)
+		return (result);
+	paths = get_paths(env_list);
+	if (!paths)
+		return (NULL);
+	result = find_in_paths(paths, cmd_name);
+	return (result);
+}

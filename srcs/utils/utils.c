@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/08 10:03:47 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/19 14:30:46 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/20 17:19:35 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 int	ft_strcmp(const char *s1, const char *s2)
 {
 	size_t	i;
+
 	i = 0;
 	while (s1[i] != '\0' && s1[i] == s2[i])
 		i++;
@@ -84,7 +85,7 @@ void	free_command(t_command *cmd)
 
 	i = 0;
 	if (!cmd)
-		return;
+		return ;
 	if (cmd->cmd_name)
 		free(cmd->cmd_name);
 	if (cmd->args)

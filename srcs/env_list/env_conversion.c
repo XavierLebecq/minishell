@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 16:47:33 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/16 19:50:50 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/22 20:10:00 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,9 +42,22 @@ char	*create_env_entry(t_env *node)
 
 void	free_partial_env_array(char **env_array, int count)
 {
-	while (count > 0)
-		free(env_array[--count]);
+	int	i;
+
+	if (!env_array)
+		return ;
+	i = 0;
+	while (i < count)
+	{
+		if (env_array[i])
+		{
+			free(env_array[i]);
+			env_array[i] = NULL;
+		}
+		i++;
+	}
 	free(env_array);
+	env_array = NULL;
 }
 
 char	**convert_env_list_to_array(t_env *env_list)

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/20 15:27:38 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/20 17:20:49 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,10 +87,10 @@ void	execute_child_process(t_command *cmd, t_env *env_list)
 	full_path = find_executable(env_list, cmd->cmd_name);
 	if (!full_path)
 	{
-			ft_putstr_fd("minishell: ", 2);
-			ft_putstr_fd(cmd->cmd_name, 2);
-			ft_putendl_fd(":command non found", 2);
-			exit(EXIT_FAILURE);
+		ft_putstr_fd("minishell: ", 2);
+		ft_putstr_fd(cmd->cmd_name, 2);
+		ft_putendl_fd(":command non found", 2);
+		exit(EXIT_FAILURE);
 	}
 	convert_env_list = convert_env_list_to_array(env_list);
 	execve(full_path, cmd->args, convert_env_list);

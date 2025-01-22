@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/01/22 10:31:35 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/01/22 21:13:40 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,8 +16,10 @@
 #==============================================================================#
 
 NAME = minishell
+
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror -MMD
+
 RM = rm -f
 
 
@@ -46,15 +48,22 @@ SRC_FILES = main.c \
 			env_list/env_conversion.c \
 			env_list/env_access.c \
 			env_list/env_cleanup.c \
+			env_list/env_sort.c \
+			env_list/env_sort_print.c \
 			execution/display.c \
 			execution/execute.c \
 			execution/execute_pipeline.c \
 			execution/utils_pipeline.c \
+			execution/utils_execution_pipeline.c \
 			execution/find_executable.c \
 			utils/utils.c \
 			builtins/pwd.c \
 			builtins/echo.c \
 			builtins/exit.c \
+			builtins/unset.c \
+			builtins/env.c \
+			builtins/cd.c \
+			builtins/export.c \
 			builtins/builtins.c \
 			parsing/simulation.c
 			
@@ -70,13 +79,10 @@ OBJS = $(addprefix $(OBJS_DIR), $(SRC_FILES:.c=.o))
 all: $(LIBFT) $(NAME)
 
 $(LIBFT):
-	@echo "compiling libft..."
 	$(MAKE) -C $(LIBFT_DIR)
 
 $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LIBS) -L$(LIBFT_DIR) -lft
-	@echo "\33[32mSuccessfully created executable: $(NAME).\033[0m"
-	@printf "\n"
 
 
 #==============================================================================#
@@ -86,11 +92,7 @@ $(NAME): $(OBJS)
 
 $(OBJS_DIR)%.o: $(SRCS_DIR)%.c
 	mkdir -p $(dir $@)
-	@echo "\033[32mCreating directory: $(dir $@)\033[0m"	
-	@printf "\n"
 	$(CC) $(CFLAGS) -c $< -o $@
-	@echo "\033[32mCompiled $<\033[0m"
-	@printf "\n"
 
 #==============================================================================#
 #                                 CLEANING                                     #
@@ -100,14 +102,10 @@ $(OBJS_DIR)%.o: $(SRCS_DIR)%.c
 clean:
 	$(MAKE) clean -C $(LIBFT_DIR)
 	$(RM) -r $(OBJS_DIR)
-	@echo "\033[32mCleaning up object files and directories...\033[0m"
-	@printf "\n"
 
 fclean: clean
 	$(MAKE) fclean -C $(LIBFT_DIR)
 	$(RM) $(NAME)
-	@echo "\033[32mRemoving executable file $(NAME)...\033[0m"
-	@printf "\n"
 
 re: fclean all
 
@@ -127,14 +125,15 @@ run: all
 
 
 valgrind: $(NAME)
-	$(CC) $(CFLAGS) -g3 $(OBJS) -o $(NAME) $(LIBS)
+	$(CC) $(CFLAGS) -g3 $(OBJS) -o $(NAME) $(LIBS) -L$(LIBFT_DIR) -lft
 	valgrind --suppressions=./tests/readline_leaks_supp.txt --leak-check=full \
 	--show-leak-kinds=all --track-fds=yes --track-origins=yes \
 	--trace-children=yes \
 	--num-callers=20 ./$(NAME)
 
-asan: $(NAME)
-	$(CC) $(CFLAGS) -g3 -fsanitize=address,leak,undefined $(OBJS) -o $(NAME) $(LIBS) 
+asan: $(LIBFT) $(NAME)
+	$(CC) $(CFLAGS) -g3 -fsanitize=address,leak,undefined $(OBJS) -o $(NAME) \
+	$(LIBS) -L$(LIBFT_DIR) -lft
 	./$(NAME)
 
 #==============================================================================#

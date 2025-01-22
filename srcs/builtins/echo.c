@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:08:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/16 19:15:04 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/21 10:10:58 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,11 +27,12 @@ int	has_only_n_flag(const char *arg)
 	return (1);
 }
 
-void	ft_echo(t_command *cmd)
+void	ft_echo(t_command *cmd, t_env **env_list)
 {
 	int	newline;
 	int	i;
 
+	(void)env_list;
 	newline = 1;
 	i = 1;
 	while (cmd->args[i] && has_only_n_flag(cmd->args[i]))
