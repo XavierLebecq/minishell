@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/01/22 18:19:01 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/01/22 23:29:31 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,26 +15,28 @@
 #                               CONFIGURATION                                  #
 #==============================================================================#
 
-NAME = minishell
 
+NAME = minishell
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror -MMD
-
 RM = rm -f
 
-
-# Directories
-HEADER_DIR = ./header/
+HEADER_DIR = ./includes/
 LIBFT_DIR = ./libft/
 SRCS_DIR = ./srcs/
 OBJS_DIR = .objs/
 
-
-# Libraries
 LIBS = -lreadline
 LIBFT = $(LIBFT_DIR)/libft.a
 
 CFLAGS += -I$(HEADER_DIR) -I$(LIBFT_DIR)
+
+
+#============================== COLORS (AINSI) ================================#
+
+BLUE  = \033[34m
+GREEN = \033[32m
+RESET = \033[0m
 
 
 #==============================================================================#
@@ -42,30 +44,49 @@ CFLAGS += -I$(HEADER_DIR) -I$(LIBFT_DIR)
 #==============================================================================#
 
 
-SRC_FILES = main.c \
-			env_list/env_list.c \
-			env_list/env_utils.c \
-			env_list/env_conversion.c \
-			env_list/env_access.c \
-			env_list/env_cleanup.c \
-			env_list/env_sort.c \
-			env_list/env_sort_print.c \
-			execution/display.c \
-			execution/execute.c \
-			execution/execute_pipeline.c \
-			execution/utils_pipeline.c \
-			execution/utils_execution_pipeline.c \
-			execution/find_executable.c \
-			utils/utils.c \
-			builtins/pwd.c \
-			builtins/echo.c \
-			builtins/exit.c \
-			builtins/unset.c \
-			builtins/env.c \
-			builtins/cd.c \
-			builtins/export.c \
-			builtins/builtins.c \
-			parsing/simulation.c
+MAIN_FILE = \
+	main.c
+
+SRC_UTILS = \
+	utils/utils.c
+
+SRC_ENV = \
+	env_list/env_list.c \
+	env_list/env_utils.c \
+	env_list/env_conversion.c \
+	env_list/env_access.c \
+	env_list/env_cleanup.c \
+	env_list/env_sort.c \
+	env_list/env_sort_print.c
+
+SRC_PARSING = \
+	parsing/simulation.c
+
+SRC_BUILTINS = \
+	builtins/pwd.c \
+	builtins/echo.c \
+	builtins/exit.c \
+	builtins/unset.c \
+	builtins/env.c \
+	builtins/cd.c \
+	builtins/export.c \
+	builtins/builtins.c
+
+SRC_EXEC = \
+	execution/display.c \
+	execution/execute.c \
+	execution/execute_pipeline.c \
+	execution/utils_pipeline.c \
+	execution/utils_execution_pipeline.c \
+	execution/find_executable.c
+
+SRC_FILES = \
+	$(MAIN_FILE) \
+	$(SRC_UTILS) \
+	$(SRC_ENV) \
+	$(SRC_PARSING) \
+	$(SRC_BUILTINS) \
+	$(SRC_EXEC) \
 			
 SRCS = $(addprefix $(SRCS_DIR), $(SRC_FILES))
 OBJS = $(addprefix $(OBJS_DIR), $(SRC_FILES:.c=.o))
@@ -82,8 +103,8 @@ $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 
 $(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LIBS) -L$(LIBFT_DIR) -lft
-
+	$(CC) $(CFLAGS) $(OBJS) -L$(LIBFT_DIR) -lft $(LIBS) -o $(NAME)
+	@echo "$(BLUE)[LINK]$(RESET) $(GREEN)$(NAME) successfully built.$(RESET)"
 
 #==============================================================================#
 #                             OBJECT COMPILATION                               #
@@ -93,6 +114,7 @@ $(NAME): $(OBJS)
 $(OBJS_DIR)%.o: $(SRCS_DIR)%.c
 	mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
+	@echo "$(BLUE)[CC]$(RESET) compiling $<"
 
 #==============================================================================#
 #                                 CLEANING                                     #
@@ -102,39 +124,34 @@ $(OBJS_DIR)%.o: $(SRCS_DIR)%.c
 clean:
 	$(MAKE) clean -C $(LIBFT_DIR)
 	$(RM) -r $(OBJS_DIR)
+	@echo "$(GREEN)Cleaned object files.$(RESET)"
 
 fclean: clean
 	$(MAKE) fclean -C $(LIBFT_DIR)
 	$(RM) $(NAME)
+	@echo "$(GREEN)Fully cleaned $(NAME).$(RESET)"
 
 re: fclean all
-
-
-#==============================================================================#
-#                                 EXECUTION                                    #
-#==============================================================================#
-
-
-run: all
-	./$(NAME)
 
 
 #==============================================================================#
 #                                 DEBUGGING                                    #
 #==============================================================================#
 
+run: all
+	@echo "$(GREEN)Starting $(NAME)...$(RESET)"
+	./$(NAME)
 
 valgrind: $(NAME)
-	$(CC) $(CFLAGS) -g3 $(OBJS) -o $(NAME) $(LIBS) -L$(LIBFT_DIR) -lft
-	valgrind --suppressions=./tests/readline_leaks_supp.txt --leak-check=full \
+	@$(CC) $(CFLAGS) -g3 $(OBJS) -o $(NAME) $(LIBS) -L$(LIBFT_DIR) -lft
+	@valgrind --suppressions=./tests/readline_leaks_supp.txt --leak-check=full \
 	--show-leak-kinds=all --track-fds=yes --track-origins=yes \
-	--trace-children=yes \
-	--num-callers=20 ./$(NAME)
+	--trace-children=yes --num-callers=20 ./$(NAME)
 
 asan: $(LIBFT) $(NAME)
-	$(CC) $(CFLAGS) -g3 -fsanitize=address,leak,undefined $(OBJS) -o $(NAME) \
-	$(LIBS) -L$(LIBFT_DIR) -lft
-	./$(NAME)
+	@$(CC) $(CFLAGS) -g3 -fsanitize=address,leak,undefined $(OBJS) \
+	-L$(LIBFT_DIR) -lft $(LIBS) -o $(NAME)
+	@./$(NAME)
 
 #==============================================================================#
 #                              DEPENDENCY FILES                                #
