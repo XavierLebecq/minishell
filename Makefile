@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/01/22 17:38:25 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/01/22 18:13:08 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -131,8 +131,8 @@ valgrind: $(NAME)
 	--trace-children=yes \
 	--num-callers=20 ./$(NAME)
 
-asan: $(NAME)
-	$(CC) $(CFLAGS) -g3 -fsanitize=address,leak,undefined $(OBJS) -o $(NAME) $(LIBS) 
+asan: $(LIBFT) $(NAME)
+	$(CC) $(CFLAGS) -g3 -fsanitize=address,leak,undefined $(OBJS) -o $(NAME) $(LIBS) -L$(LIBFT_DIR) -lft
 	./$(NAME)
 
 #==============================================================================#
