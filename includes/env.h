@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 15:40:26 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/23 10:33:53 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/23 14:39:18 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,10 +37,10 @@ typedef struct s_env
 
 /* Env list management */
 
-t_env	*env_init_list(char **envp);
-t_env	*env_new_node(const char *key, const char *value);
-void	env_add_back(t_env **lst, t_env *new_node);
-t_env	*create_env_node(char *env_str);
+t_env	*env_list_init(char **envp);
+t_env	*env_list_new_node(const char *key, const char *value);
+void	env_list_add_back(t_env **lst, t_env *new_node);
+t_env	*env_list_create_node_from_str(char *env_str);
 void	free_env_list(t_env **env);
 
 /* Env access & removal */

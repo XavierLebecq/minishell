@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:07 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/22 20:11:30 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/23 14:38:01 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void	update_env_var(t_env **env_list, const char *key, const char *value)
 	if (value)
 	{
 		remove_env_var(env_list, key);
-		env_add_back(env_list, env_new_node(key, value));
+		env_list_add_back(env_list, env_list_new_node(key, value));
 	}
 }
 
