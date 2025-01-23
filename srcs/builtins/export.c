@@ -6,11 +6,13 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:25 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/22 20:45:50 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/23 10:06:50 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+// DEBUG rajouter test+=42
 
 static int	is_valid_identifier(const char *str)
 {
