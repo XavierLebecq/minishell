@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/22 09:21:46 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/22 20:29:01 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/24 12:41:03 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,14 +30,14 @@ static char	*get_key2(char *env)
 	return (result);
 }
 
-int	should_swap(char *key_j, char *key_i)
+static int	should_swap(char *key_j, char *key_i)
 {
 	if (ft_strcmp(key_j, key_i) > 0)
 		return (1);
 	return (0);
 }
 
-void	sort_env_util(char **env_array, int j)
+static void	sort_env_util(char **env_array, int j)
 {
 	char	*temp;
 
@@ -46,7 +46,7 @@ void	sort_env_util(char **env_array, int j)
 	env_array[j] = temp;
 }
 
-void	insertion_shift(char **env_array, int i)
+static void	insertion_shift(char **env_array, int i)
 {
 	int		j;
 	char	*key_i;

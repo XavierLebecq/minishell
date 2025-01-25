@@ -1,24 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   env_access.c                                       :+:      :+:    :+:   */
+/*   execute_command.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/14 16:19:21 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/14 16:23:26 by xlebecq          ###   ########.fr       */
+/*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
+/*   Updated: 2025/01/25 19:33:43 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-char	*get_env_value(t_env *env_list, const char *key)
+int	execute_command(t_command *cmd, t_shell *shell)
 {
-	while (env_list)
+	pid_t	pid;
+	int		status;
+
+	pid = fork();
+	if (pid < 0)
 	{
-		if (ft_strcmp(env_list->key, key) == 0)
-			return (env_list->value);
-		env_list = env_list->next;
+		perror("fork");
+		return (-1);
 	}
-	return (NULL);
+	else if (pid == 0)
+	{
+		execute_child_process(cmd, shell->env_list);
+		exit(EXIT_FAILURE);
+	}
+	else
+	{
+		waitpid(pid, &status, 0);
+		cmd->exit_status = WEXITSTATUS(status);
+		return (cmd->exit_status);
+	}
 }

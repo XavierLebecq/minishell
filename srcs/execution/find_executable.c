@@ -6,13 +6,13 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 13:06:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/22 21:14:56 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/25 20:03:42 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-char	*join_path(const char *dir, const char *cmd)
+static char	*join_path(const char *dir, const char *cmd)
 {
 	char	*path;
 	size_t	len_dir;
@@ -29,7 +29,7 @@ char	*join_path(const char *dir, const char *cmd)
 	return (path);
 }
 
-char	*check_direct_path(const char *cmd_name)
+static char	*check_direct_path(const char *cmd_name)
 {
 	if (ft_strchr(cmd_name, '/'))
 	{
@@ -40,7 +40,7 @@ char	*check_direct_path(const char *cmd_name)
 	return (NULL);
 }
 
-char	**get_paths(t_env *env_list)
+static char	**get_paths(t_env *env_list)
 {
 	char	*path_env;
 
@@ -50,7 +50,7 @@ char	**get_paths(t_env *env_list)
 	return (ft_split(path_env, ':'));
 }
 
-char	*find_in_paths(char **paths, const char *cmd_name)
+static char	*find_in_paths(char **paths, const char *cmd_name)
 {
 	char	*full_path;
 	int		i;
@@ -61,7 +61,7 @@ char	*find_in_paths(char **paths, const char *cmd_name)
 		full_path = join_path(paths[i], cmd_name);
 		if (!full_path)
 		{
-			free_partial_env_array(paths, i);
+			free_str_array(paths);
 			return (NULL);
 		}
 		if (access(full_path, X_OK) == 0)
@@ -87,5 +87,7 @@ char	*find_executable(t_env *env_list, const char *cmd_name)
 	if (!paths)
 		return (NULL);
 	result = find_in_paths(paths, cmd_name);
+	if (!result)
+		free_str_array(paths);
 	return (result);
 }

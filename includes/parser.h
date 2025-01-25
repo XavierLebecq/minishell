@@ -6,14 +6,26 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 15:25:21 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/20 17:26:26 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/25 13:01:13 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PARSER_H
 # define PARSER_H
 
+/*----------------------------------------------------------------------------*/
+/*                                INCLUDE                                     */
+/*----------------------------------------------------------------------------*/
+
 # include "env.h"
+
+/*----------------------------------------------------------------------------*/
+/*                                STRUCTURES                                  */
+/*----------------------------------------------------------------------------*/
+
+/* Possible token types if you implement a real parser. */
+
+typedef struct s_shell t_shell;
 
 typedef enum e_token_type
 {
@@ -27,6 +39,16 @@ typedef enum e_token_type
 	TOKEN_DOLLAR,
 	TOKEN_EOF,
 }	t_token_type;
+
+/*
+ * Core structure representing a command:
+ * - cmd_name: name of the commad
+ * - args: array of arguments
+ * - input_file / output_file: for redirection
+ * - pipe/append_mode: flags for piping, append redirection
+ * - next: pointer to the next command in a pipeline
+ * - exist_status: store exit code if needed
+ */
 
 typedef struct s_command
 {
@@ -42,7 +64,10 @@ typedef struct s_command
 	int					exit_status;
 }	t_command;
 
-t_command	*parse_input(const char *input);
-void		simulate_command(const char *input, t_env *env_list);
+/*----------------------------------------------------------------------------*/
+/*                            FUNCTION_PROTOTYPES                             */
+/*----------------------------------------------------------------------------*/
+
+void		simulate_command(const char *input, t_shell *shell);
 
 #endif
