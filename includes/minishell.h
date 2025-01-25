@@ -6,14 +6,12 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/23 10:31:04 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/25 12:32:01 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #ifndef MINISHELL_H
 # define MINISHELL_H
-
 
 /*----------------------------------------------------------------------------*/
 /*                                 INCLUDES                                   */
@@ -31,25 +29,30 @@
 # include <sys/wait.h>
 # include <limits.h>
 
-
 /* Local libraries (Project-Specific Libraries) */
 
 # include "libft.h"
 # include "parser.h"
-# include "builtins.h"
 # include "execute.h"
 # include "env.h"
 
+/*----------------------------------------------------------------------------*/
+/*                                 STRUCTURE                                  */
+/*----------------------------------------------------------------------------*/
+
+typedef struct s_shell
+{
+	t_env	*env_list;
+	int		exit_status;
+}	t_shell;
 
 /*----------------------------------------------------------------------------*/
 /*                            FUNCTION_PROTOTYPES                             */
 /*----------------------------------------------------------------------------*/
 
-
 /* Prompt handling functions */
 
-int			handle_prompt_iteration(const char *user, t_env *env_list);
-int			ft_prompt_loop(t_env *env_list);
+int			ft_prompt_loop(t_shell *shell);
 
 /* Utility functions */
 
@@ -61,6 +64,6 @@ char		*ft_strncpy(char *dest, const char *src, size_t n);
 /* Command cleaning */
 
 void		free_command(t_command *cmd);
+void		free_str_array(char **env_array);
 
-
-#endif /* MINISHELL_H */
+#endif

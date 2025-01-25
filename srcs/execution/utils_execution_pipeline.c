@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 19:10:54 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/20 19:21:17 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/25 19:23:37 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,10 @@ int	init_pipes(int nb_pipes, int ***pipes)
 	return (0);
 }
 
-int	handle_pipeline_exexcution(t_command *cmd_list, int **pipes, int nb_pipes, \
-t_env *env_list)
+int	handle_pipeline_execution(t_command *cmd_list, int **pipes, int nb_pipes, \
+t_shell *shell)
 {
-	if (init_pipes_and_fork(cmd_list, pipes, nb_pipes, env_list) == -1)
+	if (init_pipes_and_fork(cmd_list, pipes, nb_pipes, shell) == -1)
 	{
 		if (pipes)
 			free_pipes_array(pipes, nb_pipes);
@@ -39,7 +39,7 @@ void	cleanup_pipes(int **pipes, int nb_pipes, int nb_cmds)
 	free_pipes_array(pipes, nb_pipes);
 }
 
-int	execute_pipeline(t_command *cmd_list, t_env *env_list)
+int	execute_pipeline(t_command *cmd_list, t_shell *shell)
 {
 	int	nb_cmds;
 	int	nb_pipes;
@@ -54,6 +54,6 @@ int	execute_pipeline(t_command *cmd_list, t_env *env_list)
 	if (nb_pipes > 0)
 		cleanup_pipes(pipes, nb_pipes, nb_cmds);
 	else
-		execute_command(cmd_list, env_list);
+		execute_command(cmd_list, shell);
 	return (0);
 }

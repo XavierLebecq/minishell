@@ -1,24 +1,36 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   env_list.c                                         :+:      :+:    :+:   */
+/*   env_list_init.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 11:11:38 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/23 15:27:14 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/25 19:08:18 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-/*
-** env_init_list:
-**		- Iterates through the envp array.
-**		- For each envp[i], calls env_list_create_node_from_str to build a
-**		  t_env_node.
-**		- If node creation fails, frees the partial list and returns NULL.
-*/
+static t_env	*env_list_create_node_from_str(char *env_str)
+{
+	char	*key;
+	char	*value;
+	t_env	*new_node;
+
+	key = get_key(env_str);
+	value = get_value(env_str);
+	if (!key || !value)
+	{
+		free(key);
+		free(value);
+		return (NULL);
+	}
+	new_node = env_list_new_node(key, value);
+	free(key);
+	free(value);
+	return (new_node);
+}
 
 t_env	*env_list_init(char **envp)
 {
@@ -41,12 +53,6 @@ t_env	*env_list_init(char **envp)
 	}
 	return (env_list);
 }
-
-/*
-** env_list_new_node:
-**		- Allocates and initializes a t_env node with the given key/value.
-**		- Returns NULL if any allocation fails.
-*/
 
 t_env	*env_list_new_node(const char *key, const char *value)
 {
@@ -72,12 +78,6 @@ t_env	*env_list_new_node(const char *key, const char *value)
 	return (new_node);
 }
 
-/*
-** env_list_add_back:
-**		- Add a new node at the end of the env list.
-**		- If the list is empty, it becomes the head.
-*/
-
 void	env_list_add_back(t_env	**lst, t_env *new_node)
 {
 	t_env	*tmp;
@@ -95,29 +95,21 @@ void	env_list_add_back(t_env	**lst, t_env *new_node)
 	tmp->next = new_node;
 }
 
-/*
-** create_env_node:
-**		- Splits and env string "KEY=VALUE" to retrieve key and value.
-**		- Calls env_list_new_node(key, value).
-**		- Returns NULL if parsing or allocations fail.
-*/
-
-t_env	*env_list_create_node_from_str(char *env_str)
+void	free_env_list(t_env **env)
 {
-	char	*key;
-	char	*value;
-	t_env	*new_node;
+	t_env	*tmp;
+	t_env	*next;
 
-	key = get_key(env_str);
-	value = get_value(env_str);
-	if (!key || !value)
+	if (!env || !*env)
+		return ;
+	tmp = *env;
+	while (tmp)
 	{
-		free(key);
-		free(value);
-		return (NULL);
+		next = tmp->next;
+		free(tmp->key);
+		free(tmp->value);
+		free(tmp);
+		tmp = next;
 	}
-	new_node = env_list_new_node(key, value);
-	free(key);
-	free(value);
-	return (new_node);
+	*env = NULL;
 }

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:25 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/23 14:37:29 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/25 18:57:10 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ static int	is_valid_identifier(const char *str)
 	return (1);
 }
 
-void	update_or_add_env(t_env **env_list, const char *arg)
+static void	update_or_add_env(t_env **env_list, const char *arg)
 {
 	char	*ptr;
 	char	*key;
@@ -41,61 +41,58 @@ void	update_or_add_env(t_env **env_list, const char *arg)
 	len = ptr - arg;
 	key = ft_substr(arg, 0, len);
 	value = ft_strdup(ptr + 1);
-	if (get_env_node(*env_list, key))
-		remove_env_var(env_list, key);
-	env_list_add_back(env_list, env_list_new_node(key, value));
+	if (key && value)
+	{
+		if (get_env_node(*env_list, key))
+			remove_env_var(env_list, key);
+		env_list_add_back(env_list, env_list_new_node(key, value));
+	}
 	free(key);
 	free(value);
 }
 
-static	void	handle_no_arg(t_env **env_list)
+static	void	handle_no_arg(t_command *cmd, t_env **env_list)
 {
 	char	**env_array;
 
 	env_array = convert_env_list_to_array(*env_list);
 	if (!env_array)
 	{
-		ft_putstr_fd("Erreur de conversion de la liste d'environnement.\n", \
+		ft_putstr_fd("Error: cant't convert environment.\n", \
 		STDERR_FILENO);
+		cmd->exit_status = 1;
 		return ;
 	}
 	sort_env_array(env_array);
 	print_env_sorted(env_array);
-	free_env_array(env_array);
-}
-
-static void	export_loop(t_command *cmd, t_env **env_list)
-{
-	int		i;
-	int		is_invalid_id;
-	char	*found;
-
-	i = 1;
-	while (cmd->args[i])
-	{
-		is_invalid_id = (!is_valid_identifier(cmd->args[i]));
-		found = ft_strchr(cmd->args[i], '=');
-		if (is_invalid_id)
-		{
-			ft_putstr_fd("minishell: export: '", STDERR_FILENO);
-			ft_putstr_fd(cmd->args[i], STDERR_FILENO);
-			ft_putstr_fd("': not a valid identifier\n", STDERR_FILENO);
-		}
-		else if (found)
-			update_or_add_env(env_list, cmd->args[i]);
-		i++;
-	}
+	free_str_array(env_array);
+	cmd->exit_status = 0;
 }
 
 void	ft_export(t_command *cmd, t_env **env_list)
 {
-	int	has_args;
+	int	i;
+	int	err;
 
-	has_args = (cmd->args[1] != NULL);
-	if (!has_args)
+	i = 1;
+	err = 0;
+	if (!cmd->args[1])
 	{
-		handle_no_arg(env_list);
+		handle_no_arg(cmd, env_list);
 		return ;
 	}
-	export_loop(cmd, env_list);
+	while (cmd->args[i])
+	{
+		if (!is_valid_identifier(cmd->args[i]))
+		{
+			ft_putstr_fd("minishell: export: '", STDERR_FILENO);
+			ft_putstr_fd(cmd->args[i], STDERR_FILENO);
+			ft_putstr_fd("': not a valid identifier\n", STDERR_FILENO);
+			err = 1;
+		}
+		else if (ft_strchr (cmd->args[i], '='))
+			update_or_add_env(env_list, cmd->args[i]);
+		i++;
+	}
+	cmd->exit_status = err;
 }

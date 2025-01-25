@@ -6,10 +6,11 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 14:25:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/21 17:09:37 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/25 19:02:42 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "builtins.h"
 #include "minishell.h"
 
 t_builtin	*get_builtins(void)
@@ -28,7 +29,7 @@ t_builtin	*get_builtins(void)
 	return (builtins);
 }
 
-int	try_execute_builtin(t_command *cmd, t_env **env_list)
+int	try_execute_builtin(t_command *cmd, t_shell *shell)
 {
 	int			i;
 	t_builtin	*builtins;
@@ -39,7 +40,7 @@ int	try_execute_builtin(t_command *cmd, t_env **env_list)
 	{
 		if (ft_strcmp(cmd->cmd_name, builtins[i].name) == 0)
 		{
-			builtins[i].func(cmd, env_list);
+			builtins[i].func(cmd, shell);
 			return (1);
 		}
 		i++;

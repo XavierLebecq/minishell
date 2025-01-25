@@ -6,14 +6,12 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 15:40:26 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/23 14:39:18 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/25 10:51:19 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #ifndef ENV_H
 # define ENV_H
-
 
 /*----------------------------------------------------------------------------*/
 /*                                STRUCTURE                                   */
@@ -30,7 +28,6 @@ typedef struct s_env
 	struct s_env	*next;
 }	t_env;
 
-
 /*----------------------------------------------------------------------------*/
 /*                            FUNCTION_PROTOTYPES                             */
 /*----------------------------------------------------------------------------*/
@@ -40,7 +37,6 @@ typedef struct s_env
 t_env	*env_list_init(char **envp);
 t_env	*env_list_new_node(const char *key, const char *value);
 void	env_list_add_back(t_env **lst, t_env *new_node);
-t_env	*env_list_create_node_from_str(char *env_str);
 void	free_env_list(t_env **env);
 
 /* Env access & removal */
@@ -57,7 +53,6 @@ char	*get_value(const char *env_str);
 /* Env conversion */
 
 char	**convert_env_list_to_array(t_env *env_list);
-void	free_env_array(char **env_array);
 void	free_partial_env_array(char **env_array, int count);
 
 /* Sorting & printing */
@@ -67,6 +62,5 @@ int		parse_env_entry(const char *env, char **key, char **value);
 void	print_declare_x(const char *key, const char *value);
 void	ft_print_env_entry(const char *env);
 void	print_env_sorted(char **sorted_env);
-
 
 #endif

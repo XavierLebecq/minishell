@@ -6,14 +6,12 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 15:25:21 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/23 10:46:03 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/25 13:01:13 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #ifndef PARSER_H
 # define PARSER_H
-
 
 /*----------------------------------------------------------------------------*/
 /*                                INCLUDE                                     */
@@ -21,12 +19,13 @@
 
 # include "env.h"
 
-
 /*----------------------------------------------------------------------------*/
 /*                                STRUCTURES                                  */
 /*----------------------------------------------------------------------------*/
 
 /* Possible token types if you implement a real parser. */
+
+typedef struct s_shell t_shell;
 
 typedef enum e_token_type
 {
@@ -40,7 +39,6 @@ typedef enum e_token_type
 	TOKEN_DOLLAR,
 	TOKEN_EOF,
 }	t_token_type;
-
 
 /*
  * Core structure representing a command:
@@ -66,13 +64,10 @@ typedef struct s_command
 	int					exit_status;
 }	t_command;
 
-
 /*----------------------------------------------------------------------------*/
 /*                            FUNCTION_PROTOTYPES                             */
 /*----------------------------------------------------------------------------*/
 
-t_command	*parse_input(const char *input);
-void		simulate_command(const char *input, t_env *env_list);
-
+void		simulate_command(const char *input, t_shell *shell);
 
 #endif

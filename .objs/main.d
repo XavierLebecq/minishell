@@ -1,0 +1,2 @@
+.objs/main.o: srcs/main.c includes/minishell.h libft/libft.h \
+ includes/parser.h includes/env.h includes/execute.h

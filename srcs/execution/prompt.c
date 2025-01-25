@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   display.c                                          :+:      :+:    :+:   */
+/*   prompt.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 03:18:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/21 09:32:29 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/25 19:03:23 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,23 +14,7 @@
 
 /* Displays the minishell prompt */
 
-int	ft_prompt_loop(t_env *env_list)
-{
-	const char	*user;
-
-	user = get_env_value(env_list, "USER");
-	if (!user)
-		user = "unknow";
-	while (1)
-	{
-		if (!handle_prompt_iteration(user, env_list))
-			break ;
-	}
-	rl_clear_history();
-	return (0);
-}
-
-int	handle_prompt_iteration(const char *user, t_env *env_list)
+static int	handle_prompt_iteration(const char *user, t_shell *shell)
 {
 	char		*prompt;
 	char		*input;
@@ -45,12 +29,27 @@ int	handle_prompt_iteration(const char *user, t_env *env_list)
 	free(prompt);
 	if (!input)
 	{
-		printf("exit\n");
+		ft_putstr_fd("exit\n", STDOUT_FILENO);
 		return (0);
 	}
 	if (*input)
 		add_history(input);
-	simulate_command(input, env_list);
+	simulate_command(input, shell);
 	free(input);
 	return (1);
+}
+
+int	ft_prompt_loop(t_shell *shell)
+{
+	const char	*user;
+
+	user = get_env_value(shell->env_list, "USER");
+	if (!user)
+		user = "unknown";
+	while (1)
+	{
+		if (!handle_prompt_iteration(user, shell))
+			break ;
+	}
+	return (0);
 }

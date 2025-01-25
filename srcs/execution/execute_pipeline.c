@@ -6,13 +6,14 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 12:10:18 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/21 10:09:36 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/25 19:18:16 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "builtins.h"
 #include "minishell.h"
 
-void	exec_child(t_command *cmd, t_pipe_info *pipe_info, t_env *env_list)
+static void	exec_child(t_command *cmd, t_pipe_info *pipe_info, t_shell *shell)
 {
 	if (pipe_info->current_index > 0
 		&& dup2(pipe_info->pipes[pipe_info->current_index -1][0],
@@ -27,8 +28,8 @@ void	exec_child(t_command *cmd, t_pipe_info *pipe_info, t_env *env_list)
 		exit(EXIT_FAILURE);
 	if (cmd->output_file && handle_output_file(cmd->output_file) == -1)
 		exit(EXIT_FAILURE);
-	if (!try_execute_builtin(cmd, &env_list))
-		execute_child_process(cmd, env_list);
+	if (!try_execute_builtin(cmd, shell))
+		execute_child_process(cmd, shell->env_list);
 	exit(EXIT_SUCCESS);
 }
 
@@ -56,7 +57,7 @@ int	create_pipes(int **pipes, int nb_pipes)
 int	init_pipes_and_fork(t_command *cmd_list,
 							int **pipes,
 							int nb_pipes,
-							t_env *env_list)
+							t_shell *shell)
 {
 	t_command	*current;
 	pid_t		pid;
@@ -75,7 +76,7 @@ int	init_pipes_and_fork(t_command *cmd_list,
 			pipe_info.pipes = pipes;
 			pipe_info.current_index = i;
 			pipe_info.total_pipes = nb_pipes;
-			exec_child(current, &pipe_info, env_list);
+			exec_child(current, &pipe_info, shell);
 		}
 		close_unused_pipes(pipes, nb_pipes, i);
 		current = current->next;
