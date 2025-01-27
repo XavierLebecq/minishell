@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/01/25 19:03:51 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/01/27 17:43:17 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -53,7 +53,8 @@ SRC_ENV = \
 	env_list/env_print.c
 
 SRC_PARSING = \
-	parsing/simple_parser.c
+	parsing/simple_parser.c \
+	parsing/parser_list_builder.c
 
 SRC_BUILTINS = \
 	builtins/pwd.c \
@@ -63,6 +64,7 @@ SRC_BUILTINS = \
 	builtins/env.c \
 	builtins/cd.c \
 	builtins/export.c \
+	builtins/export_utils.c \
 	builtins/builtins.c
 
 SRC_EXEC = \

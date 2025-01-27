@@ -6,63 +6,70 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 19:12:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/25 19:24:24 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/27 15:28:53 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 #include "builtins.h"
 
-static t_command	*create_command(char **tokens)
+static t_command *parse_input_line(const char *input, int *count)
 {
-	t_command	*cmd;
+	char		**p;
+	t_command	*res;
 
-	cmd = malloc(sizeof(t_command));
-	if (!cmd)
+	p = ft_split(input, '|');
+	if (!p)
 		return (NULL);
-	cmd->cmd_name = ft_strdup(tokens[0]);
-	cmd->args = tokens;
-	cmd->input_file = NULL;
-	cmd->output_file = NULL;
-	cmd->pipe = 0;
-	cmd->append_mode = 0;
-	cmd->heredoc_delim = NULL;
-	cmd->error_pipe = 0;
-	cmd->next = NULL;
-	cmd->exit_status = 0;
-	return (cmd);
+	res = build_command_list(p, count);
+	free_str_array(p);
+	return (res);
 }
 
-static t_command	*parse_input(const char *input)
+static void	parse_and_execute(const char *input, t_shell *shell)
 {
-	t_command	*cmd;
-	char		**tokens;
+	t_command	*lst;
+	int			n;
 
-	tokens = ft_split(input, ' ');
-	if (!tokens || !tokens[0])
-	{
-		free_str_array(tokens);
-		return (NULL);
-	}
-	cmd = create_command(tokens);
-	if (!cmd)
-		free_str_array(tokens);
-	return (cmd);
-}
-
-void	simulate_command(const char *input, t_shell *shell)
-{
-	t_command	*cmd;
-
-	cmd = parse_input(input);
-	if (!cmd)
+	n = 0;
+	lst = parse_input_line(input, &n);
+	if (!lst)
 	{
 		ft_putstr_fd("error parsing input.\n", STDERR_FILENO);
 		shell->exit_status = 2;
 		return ;
 	}
-	if (!try_execute_builtin(cmd, shell))
-		execute_command(cmd, shell);
-	shell->exit_status = cmd->exit_status;
-	free_command(cmd);
+	if (n == 1)
+	{
+		if(!try_execute_builtin(lst, shell))
+			execute_command(lst, shell);
+		shell->exit_status = lst->exit_status;
+	}
+	else
+		execute_pipeline(lst, shell);
+	free_command_list(lst);
+}
+
+static int	is_line_all_spaces(const char *input)
+{
+	int	i;
+
+	i = 0;
+	while(input[i])
+	{
+		if (input[i] != ' ' && input[i] != '\t')
+			return (0);
+		i++;
+	}
+	return (1);
+}
+
+void	simulate_command(const char *input, t_shell *shell)
+{
+	if (!input || !*input || is_line_all_spaces(input))
+	{
+		shell->exit_status = 0;
+		return;
+	}
+	parse_and_execute(input, shell);
 }

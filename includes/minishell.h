@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/25 12:32:01 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/27 15:10:16 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,6 @@ int			ft_prompt_loop(t_shell *shell);
 /* Utility functions */
 
 int			ft_strcmp(const char *s1, const char *s2);
-int			is_numeric(const char *str);
 long long	ft_atoll(const char *str);
 char		*ft_strncpy(char *dest, const char *src, size_t n);
 
@@ -65,5 +64,6 @@ char		*ft_strncpy(char *dest, const char *src, size_t n);
 
 void		free_command(t_command *cmd);
 void		free_str_array(char **env_array);
+void		free_command_list(t_command *lst);
 
 #endif

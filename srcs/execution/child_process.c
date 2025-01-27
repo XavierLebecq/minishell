@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 10:38:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/25 10:49:41 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/26 00:08:47 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	execute_child_process(t_command *cmd, t_env *env_list)
 		ft_putstr_fd("minishell: ", STDERR_FILENO);
 		ft_putstr_fd(cmd->cmd_name, STDERR_FILENO);
 		ft_putendl_fd(": command not found", STDERR_FILENO);
-		exit(EXIT_FAILURE);
+		exit(127);
 	}
 	env_array = convert_env_list_to_array(env_list);
 	execve(full_path, cmd->args, env_array);
@@ -33,7 +33,7 @@ void	execute_child_process(t_command *cmd, t_env *env_list)
 	perror("");
 	free(full_path);
 	free_str_array(env_array);
-	exit(EXIT_FAILURE);
+	exit(126);
 }
 
 int	wait_for_child(pid_t pid)

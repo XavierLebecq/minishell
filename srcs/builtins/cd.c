@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:07 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/24 23:34:02 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/25 22:21:16 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,29 +14,50 @@
 
 static void	*get_target_path(t_command *cmd, t_env *env_list)
 {
-	char	*home;
+	char	*val;
 
 	if (!cmd->args[1])
 	{
-		home = get_env_value(env_list, "HOME");
-		if (!home || !*home)
+		val = get_env_value(env_list, "HOME");
+		if (!val || !*val)
 		{
 			ft_putstr_fd("minishell: cd: HOME not set\n", STDERR_FILENO);
 			return (NULL);
 		}
-		return (home);
+		return (val);
+	}
+	if (!ft_strcmp(cmd->args[1], "-"))
+	{
+		val = get_env_value(env_list, "OLDPWD");
+		if (!val || !*val)
+		{
+			ft_putstr_fd("minishell: cd: OLDPWD not set\n", 2);
+			return (NULL);
+		}
+		return (val);
 	}
 	return (cmd->args[1]);
 }
 
-static int	change_directory(const char *path)
+static int	change_directory_and_display(t_command *cmd, const char *path)
 {
+	char	*tmp;
+
 	if (chdir(path) != 0)
 	{
 		ft_putstr_fd("minishell: cd: ", STDERR_FILENO);
 		ft_putstr_fd((char *)path, STDERR_FILENO);
 		ft_putstr_fd(": No such file or directory\n", STDERR_FILENO);
 		return (0);
+	}
+	if (cmd->args[1] && !ft_strcmp(cmd->args[1], "-"))
+	{
+		tmp = getcwd(NULL, 0);
+		if (tmp)
+		{
+			ft_putendl_fd(tmp, 1);
+			free(tmp);
+		}
 	}
 	return (1);
 }
@@ -85,7 +106,7 @@ void	ft_cd(t_command *cmd, t_env **env_list)
 		cmd->exit_status = 1;
 		return ;
 	}
-	if (!change_directory(path))
+	if (!change_directory_and_display(cmd, path))
 	{
 		free(oldpwd);
 		cmd->exit_status = 1;

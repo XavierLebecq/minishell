@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 19:10:54 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/25 19:23:37 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/27 18:03:27 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,8 +52,18 @@ int	execute_pipeline(t_command *cmd_list, t_shell *shell)
 	if (init_pipes(nb_pipes, &pipes) == -1)
 		return (-1);
 	if (nb_pipes > 0)
+	{
+		if(init_pipes_and_fork(cmd_list, pipes, nb_pipes, shell) == -1)
+		{
+			free_pipes_array(pipes, nb_pipes);
+			return (-1);
+		}
 		cleanup_pipes(pipes, nb_pipes, nb_cmds);
+	}
 	else
+	{
 		execute_command(cmd_list, shell);
+		free_pipes_array(pipes, nb_pipes);
+	}
 	return (0);
 }

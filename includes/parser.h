@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 15:25:21 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/25 13:01:13 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/27 15:16:00 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,6 @@
 /*                                STRUCTURES                                  */
 /*----------------------------------------------------------------------------*/
 
-/* Possible token types if you implement a real parser. */
-
 typedef struct s_shell t_shell;
 
 typedef enum e_token_type
@@ -39,16 +37,6 @@ typedef enum e_token_type
 	TOKEN_DOLLAR,
 	TOKEN_EOF,
 }	t_token_type;
-
-/*
- * Core structure representing a command:
- * - cmd_name: name of the commad
- * - args: array of arguments
- * - input_file / output_file: for redirection
- * - pipe/append_mode: flags for piping, append redirection
- * - next: pointer to the next command in a pipeline
- * - exist_status: store exit code if needed
- */
 
 typedef struct s_command
 {
@@ -69,5 +57,6 @@ typedef struct s_command
 /*----------------------------------------------------------------------------*/
 
 void		simulate_command(const char *input, t_shell *shell);
+t_command	*build_command_list(char **seg, int *count);
 
 #endif

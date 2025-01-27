@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/24 19:02:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/25 19:07:52 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/27 15:09:37 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,4 +72,37 @@ void	free_str_array(char **array)
 		i++;
 	}
 	free(array);
+}
+
+void	free_env_list(t_env **env)
+{
+	t_env	*tmp;
+	t_env	*next;
+
+	if (!env || !*env)
+		return ;
+	tmp = *env;
+	while (tmp)
+	{
+		next = tmp->next;
+		free(tmp->key);
+		free(tmp->value);
+		free(tmp);
+		tmp = next;
+	}
+	*env = NULL;
+}
+
+void	free_command_list(t_command *lst)
+{
+	t_command	*tmp;
+	t_command	*nx;
+
+	tmp = lst;
+	while (tmp)
+	{
+		nx = tmp->next;
+		free_command(tmp);
+		tmp = nx;
+	}
 }

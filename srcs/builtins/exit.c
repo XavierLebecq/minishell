@@ -6,11 +6,41 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:40 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/25 19:43:50 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/26 10:03:45 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+static int	is_valid_number(const char *str)
+{
+	int	i;
+
+	i = 0;
+	if (!str[i])
+		return (0);
+	if (str[i] == '+' || str[i] == '-')
+		i++;
+	while (str[i])
+	{
+		if (!isdigit((unsigned char)str[i]))
+			return (0);
+		i++;
+	}
+	return (1);
+}
+
+static int	is_out_of_range(const char *str)
+{
+	int	len;
+
+	len = ft_strlen(str);
+	if (str[0] == '+' || str[0] == '-')
+		len--;
+	if (len > 19)
+		return (1);
+	return (0);
+}
 
 static void	print_numeric_error(t_command *cmd)
 {
@@ -28,7 +58,7 @@ void	ft_exit(t_command *cmd, t_env **env_list)
 	ft_putstr_fd("exit\n", STDOUT_FILENO);
 	if (!cmd->args[1])
 		exit(0);
-	if (!is_numeric(cmd->args[1]))
+	if (!is_valid_number(cmd->args[1]) || is_out_of_range(cmd->args[1]))
 		print_numeric_error(cmd);
 	exit_code = ft_atoll(cmd->args[1]);
 	if (exit_code < LLONG_MIN || exit_code > LLONG_MAX)

@@ -6,31 +6,33 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 12:10:18 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/25 19:18:16 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/27 18:02:12 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "builtins.h"
 #include "minishell.h"
 
-static void	exec_child(t_command *cmd, t_pipe_info *pipe_info, t_shell *shell)
+static void	exec_child(t_command *cmd, int **pipes, int nb_pipes, int i, t_shell *shell)
 {
-	if (pipe_info->current_index > 0
-		&& dup2(pipe_info->pipes[pipe_info->current_index -1][0],
-		STDIN_FILENO) < 0)
-		perror("dup2");
-	if (pipe_info->current_index < pipe_info->total_pipes
-		&& dup2(pipe_info->pipes[pipe_info->current_index][1],
-		STDOUT_FILENO) < 0)
-		perror("dup2");
-	close_all_pipes(pipe_info->pipes, pipe_info->total_pipes);
-	if (cmd->input_file && handle_input_file(cmd->input_file) == -1)
-		exit(EXIT_FAILURE);
-	if (cmd->output_file && handle_output_file(cmd->output_file) == -1)
-		exit(EXIT_FAILURE);
+	if (i > 0)
+	{
+		if (dup2(pipes[i-1][0], STDIN_FILENO) < 0)
+			perror("dup2 in");
+	}
+	if (i < nb_pipes)
+	{
+		if (dup2(pipes[i][1], STDOUT_FILENO) < 0)
+			perror("dup2 out");
+	}
+	close_all_pipes(pipes, nb_pipes);
+	if (cmd->input_file && handle_input_file(cmd->input_file) < 0)
+		exit(1);
+	if (cmd->output_file && handle_output_file(cmd->output_file) < 0)
+		exit(1);
 	if (!try_execute_builtin(cmd, shell))
 		execute_child_process(cmd, shell->env_list);
-	exit(EXIT_SUCCESS);
+	exit(cmd->exit_status);
 }
 
 int	create_pipes(int **pipes, int nb_pipes)
@@ -62,7 +64,6 @@ int	init_pipes_and_fork(t_command *cmd_list,
 	t_command	*current;
 	pid_t		pid;
 	int			i;
-	t_pipe_info	pipe_info;
 
 	i = 0;
 	current = cmd_list;
@@ -70,15 +71,12 @@ int	init_pipes_and_fork(t_command *cmd_list,
 	{
 		pid = fork();
 		if (pid < 0)
-			return (close_all_pipes_and_free(pipes, nb_pipes));
-		if (pid == 0)
 		{
-			pipe_info.pipes = pipes;
-			pipe_info.current_index = i;
-			pipe_info.total_pipes = nb_pipes;
-			exec_child(current, &pipe_info, shell);
+			return (close_all_pipes_and_free(pipes, nb_pipes));
+			return (-1);
 		}
-		close_unused_pipes(pipes, nb_pipes, i);
+		if (pid == 0)
+			exec_child(current, pipes, nb_pipes, i, shell);
 		current = current->next;
 		i++;
 	}

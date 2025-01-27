@@ -6,30 +6,46 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 11:11:38 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/25 19:08:18 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/26 06:41:23 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+static void	init_minimal_env_posix(t_env **env_list)
+{
+	char	cwd[PATH_MAX];
+
+	if (!env_list)
+		return ;
+	if (!getcwd(cwd, sizeof(cwd)))
+		env_list_add_back(env_list, env_list_new_node("PWD", cwd));
+	env_list_add_back(env_list, env_list_new_node("SHLVL", "1"));
+	env_list_add_back(env_list, env_list_new_node("_", "usr/bin/env"));
+}
 
 static t_env	*env_list_create_node_from_str(char *env_str)
 {
 	char	*key;
 	char	*value;
 	t_env	*new_node;
+	char	*equal_sign;
+	size_t	len;
 
-	key = get_key(env_str);
-	value = get_value(env_str);
-	if (!key || !value)
-	{
-		free(key);
-		free(value);
+	equal_sign = ft_strchr(env_str, '=');
+	if (!equal_sign)
 		return (NULL);
-	}
+	len = equal_sign - env_str;
+	key = malloc(sizeof(char) * (len + 1));
+	if (!key)
+		return (NULL);
+	ft_strncpy(key, env_str, len);
+	key[len] = '\0';
+	value = ft_strdup(equal_sign + 1);
+	if (!value)
+		return (free(key), NULL);
 	new_node = env_list_new_node(key, value);
-	free(key);
-	free(value);
-	return (new_node);
+	return (free(key), free(value), new_node);
 }
 
 t_env	*env_list_init(char **envp)
@@ -51,6 +67,8 @@ t_env	*env_list_init(char **envp)
 		env_list_add_back(&env_list, new_node);
 		i++;
 	}
+	if (!env_list)
+		init_minimal_env_posix(&env_list);
 	return (env_list);
 }
 
@@ -93,23 +111,4 @@ void	env_list_add_back(t_env	**lst, t_env *new_node)
 	while (tmp->next)
 		tmp = tmp->next;
 	tmp->next = new_node;
-}
-
-void	free_env_list(t_env **env)
-{
-	t_env	*tmp;
-	t_env	*next;
-
-	if (!env || !*env)
-		return ;
-	tmp = *env;
-	while (tmp)
-	{
-		next = tmp->next;
-		free(tmp->key);
-		free(tmp->value);
-		free(tmp);
-		tmp = next;
-	}
-	*env = NULL;
 }

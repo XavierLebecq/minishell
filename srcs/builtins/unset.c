@@ -6,29 +6,11 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:27 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/25 18:52:55 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/26 01:56:21 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-static int	is_valid_identifier(const	char *str)
-{
-	int	i;
-
-	if (str == NULL)
-		return (0);
-	if (!ft_isalpha(str[0]) && str[0] != '_')
-		return (0);
-	i = 1;
-	while (str[i] != '\0')
-	{
-		if (!ft_isalnum(str[i]) && str[i] != '_')
-			return (0);
-		i++;
-	}
-	return (1);
-}
 
 static void	display_unset_error(const char *arg)
 {

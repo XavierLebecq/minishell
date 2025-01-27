@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 15:40:26 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/25 10:51:19 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/26 01:50:30 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,8 @@ void	free_env_list(t_env **env);
 char	*get_env_value(t_env *env_list, const char *key);
 int		remove_env_var(t_env **env_list, const char *key);
 t_env	*get_env_node(t_env *env_list, const char *key);
+int		is_valid_identifier(const char *str);
+void	handle_export_plus(t_env **env_list, const char *arg);
 
 /* Env parsing & utilities */
 

@@ -6,12 +6,13 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/24 22:09:05 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/26 06:42:46 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
+//DEBUG CONTROL Z
+//DEBUG CONTROL C 130
 static void	handle_sigint(int sig)
 {
 	(void)sig;
@@ -20,18 +21,19 @@ static void	handle_sigint(int sig)
 	rl_replace_line("", 0);
 	rl_redisplay();
 }
-
+/*
 static void	handle_sigquit(int sig)
 {
 	(void)sig;
 	rl_on_new_line();
 	rl_redisplay();
 }
+*/
 
 static void	setup_signals(void)
 {
 	signal(SIGINT, &handle_sigint);
-	signal(SIGQUIT, &handle_sigquit);
+	signal(SIGQUIT, SIG_IGN);
 }
 
 int	main(int argc, char **argv, char **envp)
@@ -48,11 +50,6 @@ int	main(int argc, char **argv, char **envp)
 	setup_signals();
 	shell.exit_status = 0;
 	shell.env_list = env_list_init(envp);
-	if (!shell.env_list)
-	{
-		perror("env_list_init");
-		return (EXIT_FAILURE);
-	}
 	ft_prompt_loop(&shell);
 	free_env_list(&shell.env_list);
 	rl_clear_history();

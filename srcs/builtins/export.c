@@ -6,56 +6,18 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:25 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/25 18:57:10 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/26 06:38:01 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "builtins.h"
 #include "minishell.h"
 
-// DEBUG rajouter test+=42
-
-static int	is_valid_identifier(const char *str)
-{
-	int	i;
-
-	i = 0;
-	if (!ft_isalpha(str[0]) && str[0] != '_')
-		return (0);
-	while (str[i] && str[i] != '=')
-	{
-		if (!ft_isalnum(str[i]) && str[i] != '_')
-			return (0);
-		i++;
-	}
-	return (1);
-}
-
-static void	update_or_add_env(t_env **env_list, const char *arg)
-{
-	char	*ptr;
-	char	*key;
-	char	*value;
-	int		len;
-
-	ptr = ft_strchr(arg, '=');
-	len = ptr - arg;
-	key = ft_substr(arg, 0, len);
-	value = ft_strdup(ptr + 1);
-	if (key && value)
-	{
-		if (get_env_node(*env_list, key))
-			remove_env_var(env_list, key);
-		env_list_add_back(env_list, env_list_new_node(key, value));
-	}
-	free(key);
-	free(value);
-}
-
-static	void	handle_no_arg(t_command *cmd, t_env **env_list)
+static	void	handle_no_arg(t_command *cmd, t_shell *shell)
 {
 	char	**env_array;
 
-	env_array = convert_env_list_to_array(*env_list);
+	env_array = convert_env_list_to_array(shell->env_list);
 	if (!env_array)
 	{
 		ft_putstr_fd("Error: cant't convert environment.\n", \
@@ -69,29 +31,36 @@ static	void	handle_no_arg(t_command *cmd, t_env **env_list)
 	cmd->exit_status = 0;
 }
 
-void	ft_export(t_command *cmd, t_env **env_list)
+static void	process_export_arg(const char *arg, t_shell *shell, int *err)
 {
-	int	i;
-	int	err;
+	if (!is_valid_identifier(arg))
+	{
+		ft_putstr_fd("minishell: export: '", STDERR_FILENO);
+		ft_putstr_fd((char *)arg, STDERR_FILENO);
+		ft_putstr_fd("': not a valid identifier\n", STDERR_FILENO);
+		*err = 1;
+	}
+	else if (ft_strnstr(arg, "+=", ft_strlen(arg)))
+		handle_export_plus(&shell->env_list, arg);
+	else if (ft_strchr(arg, '='))
+		update_or_add_env(&shell->env_list, arg);
+}
+
+void	ft_export(t_command *cmd, t_shell *shell)
+{
+	int		i;
+	int		err;
 
 	i = 1;
 	err = 0;
 	if (!cmd->args[1])
 	{
-		handle_no_arg(cmd, env_list);
+		handle_no_arg(cmd, shell);
 		return ;
 	}
 	while (cmd->args[i])
 	{
-		if (!is_valid_identifier(cmd->args[i]))
-		{
-			ft_putstr_fd("minishell: export: '", STDERR_FILENO);
-			ft_putstr_fd(cmd->args[i], STDERR_FILENO);
-			ft_putstr_fd("': not a valid identifier\n", STDERR_FILENO);
-			err = 1;
-		}
-		else if (ft_strchr (cmd->args[i], '='))
-			update_or_add_env(env_list, cmd->args[i]);
+		process_export_arg(cmd->args[i], shell, &err);
 		i++;
 	}
 	cmd->exit_status = err;
