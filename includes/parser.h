@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 15:25:21 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/27 15:16:00 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/27 19:44:52 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,5 +58,8 @@ typedef struct s_command
 
 void		simulate_command(const char *input, t_shell *shell);
 t_command	*build_command_list(char **seg, int *count);
+int			print_parse_error(const char *token);
+int			handle_redir_out(t_command *cmd, char **tok, int *i, int append);
+int			handle_redir_in(t_command *cmd, char **tok, int *i, int heredoc);
 
 #endif

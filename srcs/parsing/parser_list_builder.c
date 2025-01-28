@@ -6,32 +6,80 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 15:11:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/27 15:36:25 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/27 23:42:02 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
+static int	parse_token_loop(t_command *cmd, char **tok, int *j)
+{
+	int	i;
+
+	i = 0;
+	while (tok[i])
+	{
+		if (!ft_strcmp(tok[i], ">"))
+		{
+			if (handle_redir_out(cmd, tok, &i, 0))
+				return (1);
+		}
+		else if (!ft_strcmp(tok[i], ">>"))
+		{
+			if (handle_redir_out(cmd, tok, &i, 1))
+				return (1);
+		}
+		else if (!ft_strcmp(tok[i], "<"))
+		{
+			if (handle_redir_in(cmd, tok, &i, 0))
+				return (1);
+		}
+		else if (!ft_strcmp(tok[i], "<<"))
+		{
+			if (handle_redir_in(cmd, tok, &i, 1))
+				return (1);
+		}
+		else
+		{
+			cmd->args[*j] = ft_strdup(tok[i]);
+			if (!cmd->args[*j])
+				return (1);
+			(*j)++;
+			i++;
+		}
+	}
+	return (0);
+}
+
 static t_command	*parse_command_segment(const char *seg)
 {
 	char		**tok;
 	t_command	*cmd;
+	int			j;
 
 	tok = ft_split(seg, ' ');
-	if (!tok || !tok[0])
-	{
-		free_str_array(tok);
+	if (!tok)
 		return (NULL);
-	}
-	cmd = malloc(sizeof(t_command));
+	cmd = ft_calloc(1, sizeof(t_command));
 	if (!cmd)
 	{
 		free_str_array(tok);
 		return (NULL);
 	}
-	ft_bzero(cmd, sizeof(t_command));
-	cmd->args = tok;
-	cmd->cmd_name = ft_strdup(tok[0]);
+	cmd->args = ft_calloc(ft_strlen(seg) + 1, sizeof(char *));
+	if (!cmd->args)
+	{
+		free_str_array(tok);
+		free(cmd);
+		return (NULL);
+	}
+	j = 0;
+	if (parse_token_loop(cmd, tok, &j))
+		ft_putstr_fd("minishell: parse error in tokens\n", STDERR_FILENO);
+	cmd->args[j] = NULL;
+	if (cmd->args[0])
+		cmd->cmd_name = ft_strdup(cmd->args[0]);
+	free_str_array(tok);
 	return (cmd);
 }
 

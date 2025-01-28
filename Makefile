@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/01/27 17:43:17 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/01/27 19:48:28 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -54,7 +54,8 @@ SRC_ENV = \
 
 SRC_PARSING = \
 	parsing/simple_parser.c \
-	parsing/parser_list_builder.c
+	parsing/parser_list_builder.c \
+	parsing/parse_redirections.c
 
 SRC_BUILTINS = \
 	builtins/pwd.c \
