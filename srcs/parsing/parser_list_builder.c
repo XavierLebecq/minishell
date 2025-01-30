@@ -6,50 +6,11 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 15:11:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/27 23:42:02 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/28 10:11:14 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-static int	parse_token_loop(t_command *cmd, char **tok, int *j)
-{
-	int	i;
-
-	i = 0;
-	while (tok[i])
-	{
-		if (!ft_strcmp(tok[i], ">"))
-		{
-			if (handle_redir_out(cmd, tok, &i, 0))
-				return (1);
-		}
-		else if (!ft_strcmp(tok[i], ">>"))
-		{
-			if (handle_redir_out(cmd, tok, &i, 1))
-				return (1);
-		}
-		else if (!ft_strcmp(tok[i], "<"))
-		{
-			if (handle_redir_in(cmd, tok, &i, 0))
-				return (1);
-		}
-		else if (!ft_strcmp(tok[i], "<<"))
-		{
-			if (handle_redir_in(cmd, tok, &i, 1))
-				return (1);
-		}
-		else
-		{
-			cmd->args[*j] = ft_strdup(tok[i]);
-			if (!cmd->args[*j])
-				return (1);
-			(*j)++;
-			i++;
-		}
-	}
-	return (0);
-}
 
 static t_command	*parse_command_segment(const char *seg)
 {

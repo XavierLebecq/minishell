@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 12:10:18 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/27 18:02:12 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/28 10:03:29 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static void	exec_child(t_command *cmd, int **pipes, int nb_pipes, int i, t_shell
 {
 	if (i > 0)
 	{
-		if (dup2(pipes[i-1][0], STDIN_FILENO) < 0)
+		if (dup2(pipes[i - 1][0], STDIN_FILENO) < 0)
 			perror("dup2 in");
 	}
 	if (i < nb_pipes)
