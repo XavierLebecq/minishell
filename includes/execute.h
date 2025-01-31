@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 15:36:30 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/25 19:23:59 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/31 19:29:29 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ typedef struct s_pipe_info
 
 /* Single command execution */
 
+void	exec_single_no_pipe(t_command *cmd, t_shell *shell);
 int		execute_command(t_command *cmd, t_shell *shell);
 void	execute_child_process(t_command *cmd, t_env *env_list);
 int		wait_for_child(pid_t pid);

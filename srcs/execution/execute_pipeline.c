@@ -6,14 +6,14 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 12:10:18 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/28 10:03:29 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/31 12:51:19 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "builtins.h"
 #include "minishell.h"
 
-static void	exec_child(t_command *cmd, int **pipes, int nb_pipes, int i, t_shell *shell)
+static void	handle_dup_pipes(int **pipes, int nb_pipes, int i)
 {
 	if (i > 0)
 	{
@@ -26,10 +26,14 @@ static void	exec_child(t_command *cmd, int **pipes, int nb_pipes, int i, t_shell
 			perror("dup2 out");
 	}
 	close_all_pipes(pipes, nb_pipes);
+}
+
+static void	child_procedure(t_command *cmd, t_shell *shell)
+{
 	if (cmd->input_file && handle_input_file(cmd->input_file) < 0)
-		exit(1);
+		exit (1);
 	if (cmd->output_file && handle_output_file(cmd->output_file) < 0)
-		exit(1);
+		exit (1);
 	if (!try_execute_builtin(cmd, shell))
 		execute_child_process(cmd, shell->env_list);
 	exit(cmd->exit_status);
@@ -65,18 +69,20 @@ int	init_pipes_and_fork(t_command *cmd_list,
 	pid_t		pid;
 	int			i;
 
-	i = 0;
 	current = cmd_list;
+	i = 0;
 	while (current)
 	{
 		pid = fork();
 		if (pid < 0)
 		{
 			return (close_all_pipes_and_free(pipes, nb_pipes));
-			return (-1);
 		}
 		if (pid == 0)
-			exec_child(current, pipes, nb_pipes, i, shell);
+		{
+			handle_dup_pipes(pipes, nb_pipes, i);
+			child_procedure(current, shell);
+		}
 		current = current->next;
 		i++;
 	}

@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/01/28 10:40:01 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/01/31 19:30:14 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -77,7 +77,8 @@ SRC_EXEC = \
 	execution/execute_pipeline.c \
 	execution/utils_pipeline.c \
 	execution/utils_execution_pipeline.c \
-	execution/find_executable.c
+	execution/find_executable.c \
+	execution/exec_single_no_pipe.c
 
 SRC_FILES = \
 	$(MAIN_FILE) \

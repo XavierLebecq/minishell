@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 19:12:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/28 10:05:16 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/01/31 19:28:00 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,13 +40,10 @@ static void	parse_and_execute(const char *input, t_shell *shell)
 		return ;
 	}
 	if (n == 1)
-	{
-		if (!try_execute_builtin(lst, shell))
-			execute_command(lst, shell);
-		shell->exit_status = lst->exit_status;
-	}
+		exec_single_no_pipe(lst, shell);
 	else
 		execute_pipeline(lst, shell);
+	shell->exit_status = lst->exit_status;
 	free_command_list(lst);
 }
 
