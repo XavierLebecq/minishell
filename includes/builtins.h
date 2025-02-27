@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 15:33:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/26 01:54:54 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/02/24 16:05:05 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@
 /*                                STRUCTURE                                   */
 /*----------------------------------------------------------------------------*/
 
-typedef struct s_shell t_shell;
+typedef struct s_shell	t_shell;
 
 typedef struct s_builtin
 {

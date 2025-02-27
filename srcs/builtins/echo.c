@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:08:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/25 19:11:39 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/02/27 12:56:40 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ void	ft_echo(t_command *cmd, t_shell *shell)
 	int		i;
 
 	newline = 1;
-	i = 1;
+	i = 0;
 	while (cmd->args[i] && has_only_n_flag(cmd->args[i]))
 	{
 		newline = 0;

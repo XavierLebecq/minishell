@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/01/31 19:30:14 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/02/27 03:04:51 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -42,7 +42,8 @@ MAIN_FILE = \
 
 SRC_UTILS = \
 	utils/utils.c \
-	utils/utils_free.c
+	utils/utils_free.c \
+	utils/lexer_utils.c
 
 SRC_ENV = \
 	env_list/env_list_init.c \
@@ -54,9 +55,8 @@ SRC_ENV = \
 
 SRC_PARSING = \
 	parsing/simple_parser.c \
-	parsing/parser_list_builder.c \
-	parsing/parse_redirections.c \
-	parsing/parse_token_loop.c
+	parsing/parser_utils.c \
+	parsing/lexer.c
 
 SRC_BUILTINS = \
 	builtins/pwd.c \

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:40 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/26 10:03:45 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/02/27 17:07:13 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ static int	is_valid_number(const char *str)
 		i++;
 	while (str[i])
 	{
-		if (!isdigit((unsigned char)str[i]))
+		if (!ft_isdigit((unsigned char)str[i]))
 			return (0);
 		i++;
 	}
@@ -50,11 +50,17 @@ static void	print_numeric_error(t_command *cmd)
 	exit(2);
 }
 
-void	ft_exit(t_command *cmd, t_env **env_list)
+void	ft_exit(t_command *cmd, t_shell *shell)
 {
 	long long	exit_code;
 
-	(void)env_list;
+	(void)shell;
+
+	if (!cmd->args)
+	{
+		ft_putstr_fd("exit\n", STDERR_FILENO);
+		exit(1);
+	}
 	ft_putstr_fd("exit\n", STDOUT_FILENO);
 	if (!cmd->args[1])
 		exit(0);
