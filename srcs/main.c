@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/31 21:18:48 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/19 03:24:54 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,16 @@ static void	handle_sigint(int sig)
 	rl_redisplay();
 }
 
+static void	handle_sigquit(int sig)
+{
+	(void) sig;
+	ft_putstr_fd("Quit (core dumped)\n", STDOUT_FILENO);
+}
+
 static void	setup_signals(void)
 {
 	signal(SIGINT, &handle_sigint);
-	signal(SIGQUIT, SIG_IGN);
+	signal(SIGQUIT, &handle_sigquit);
 }
 
 int	main(int argc, char **argv, char **envp)
