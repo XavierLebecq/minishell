@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 11:11:38 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/26 06:41:23 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/19 04:34:44 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,11 +26,11 @@ static void	init_minimal_env_posix(t_env **env_list)
 
 static t_env	*env_list_create_node_from_str(char *env_str)
 {
+	char	*equal_sign;
+	size_t	len;
 	char	*key;
 	char	*value;
 	t_env	*new_node;
-	char	*equal_sign;
-	size_t	len;
 
 	equal_sign = ft_strchr(env_str, '=');
 	if (!equal_sign)
@@ -45,6 +45,8 @@ static t_env	*env_list_create_node_from_str(char *env_str)
 	if (!value)
 		return (free(key), NULL);
 	new_node = env_list_new_node(key, value);
+	if (new_node)
+		new_node->exported = 1;
 	return (free(key), free(value), new_node);
 }
 
@@ -81,10 +83,7 @@ t_env	*env_list_new_node(const char *key, const char *value)
 		return (NULL);
 	new_node->key = ft_strdup(key);
 	if (!new_node->key)
-	{
-		free(new_node);
-		return (NULL);
-	}
+		return (free(new_node), NULL);
 	new_node->value = ft_strdup(value);
 	if (!new_node->value)
 	{
@@ -92,6 +91,7 @@ t_env	*env_list_new_node(const char *key, const char *value)
 		free(new_node);
 		return (NULL);
 	}
+	new_node->exported = 0;
 	new_node->next = NULL;
 	return (new_node);
 }
