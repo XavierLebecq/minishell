@@ -6,34 +6,42 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 03:18:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/25 19:03:23 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/19 04:45:30 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-/* Displays the minishell prompt */
+static int	read_input_and_check(t_shell *shell, char *prompt, char **input)
+{
+	(void)shell;
+	*input = readline(prompt);
+	free(prompt);
+	if (!*input)
+	{
+		ft_putstr_fd("exit\n", STDOUT_FILENO);
+		return (0);
+	}
+	if (**input)
+		add_history(*input);
+	return (1);
+}
 
 static int	handle_prompt_iteration(const char *user, t_shell *shell)
 {
 	char		*prompt;
 	char		*input;
+	int			ret;
 
+	prompt = NULL;
+	input = NULL;
 	prompt = ft_strjoin(user, "@minishell> ");
 	if (!prompt)
 	{
 		perror("malloc");
 		return (1);
 	}
-	input = readline(prompt);
-	free(prompt);
-	if (!input)
-	{
-		ft_putstr_fd("exit\n", STDOUT_FILENO);
-		return (0);
-	}
-	if (*input)
-		add_history(input);
+	ret = read_input_and_check(shell, prompt, &input);
 	simulate_command(input, shell);
 	free(input);
 	return (1);
@@ -42,13 +50,17 @@ static int	handle_prompt_iteration(const char *user, t_shell *shell)
 int	ft_prompt_loop(t_shell *shell)
 {
 	const char	*user;
+	int			ret_value;
 
+	user = NULL;
+	ret_value = 0;
 	user = get_env_value(shell->env_list, "USER");
 	if (!user)
 		user = "unknown";
 	while (1)
 	{
-		if (!handle_prompt_iteration(user, shell))
+		ret_value = handle_prompt_iteration(user, shell);
+		if (!ret_value)
 			break ;
 	}
 	return (0);
