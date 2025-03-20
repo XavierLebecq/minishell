@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 14:25:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/20 08:23:26 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/20 08:27:32 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,12 @@ void	ft_colon(t_command *cmd , t_shell *shell)
 {
 	(void)cmd;
 	(void)shell;
+}
+
+void	ft_exclamation(t_command *cmd, t_shell *shell)
+{
+	shell->exit_status = 1;
+	cmd->exit_status = 1;
 }
 
 t_builtin	*get_builtins(void)
@@ -29,6 +35,7 @@ t_builtin	*get_builtins(void)
 	{"cd", &ft_cd},
 	{"export", &ft_export},
 	{":", &ft_colon},
+	{"!", &ft_exclamation},
 	{NULL, NULL}
 	};
 

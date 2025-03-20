@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/20 08:24:52 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/20 08:28:01 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,5 +128,6 @@ void		wait_all_children(int nb_cmds);
 int			get_command_count(t_command *cmd_list);
 int			execute_command(t_command *cmd, t_shell *shell);
 void		ft_colon(t_command *cmd, t_shell *shell);
+void		ft_exclamation(t_command *cmd, t_shell *shell);
 
 #endif
