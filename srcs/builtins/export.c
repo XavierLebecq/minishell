@@ -6,11 +6,10 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:25 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/26 06:38:01 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/19 05:44:02 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "builtins.h"
 #include "minishell.h"
 
 static	void	handle_no_arg(t_command *cmd, t_shell *shell)

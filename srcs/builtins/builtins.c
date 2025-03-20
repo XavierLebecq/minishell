@@ -6,11 +6,10 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 14:25:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/25 19:02:42 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/19 05:44:15 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "builtins.h"
 #include "minishell.h"
 
 t_builtin	*get_builtins(void)

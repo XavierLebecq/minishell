@@ -6,19 +6,19 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:07 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/25 22:21:16 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/20 02:07:19 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static void	*get_target_path(t_command *cmd, t_env *env_list)
+static void	*get_target_path(t_command *cmd, t_shell *shell)
 {
 	char	*val;
 
 	if (!cmd->args[1])
 	{
-		val = get_env_value(env_list, "HOME");
+		val = get_env_value(shell->env_list, "HOME");
 		if (!val || !*val)
 		{
 			ft_putstr_fd("minishell: cd: HOME not set\n", STDERR_FILENO);
@@ -28,7 +28,7 @@ static void	*get_target_path(t_command *cmd, t_env *env_list)
 	}
 	if (!ft_strcmp(cmd->args[1], "-"))
 	{
-		val = get_env_value(env_list, "OLDPWD");
+		val = get_env_value(shell->env_list, "OLDPWD");
 		if (!val || !*val)
 		{
 			ft_putstr_fd("minishell: cd: OLDPWD not set\n", 2);
@@ -71,7 +71,7 @@ static void	update_env_var(t_env **env_list, const char *key, const char *value)
 	}
 }
 
-static void	update_pwd_and_oldpwd(t_env **env_list, char *oldpwd)
+static void	update_pwd_and_oldpwd(t_shell *shell, char *oldpwd)
 {
 	char	*newpwd;
 
@@ -82,18 +82,18 @@ static void	update_pwd_and_oldpwd(t_env **env_list, char *oldpwd)
 		free(oldpwd);
 		return ;
 	}
-	update_env_var(env_list, "OLDPWD", oldpwd);
-	update_env_var(env_list, "PWD", newpwd);
+	update_env_var(&shell->env_list, "OLDPWD", oldpwd);
+	update_env_var(&shell->env_list, "PWD", newpwd);
 	free(oldpwd);
 	free(newpwd);
 }
 
-void	ft_cd(t_command *cmd, t_env **env_list)
+void	ft_cd(t_command *cmd, t_shell *shell)
 {
 	char	*path;
 	char	*oldpwd;
 
-	path = get_target_path(cmd, *env_list);
+	path = get_target_path(cmd, shell);
 	if (!path)
 	{
 		cmd->exit_status = 1;
@@ -112,6 +112,6 @@ void	ft_cd(t_command *cmd, t_env **env_list)
 		cmd->exit_status = 1;
 		return ;
 	}
-	update_pwd_and_oldpwd(env_list, oldpwd);
+	update_pwd_and_oldpwd(shell, oldpwd);
 	cmd->exit_status = 0;
 }

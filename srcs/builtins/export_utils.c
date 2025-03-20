@@ -6,11 +6,10 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/26 01:34:27 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/26 06:45:03 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/19 06:52:02 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "builtins.h"
 #include "minishell.h"
 
 int	is_valid_identifier(const char *str)
@@ -81,11 +80,13 @@ void	update_or_add_env_plus(t_env **env_list, const char *key,
 {
 	t_env	*existing;
 	char	*new_val;
+	t_env	*newv;
 
 	existing = get_env_node(*env_list, key);
 	if (!existing)
 	{
-		env_list_add_back(env_list, env_list_new_node(key, to_append));
+		newv = env_list_new_node(key, to_append);
+		env_list_add_back(env_list, newv);
 		return ;
 	}
 	new_val = ft_strjoin(existing->value, to_append);

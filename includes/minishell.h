@@ -6,18 +6,12 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/02/27 02:50:38 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/20 06:52:21 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
-
-/*----------------------------------------------------------------------------*/
-/*                                 INCLUDES                                   */
-/*----------------------------------------------------------------------------*/
-
-/* System Libraries (Standard Libraries) */
 
 # include <signal.h>
 # include <stdio.h>
@@ -27,19 +21,17 @@
 # include <unistd.h>
 # include <fcntl.h>
 # include <sys/wait.h>
+# include <sys/stat.h>
 # include <limits.h>
-
-/* Local libraries (Project-Specific Libraries) */
-
 # include "libft.h"
-# include "parser.h"
-# include "execute.h"
-# include "env.h"
-# include "lexer.h"
 
-/*----------------------------------------------------------------------------*/
-/*                                 STRUCTURE                                  */
-/*----------------------------------------------------------------------------*/
+typedef struct s_env
+{
+	char			*key;
+	char			*value;
+	int				exported;
+	struct s_env	*next;
+}	t_env;
 
 typedef struct s_shell
 {
@@ -47,24 +39,93 @@ typedef struct s_shell
 	int		exit_status;
 }	t_shell;
 
-/*----------------------------------------------------------------------------*/
-/*                            FUNCTION_PROTOTYPES                             */
-/*----------------------------------------------------------------------------*/
+typedef struct s_command
+{
+	char				*cmd_name;
+	char				**args;
+	char				*input_file;
+	char				*output_file;
+	int					pipe;
+	int					append_mode;
+	char				*heredoc_delim;
+	int					error_pipe;
+	struct s_command	*next;
+	int					exit_status;
+}	t_command;
 
-/* Prompt handling functions */
+typedef enum e_tok_type
+{
+	TOK_WORD,
+	TOK_PIPE,
+	TOK_REDIR_IN,
+	TOK_REDIR_OUT,
+	TOK_APPEND,
+	TOK_HEREDOC,
+	TOK_EOF,
+	TOK_ERROR
+}	t_tok_type;
 
-int			ft_prompt_loop(t_shell *shell);
+typedef struct s_token
+{
+	char			*value;
+	t_tok_type		type;
+	struct s_token	*next;
+}	t_token;
 
-/* Utility functions */
+typedef struct s_builtin
+{
+	char	*name;
+	void	(*func)(t_command *cmd, t_shell *shell);
+}	t_builtin;
 
 int			ft_strcmp(const char *s1, const char *s2);
-long long	ft_atoll(const char *str);
+int			ft_prompt_loop(t_shell *shell);
+t_env		*env_list_init(char **envp);
+void		free_env_list(t_env **env);
+void		env_list_add_back(t_env **lst, t_env *new_node);
+t_env		*env_list_new_node(const char *key, const char *value);
 char		*ft_strncpy(char *dest, const char *src, size_t n);
-
-/* Command cleaning */
-
-void		free_command(t_command *cmd);
-void		free_str_array(char **env_array);
+void		free_partial_env_array(char **env_array, int count);
+t_command	*init_command(void);
+t_token		*lexer(const char *line);
+void		free_token_list(t_token **lst);
+int			execute_pipeline(t_command *cmd_list, t_shell *shell);
 void		free_command_list(t_command *lst);
+void		lexer_add(t_token **list, const char *str, t_tok_type type);
+long long	ft_atoll(const char *str);
+int			is_valid_identifier(const char *str);
+int			remove_env_var(t_env **env_list, const char *key);
+char		*get_env_value(t_env *env_list, const char *key);
+char		**convert_env_list_to_array(t_env *env_list);
+void		sort_env_array(char **env_array);
+void		print_env_sorted(char **sorted_env);
+void		free_str_array(char **env_array);
+void		handle_export_plus(t_env **env_list, const char *arg);
+void		update_or_add_env(t_env **env_list, const char *arg);
+void		update_or_add_env_plus(t_env **env_list, const char *key, const char *to_append);
+t_env		*get_env_node(t_env *env_list, const char *key);
+void		ft_pwd(t_command *cmd, t_shell *shell);
+void		ft_exit(t_command *cmd, t_shell *shell);
+void		ft_echo(t_command *cmd, t_shell *shell);
+void		ft_unset(t_command *cmd, t_shell *shell);
+void		ft_env(t_command *cmd, t_shell *shell);
+void		ft_cd(t_command *cmd, t_shell *shell);
+void		ft_export(t_command *cmd, t_shell *shell);
+void		simulate_command(const char *input, t_shell *shell);
+char		*read_multiline_if_needed(char *inital_input);
+int			handle_input_file(const char *input_file);
+int			handle_output_file(const char *output_file, int append_mode);
+int			try_execute_builtin(t_command *cmd, t_shell *shell);
+int			handle_heredoc(const char *delim);
+void		execute_child_process(t_command *cmd, t_env *env_list);
+char		*find_executable(t_env *env_list, const char *cmd_name);
+void		close_all_pipes(int **pipes, int nb_pipes);
+int			close_all_pipes_and_free(int **pipes, int nb_pipes);
+int			init_pipes_and_fork(t_command *cmd_list, int **pipes,
+				int nb_pipes, t_shell *shell);
+void		free_pipes_array(int **pipes, int nb_pipes);
+void		wait_all_children(int nb_cmds);
+int			get_command_count(t_command *cmd_list);
+int			execute_command(t_command *cmd, t_shell *shell);
 
 #endif

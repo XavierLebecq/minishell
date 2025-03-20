@@ -6,12 +6,8 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/02/27 03:04:51 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/03/20 03:42:07 by xlebecq          ###   ########.fr        #
 #                                                                              #
-# **************************************************************************** #
-
-# **************************************************************************** #
-#                               CONFIGURATION                                  #
 # **************************************************************************** #
 
 NAME = minishell
@@ -32,10 +28,6 @@ CFLAGS += -I$(HEADER_DIR) -I$(LIBFT_DIR)
 BLUE  = \033[34m
 GREEN = \033[32m
 RESET = \033[0m
-
-# **************************************************************************** #
-#                               SOURCES FILES                                  #
-# **************************************************************************** #
 
 MAIN_FILE = \
 	main.c
@@ -78,7 +70,8 @@ SRC_EXEC = \
 	execution/utils_pipeline.c \
 	execution/utils_execution_pipeline.c \
 	execution/find_executable.c \
-	execution/exec_single_no_pipe.c
+	execution/exec_single_no_pipe.c \
+	execution/multiline_input.c
 
 SRC_FILES = \
 	$(MAIN_FILE) \
@@ -91,10 +84,6 @@ SRC_FILES = \
 SRCS = $(addprefix $(SRCS_DIR), $(SRC_FILES))
 OBJS = $(addprefix $(OBJS_DIR), $(SRC_FILES:.c=.o))
 
-# **************************************************************************** #
-#                                  TARGETS                                     #
-# **************************************************************************** #
-
 all: $(LIBFT) $(NAME)
 
 $(LIBFT):
@@ -104,18 +93,10 @@ $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -L$(LIBFT_DIR) -lft $(LIBS) -o $(NAME)
 	@echo "$(BLUE)[LINK]$(RESET) $(GREEN)$(NAME) successfully built.$(RESET)"
 
-# **************************************************************************** #
-#                           OBJECT COMPILATION RULE                            #
-# **************************************************************************** #
-
 $(OBJS_DIR)%.o: $(SRCS_DIR)%.c
 	mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 	@echo "$(BLUE)[CC]$(RESET) compiling $<"
-
-# **************************************************************************** #
-#                                 CLEANING                                     #
-# **************************************************************************** #
 
 clean:
 	$(MAKE) clean -C $(LIBFT_DIR)
@@ -128,10 +109,6 @@ fclean: clean
 	@echo "$(GREEN)Fully cleaned $(NAME).$(RESET)"
 
 re: fclean all
-
-# **************************************************************************** #
-#                                 DEBUGGING                                    #
-# **************************************************************************** #
 
 run: all
 	@echo "$(GREEN)Starting $(NAME)...$(RESET)"
@@ -151,15 +128,7 @@ asan: $(LIBFT) $(NAME)
 norm:
 	norminette $(SRCS_DIR) $(HEADER_DIR) $(LIBFT_DIR)
 
-# **************************************************************************** #
-#                                 DEPENDENCY                                   #
-# **************************************************************************** #
-
 -include $(OBJS:.o=.d)
-
-# **************************************************************************** #
-#                               PHONY TARGETS                                  #
-# **************************************************************************** #
 
 .PHONY: all clean fclean re run valgrind asan norm
 
