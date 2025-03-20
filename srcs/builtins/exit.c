@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:40 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/02/27 17:07:13 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/20 11:38:02 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,8 +54,8 @@ void	ft_exit(t_command *cmd, t_shell *shell)
 {
 	long long	exit_code;
 
+	free_env_list(&shell->env_list);
 	(void)shell;
-
 	if (!cmd->args)
 	{
 		ft_putstr_fd("exit\n", STDERR_FILENO);
