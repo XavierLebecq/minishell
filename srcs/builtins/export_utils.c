@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/26 01:34:27 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/19 06:52:02 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/20 11:36:29 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,13 +28,6 @@ int	is_valid_identifier(const char *str)
 	return (1);
 }
 
-int	display_export_error(const char *arg)
-{
-	ft_putstr_fd("minishell: export: '", STDERR_FILENO);
-	ft_putstr_fd((char *)arg, STDERR_FILENO);
-	ft_putstr_fd("': not a valid identifier\n", STDERR_FILENO);
-	return (1);
-}
 
 void	handle_export_plus(t_env **env_list, const char *arg)
 {
@@ -60,6 +53,7 @@ void	update_or_add_env(t_env **env_list, const char *arg)
 	char	*key;
 	char	*value;
 	size_t	len;
+	t_env	*newv;
 
 	equal_sign = ft_strchr(arg, '=');
 	if (!equal_sign)
@@ -70,7 +64,8 @@ void	update_or_add_env(t_env **env_list, const char *arg)
 	if (!key && !value)
 		return ((void)(free(key), free(value)));
 	remove_env_var(env_list, key);
-	env_list_add_back(env_list, env_list_new_node(key, value));
+	newv = env_list_new_node(key, value);
+	env_list_add_back(env_list, newv);
 	free(key);
 	free(value);
 }

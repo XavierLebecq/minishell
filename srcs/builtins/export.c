@@ -6,12 +6,41 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:25 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/19 05:44:02 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/20 11:35:07 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
+static void	export_equal(const char *arg, t_shell *shell)
+{
+	t_env	*existing;
+
+	existing = NULL;
+	remove_env_var(&shell->env_list, arg);
+	update_or_add_env(&shell->env_list, arg);
+	existing = get_env_node(shell->env_list, arg);
+	if (existing)
+		existing->exported = 1;
+}
+
+static void	export_no_equal(const char *arg, t_shell *shell)
+{
+	t_env	*existing;
+	t_env	*newv;
+
+	existing = get_env_node(shell->env_list, arg);
+	if (existing)
+		existing->exported = 1;
+	else
+	{
+		newv = env_list_new_node(arg, "");
+		if (newv)
+			newv->exported = 1;
+		env_list_add_back(&shell->env_list, newv);
+	}
+}
+	
 static	void	handle_no_arg(t_command *cmd, t_shell *shell)
 {
 	char	**env_array;
@@ -32,17 +61,29 @@ static	void	handle_no_arg(t_command *cmd, t_shell *shell)
 
 static void	process_export_arg(const char *arg, t_shell *shell, int *err)
 {
+	char	*str_found;
+
 	if (!is_valid_identifier(arg))
 	{
 		ft_putstr_fd("minishell: export: '", STDERR_FILENO);
 		ft_putstr_fd((char *)arg, STDERR_FILENO);
 		ft_putstr_fd("': not a valid identifier\n", STDERR_FILENO);
 		*err = 1;
+		return ;
 	}
-	else if (ft_strnstr(arg, "+=", ft_strlen(arg)))
+	str_found = ft_strnstr(arg, "+=", ft_strlen(arg));
+	if (str_found)
+	{
 		handle_export_plus(&shell->env_list, arg);
-	else if (ft_strchr(arg, '='))
-		update_or_add_env(&shell->env_list, arg);
+		return ;
+	}
+	str_found = ft_strchr(arg, '=');
+	if (str_found)
+	{
+		export_equal(arg, shell);
+		return ;
+	}
+	export_no_equal(arg, shell);
 }
 
 void	ft_export(t_command *cmd, t_shell *shell)
