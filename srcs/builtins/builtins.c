@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 14:25:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/20 10:32:01 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/20 11:47:20 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ int	try_execute_builtin(t_command *cmd, t_shell *shell)
 		{
 			if (!ft_strcmp(builtins[i].name, "echo")
 				|| !ft_strcmp(builtins[i].name, "pwd")
-				|| !ft_strcmp(builtins[i].name, "pwd"))
+				|| !ft_strcmp(builtins[i].name, "env"))
 				fork_and_run_builtin(builtins[i].func, cmd, shell);
 			else
 				builtins[i].func(cmd, shell);
