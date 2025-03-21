@@ -6,86 +6,86 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 19:12:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/02/27 17:35:45 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/20 21:32:00 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static void	add_argument_or_cmd_name(t_command *cmd, const char *value);
-static int	is_line_all_spaces(const char *input);
-static t_command	*parser(t_token *tokens);
-static int	check_line_and_lexer(const char *input, t_shell *shell,
-	t_token **tokens);
-
-static void	add_argument_or_cmd_name(t_command *cmd, const char *value)
+static int	parse_one_token_part2(t_token *tmp, t_command **cur, t_shell *s)
 {
-	if (!cmd->args)
-	{
-		cmd->cmd_name = ft_strdup(value);
-		cmd->args = malloc(sizeof(char *) * 2);
-		cmd->args[0] = ft_strdup(value);
-		cmd->args[1] = NULL;
-	}
-	else
-	{
-		int		i;
-		char	**new_args;
-		
-		i = 0;
-		while (cmd->args[i])
-			i++;
-		new_args = malloc(sizeof(char *) * (i + 2));
-		new_args[i + 1] = NULL;
-		new_args[i] = ft_strdup(value);
-		while (--i >= 0)
-			new_args[i] = cmd->args[i];
-		free(cmd->args);
-		cmd->args = new_args;
-	}
-}
+	int	ret;
 
-static int	is_line_all_spaces(const char *input)
-{
-	int	i;
-
-	i = 0;
-	while (input[i])
+	if (tmp->type == TOK_REDIR_OUT
+		|| tmp->type == TOK_APPEND
+		|| tmp->type == TOK_REDIR_IN
+		|| tmp->type == TOK_HEREDOC)
 	{
-		if (input[i] != ' ' && input[i] != '\t')
+		ret = parse_redirection(*cur, &tmp, s);
+		if (ret == 0)
 			return (0);
-		i++;
 	}
 	return (1);
 }
 
-static t_command	*parser(t_token *tokens)
+static int	parse_one_token(t_token *tmp, t_command **cur, t_command *lst,
+		t_shell *s)
+{
+	int	ret;
+
+	if (tmp->type == TOK_ERROR)
+		return (parse_error_token(tmp, lst, s));
+	if (tmp->type == TOK_WORD)
+	{
+		add_argument_or_cmd_name(*cur, tmp->value, s);
+		return (1);
+	}
+	if (tmp->type == TOK_PIPE)
+	{
+		ret = parse_pipe(cur, &tmp, s);
+		if (ret == 0)
+			return (0);
+		return (1);
+	}
+	ret = parse_one_token_part2(tmp, cur, s);
+	return (ret);
+}
+
+static t_command	*parser(t_token *tokens, t_shell *s)
 {
 	t_command	*cmd_list;
 	t_command	*cur;
 	t_token		*tmp;
+	int			ok;
 
-	cur = init_command();
-	cmd_list = cur;
+	cmd_list = init_command();
+	cur = cmd_list;
 	tmp = tokens;
 	while (tmp)
 	{
-		if (tmp->type == TOK_WORD)
-			add_argument_or_cmd_name(cur, tmp->value);
-		else if (tmp->type == TOK_PIPE)
-		{
-			cur->pipe = 1;
-			cur->next = init_command();
-			cur = cur->next;
-		}
+		ok = parse_one_token(tmp, &cur, cmd_list, s);
+		if (ok == 0)
+			return (NULL);
 		tmp = tmp->next;
+	}
+	if (cmd_list && !cmd_list->cmd_name
+		&& !cmd_list->input_file
+		&& !cmd_list->output_file
+		&& !cmd_list->heredoc_delim
+		&& !cmd_list->next)
+	{
+		free_command_list(cmd_list);
+		cmd_list = NULL;
 	}
 	return (cmd_list);
 }
 
-static int	check_line_and_lexer(const char *input, t_shell *shell, t_token **tokens)
+static int	check_line_and_lexer(const char *input, t_shell *shell,
+		t_token **tokens)
 {
-	if (!input || !*input || is_line_all_spaces(input))
+	if (!input)
+		return (1);
+	if (!*input)
 	{
 		shell->exit_status = 0;
 		return (1);
@@ -103,21 +103,16 @@ void	simulate_command(const char *input, t_shell *shell)
 {
 	t_token		*tokens;
 	t_command	*cmds;
-	int			stop;
+	int			ret;
 
-	tokens = NULL;
+	ret = 0;
 	cmds = NULL;
-	stop = check_line_and_lexer(input, shell, &tokens);
-	if (stop)
+	ret = check_line_and_lexer(input, shell, &tokens);
+	if (ret != 0)
 		return ;
-	cmds = parser(tokens);
+	cmds = parser(tokens, shell);
 	free_token_list(&tokens);
 	if (!cmds)
-	{
-		shell->exit_status = 2;
 		return ;
-	}
-	execute_pipeline(cmds, shell);
-	shell->exit_status = cmds->exit_status;
-	free_command_list(cmds);
+	apply_pipeline_and_status(cmds, shell);
 }

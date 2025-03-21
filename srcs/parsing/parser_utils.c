@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 02:55:34 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/02/27 02:57:51 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/21 00:23:56 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,4 +30,25 @@ t_command	*init_command(void)
 	cmd->next = NULL;
 	cmd->exit_status = 0;
 	return (cmd);
+}
+
+int	parse_error_token(t_token *tmp, t_command *cmd_list, t_shell *shell)
+{
+	ft_putstr_fd("bahs: syntax error near unexpected token `", STDERR_FILENO);
+	ft_putstr_fd(tmp->value, STDERR_FILENO);
+	ft_putstr_fd("'\n", STDERR_FILENO);
+	free_command_list(cmd_list);
+	shell->exit_status = 2;
+	return (0);
+}
+
+void	apply_pipeline_and_status(t_command *cmds, t_shell *shell)
+{
+	expand_all_commands(cmds, shell);
+	execute_pipeline(cmds, shell);
+	if (cmds)
+		shell->exit_status = cmds->exit_status;
+	else
+		shell->exit_status = 1;
+	free_command_list(cmds);
 }
