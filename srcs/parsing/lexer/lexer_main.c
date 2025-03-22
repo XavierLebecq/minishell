@@ -1,23 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   lexer.c                                            :+:      :+:    :+:   */
+/*   lexer_main.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 00:41:19 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/02/27 03:14:48 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/22 23:28:30 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-typedef enum e_lexstate
+static void	skip_spaces(const char *line, int *i)
 {
-	STATE_DEFAULT,
-	STATE_IN_SQ,
-	STATE_IN_DQ,
-}	t_lexstate;
+	while(line[*i] == ' ' || line[*i] == '\t')
+		(*i)++;
+}
+
+static int	handle_line_char(const char *line, int *i, t_token **tokens)
+{
+	if (line[*i] == '&' || line[*i] == ';'
+		|| line[*i] == '(' || line
 
 static char	*lexer_substr(const char *line, int start, int end)
 {
@@ -63,12 +67,6 @@ static int	handle_special(t_token **list, const char *line, int *i)
 		return (1);
 	}
 	return (0);
-}
-
-static void	skip_spaces(const char *line, int *i)
-{
-	while(line[*i] == ' ' || line[*i] == '\t')
-		(*i)++;
 }
 
 static t_lexstate	lexer_state_default(t_token **tokens, const char *line,
