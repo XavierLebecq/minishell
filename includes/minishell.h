@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/21 00:20:33 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/22 23:13:36 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,14 @@ typedef struct s_builtin
 	void	(*func)(t_command *cmd, t_shell *shell);
 }	t_builtin;
 
+typedef struct s_expando
+{
+	char	*result;
+	int		i;
+	int		j;
+}	t_expando;
+
+
 int			ft_strcmp(const char *s1, const char *s2);
 int			ft_prompt_loop(t_shell *shell);
 t_env		*env_list_init(char **envp);
@@ -137,5 +145,11 @@ void		add_argument_or_cmd_name(t_command *cmd, const char *value,
 				t_shell *shell);
 void		apply_pipeline_and_status(t_command *cmds, t_shell *shell);
 void		expand_all_commands(t_command *cmds, t_shell *shell);
+char		*expand_dollars_in_string(t_shell *shell, const char *input);
+char		*expand_tilde(t_shell *shell, const char *arg);
+char		*expand_question(t_shell *shell);
+char		*expand_one_dollar_var(t_shell *shell, const char *start);
+char		*get_var_key(const char *str_after_dollar);
+int			parse_pipe(t_command **cur, t_token **tmp, t_shell *shell);
 
 #endif
