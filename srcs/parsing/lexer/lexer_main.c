@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 00:41:19 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/23 06:02:29 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/23 19:54:46 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,6 @@ t_token	*lexer(const char *line)
 	tokens = NULL;
 	if (!line || !*line)
 		return (NULL);
-	tokenize_line(linem &tokens);
+	tokenize_line(line, &tokens);
 	return (tokens);
 }

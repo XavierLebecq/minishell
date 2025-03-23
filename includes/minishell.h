@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/22 23:13:36 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/23 19:57:59 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -151,5 +151,10 @@ char		*expand_question(t_shell *shell);
 char		*expand_one_dollar_var(t_shell *shell, const char *start);
 char		*get_var_key(const char *str_after_dollar);
 int			parse_pipe(t_command **cur, t_token **tmp, t_shell *shell);
+void		handle_unexpected_symbols(const char *line, int *i, t_token **tokens);
+void		handle_multi_pipes(const char *line, int *i, t_token **tokens);
+void		handle_multi_redirections(const char *line, int *i, t_token **tokens);
+char		*read_word(const char *line, int *i);
+void		read_quoted_part(const char *line, int *i, char *buffer, int *buf_i);
 
 #endif

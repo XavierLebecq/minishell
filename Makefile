@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/03/23 06:17:52 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/03/23 19:56:26 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -51,6 +51,7 @@ SRC_PARSING = \
 	parsing/simple_parser_utils_pipe.c \
 	parsing/parser_utils.c \
 	parsing/lexer/lexer_main.c \
+	parsing/lexer/lexer_scanner.c \
 	parsing/lexer/lexer_scanner_extra.c \
 	parsing/lexer/lexer_utils.c \
 	parsing/expansions/expansions_args.c \
