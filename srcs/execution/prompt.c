@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 03:18:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/19 04:46:57 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 14:24:03 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ static int	handle_prompt_iteration(const char *user, t_shell *shell)
 
 	prompt = NULL;
 	input = NULL;
+	ret = 0;
 	prompt = ft_strjoin(user, "@minishell> ");
 	if (!prompt)
 	{

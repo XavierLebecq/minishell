@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 11:50:07 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/19 12:09:21 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 14:28:48 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,26 +44,8 @@ void	free_pipes_array(int **pipes, int nb_pipes)
 
 	i = 0;
 	while (i < nb_pipes)
-	{
-		free(pipes[i]);
-		i++;
-	}
+		free(pipes[i++]);
 	free(pipes);
-}
-
-void	close_unused_pipes(int **pipes, int nb_pipes, int i)
-{
-	int	j;
-
-	j = 0;
-	while (j < nb_pipes)
-	{
-		if (j != i - 1)
-			close(pipes[j][0]);
-		if (j != i)
-			close(pipes[j][1]);
-		j++;
-	}
 }
 
 int	close_all_pipes_and_free(int **pipes, int nb_pipes)

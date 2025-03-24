@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 11:04:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 03:36:28 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 14:27:11 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,22 +70,21 @@ int	handle_input_file(const char *input_file)
 {
 	int	input_fd;
 
-	if (input_file)
+	if (!input_file)
+		return (0);
+	input_fd = open(input_file, O_RDONLY);
+	if (input_fd < 0)
 	{
-		input_fd = open(input_file, O_RDONLY);
-		if (input_fd < 0)
-		{
-			perror("open input_file");
-			return (-1);
-		}
-		if (dup2(input_fd, STDIN_FILENO) == -1)
-		{
-			perror("dup2 input_file");
-			close(input_fd);
-			return (-1);
-		}
-		close(input_fd);
+		perror("open input file");
+		return (-1);
 	}
+	if (dup2(input_fd, STDIN_FILENO) < 0)
+	{
+		perror("dup2 input_file");
+		close(input_fd);
+		return (-1);
+	}
+	close(input_fd);
 	return (0);
 }
 

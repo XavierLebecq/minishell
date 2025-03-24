@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 00:28:56 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 12:07:40 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 14:30:33 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ static t_token	*create_token(char *value, t_tok_type type)
 {
 	t_token	*new_token;
 
-	new_token = NULL;
 	new_token = (t_token *)malloc(sizeof(t_token));
 	if (!new_token)
 		return (NULL);

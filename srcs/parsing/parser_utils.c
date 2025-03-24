@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 02:55:34 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/21 00:23:56 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 14:37:32 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ t_command	*init_command(void)
 {
 	t_command	*cmd;
 
-	cmd = (t_command *)malloc(sizeof(t_command));
+	cmd = malloc(sizeof(t_command));
 	if (!cmd)
 		return (NULL);
 	cmd->cmd_name = NULL;
@@ -34,7 +34,7 @@ t_command	*init_command(void)
 
 int	parse_error_token(t_token *tmp, t_command *cmd_list, t_shell *shell)
 {
-	ft_putstr_fd("bahs: syntax error near unexpected token `", STDERR_FILENO);
+	ft_putstr_fd("bash: syntax error near unexpected token `", STDERR_FILENO);
 	ft_putstr_fd(tmp->value, STDERR_FILENO);
 	ft_putstr_fd("'\n", STDERR_FILENO);
 	free_command_list(cmd_list);

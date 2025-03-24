@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 13:06:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 13:13:00 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 14:38:49 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static char	*join_path(const char *dir, const char *cmd)
 	size_t	len_d;
 	size_t	len_c;
 
-	len_d = ft_strlen(dir); 
+	len_d = ft_strlen(dir);
 	len_c = ft_strlen(cmd);
 	res = malloc(len_d + len_c + 2);
 	if (!res)
@@ -29,12 +29,12 @@ static char	*join_path(const char *dir, const char *cmd)
 	return (res);
 }
 
-static char	*check_direct_path(const char *cmd_name)
+static char	*check_direct_path(const char *cmd)
 {
-	if (ft_strchr(cmd_name, '/'))
+	if (ft_strchr(cmd, '/'))
 	{
-		if (access(cmd_name, X_OK) == 0)
-			return (ft_strdup(cmd_name));
+		if (access(cmd, X_OK) == 0)
+			return (ft_strdup(cmd));
 		return (NULL);
 	}
 	return (NULL);

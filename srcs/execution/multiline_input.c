@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 02:20:43 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 03:37:22 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 14:23:46 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	quotes_are_closed(const char *str)
 	{
 		if (str[i] == '\'' && dble == 0)
 			single = !single;
-		else if (str[i] == '\'' && single == 0)
+		else if (str[i] == '\"' && single == 0)
 			dble = !dble;
 		i++;
 	}

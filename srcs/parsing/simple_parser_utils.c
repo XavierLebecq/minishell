@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 21:24:34 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 03:20:24 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 14:33:26 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static int	check_first_char(const char *word)
 		return (0);
 	if (!word[i])
 		return (0);
-	if (!isalpha(word[i]) && word[i] != '_')
+	if (ft_isalpha(word[i]) && word[i] != '_')
 		return (0);
 	return (1);
 }

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 19:12:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/20 21:32:00 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 14:32:26 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,6 @@ void	simulate_command(const char *input, t_shell *shell)
 	int			ret;
 
 	ret = 0;
-	cmds = NULL;
 	ret = check_line_and_lexer(input, shell, &tokens);
 	if (ret != 0)
 		return ;
