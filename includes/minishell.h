@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 14:16:43 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 15:46:01 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,12 +33,6 @@ typedef struct s_env
 	struct s_env	*next;
 }	t_env;
 
-typedef struct s_shell
-{
-	t_env	*env_list;
-	int		exit_status;
-}	t_shell;
-
 typedef struct s_command
 {
 	char				*cmd_name;
@@ -52,6 +46,12 @@ typedef struct s_command
 	struct s_command	*next;
 	int					exit_status;
 }	t_command;
+
+typedef struct s_shell
+{
+	t_env	*env_list;
+	int		exit_status;
+}	t_shell;
 
 typedef enum e_tok_type
 {
