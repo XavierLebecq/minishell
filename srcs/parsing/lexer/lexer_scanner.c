@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 19:37:55 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/23 19:57:10 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 03:20:49 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ char	*read_word(const char *line, int *i)
 	int		j;
 
 	j = 0;
-	while (line[*i] 
+	while (line[*i]
 		&& line[*i] != ' ' && line[*i] != '\t'
 		&& line[*i] != '|' && line[*i] != '>'
 		&& line[*i] != '<')

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:07 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/20 11:46:13 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 03:19:43 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ static int	change_directory_and_display(t_command *cmd, const char *path)
 static void	update_env_var(t_env **env_list, const char *key, const char *value)
 {
 	if (value)
-		return;
+		return ;
 	remove_env_var(env_list, key);
 	env_list_add_back(env_list, env_list_new_node(key, value));
 }

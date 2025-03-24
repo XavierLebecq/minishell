@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 00:41:19 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/23 19:54:46 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 03:21:26 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static void	skip_spaces(const char *line, int *i)
 {
-	while(line[*i] == ' ' || line[*i] == '\t')
+	while (line[*i] == ' ' || line[*i] == '\t')
 		(*i)++;
 }
 
@@ -59,7 +59,7 @@ static void	tokenize_char_or_word(const char *line, int *i, t_token **tokens)
 static void	tokenize_line(const char *line, t_token **tokens)
 {
 	int	i;
-	
+
 	i = 0;
 	while (line[i])
 	{

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/23 19:57:59 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 03:38:33 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,6 @@ typedef struct s_expando
 	int		j;
 }	t_expando;
 
-
 int			ft_strcmp(const char *s1, const char *s2);
 int			ft_prompt_loop(t_shell *shell);
 t_env		*env_list_init(char **envp);
@@ -110,7 +109,8 @@ void		print_env_sorted(char **sorted_env);
 void		free_str_array(char **env_array);
 void		handle_export_plus(t_env **env_list, const char *arg);
 void		update_or_add_env(t_env **env_list, const char *arg);
-void		update_or_add_env_plus(t_env **env_list, const char *key, const char *to_append);
+void		update_or_add_env_plus(t_env **env_list, const char *key,
+				const char *to_append);
 t_env		*get_env_node(t_env *env_list, const char *key);
 void		ft_pwd(t_command *cmd, t_shell *shell);
 void		ft_exit(t_command *cmd, t_shell *shell);
@@ -151,10 +151,13 @@ char		*expand_question(t_shell *shell);
 char		*expand_one_dollar_var(t_shell *shell, const char *start);
 char		*get_var_key(const char *str_after_dollar);
 int			parse_pipe(t_command **cur, t_token **tmp, t_shell *shell);
-void		handle_unexpected_symbols(const char *line, int *i, t_token **tokens);
+void		handle_unexpected_symbols(const char *line, int *i,
+				t_token **tokens);
 void		handle_multi_pipes(const char *line, int *i, t_token **tokens);
-void		handle_multi_redirections(const char *line, int *i, t_token **tokens);
+void		handle_multi_redirections(const char *line, int *i,
+				t_token **tokens);
 char		*read_word(const char *line, int *i);
-void		read_quoted_part(const char *line, int *i, char *buffer, int *buf_i);
+void		read_quoted_part(const char *line, int *i, char *buffer,
+				int *buf_i);
 
 #endif

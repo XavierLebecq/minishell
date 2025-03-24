@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 06:03:53 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/23 19:55:38 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 03:21:51 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ static void	unexpected_ampersand_semicolon(const char *line, int *i,
 	buf_i = 0;
 	current = line[*i];
 	count = 0;
-	while(line[*i] == current)
+	while (line[*i] == current)
 	{
 		if (count < 2)
 		{

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 02:20:43 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/20 03:41:12 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 03:37:22 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ static char	*append_multiline_input(char *full_input)
 	{
 		line = append_multiline_input_loop(full_input);
 		if (!line)
-			break;
+			break ;
 		if (*line)
 			add_history(line);
 		new_full = join_lines(full_input, line);

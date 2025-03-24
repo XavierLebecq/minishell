@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 00:13:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/22 22:16:28 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 03:35:53 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ static void	expand_command_name(t_command *cmd, t_shell *shell)
 	char	*tmp;
 
 	if (!cmd->cmd_name)
-		return;
+		return ;
 	tmp = full_expand_arg(shell, cmd->cmd_name);
 	free(cmd->cmd_name);
 	cmd->cmd_name = tmp;

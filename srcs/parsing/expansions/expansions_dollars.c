@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/03/21 21:46:33 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/21 21:56:09 by xlebecq          ###   ########.fr       */
+/*   Created: 2025/03/21 10:05:08 by xlebecq           #+#    #+#             */
+/*   Updated: 2025/03/24 03:34:22 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ static int	get_var_key_loop(const char *str, size_t *i)
 	return (1);
 }
 
-char *get_var_key(const char *str_after_dollar)
+char	*get_var_key(const char *str_after_dollar)
 {
 	size_t	i;
 	char	*varname;
@@ -68,11 +68,13 @@ static char	*expand_one_dollar_not_question(t_shell *shell, const char *start)
 	val = get_var_key(start + 1);
 	if (!val)
 	{
-		res = get_env_value(shell->env_list, val);
-		free(val);
-		if (!res)
-			return (ft_strdup(""));
+		res = ft_strdup("$");
+		return (res);
 	}
+	res = get_env_value(shell->env_list, val);
+	free(val);
+	if (!res)
+		return (ft_strdup(""));
 	return (ft_strdup(res));
 }
 

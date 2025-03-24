@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:25 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/20 11:35:07 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 03:19:24 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ static void	export_no_equal(const char *arg, t_shell *shell)
 		env_list_add_back(&shell->env_list, newv);
 	}
 }
-	
+
 static	void	handle_no_arg(t_command *cmd, t_shell *shell)
 {
 	char	**env_array;

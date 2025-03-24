@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 21:24:34 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/22 23:04:13 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 03:20:24 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static int	is_key_value_assignment(const char *word)
 	if (check == 0)
 		return (0);
 	i = 1;
-	while (word[i] && word[i] !=  '=')
+	while (word[i] && word[i] != '=')
 	{
 		if (!ft_isalnum(word[i]) && word[i] != '_')
 			return (0);

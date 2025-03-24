@@ -6,13 +6,13 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 14:25:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/20 11:47:20 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 03:19:03 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	ft_colon(t_command *cmd , t_shell *shell)
+void	ft_colon(t_command *cmd, t_shell *shell)
 {
 	(void)cmd;
 	(void)shell;
@@ -36,7 +36,7 @@ static void	fork_and_run_builtin(void (*func)(t_command *, t_shell *),
 	{
 		perror("fork builtin");
 		cmd->exit_status = 1;
-		return;
+		return ;
 	}
 	if (pid == 0)
 	{

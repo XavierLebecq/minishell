@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/26 01:34:27 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/20 11:36:29 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 03:17:27 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ int	is_valid_identifier(const char *str)
 	}
 	return (1);
 }
-
 
 void	handle_export_plus(t_env **env_list, const char *arg)
 {

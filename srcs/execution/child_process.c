@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 10:38:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/20 05:36:24 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 03:37:02 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	execute_child_process(t_command *cmd, t_env *env_list)
 {
 	char	**env_array;
 	char	*full_path;
-	
+
 	full_path = find_executable(env_list, cmd->cmd_name);
 	if (!full_path)
 	{

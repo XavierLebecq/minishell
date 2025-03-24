@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:08:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/20 11:44:02 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 03:17:53 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static int	has_only_n_flag(const char *arg)
 	return (1);
 }
 
-static char *convert_backslash_n(const char *input)
+static char	*convert_backslash_n(const char *input)
 {
 	char	*result;
 	int		i;
