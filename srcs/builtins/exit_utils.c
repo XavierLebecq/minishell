@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 16:50:23 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 16:53:34 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 23:16:18 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,6 @@ int	is_valid_number(const char *str)
 
 int	is_out_of_range(const char *str)
 {
-
 	int	len;
 
 	len = ft_strlen(str);
