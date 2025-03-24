@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 12:10:18 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/20 06:32:15 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 12:10:11 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,27 +47,6 @@ static void	child_procedure(t_command *cmd, t_shell *shell)
 	if (!try_execute_builtin(cmd, shell))
 		execute_child_process(cmd, shell->env_list);
 	exit(cmd->exit_status);
-}
-
-int	create_pipes(int **pipes, int nb_pipes)
-{
-	int	i;
-
-	i = 0;
-	while (i < nb_pipes)
-	{
-		pipes[i] = malloc(sizeof(int) * 2);
-		if (!pipes[i] || pipe(pipes[i]) == -1)
-		{
-			perror("pipe");
-			while (--i >= 0)
-				free(pipes[i]);
-			free(pipes);
-			return (-1);
-		}
-		i++;
-	}
-	return (0);
 }
 
 int	init_pipes_and_fork(t_command *cmd_list,

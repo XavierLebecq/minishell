@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:25 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 03:19:24 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 12:06:51 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,8 @@ static void	process_export_arg(const char *arg, t_shell *shell, int *err)
 	if (!is_valid_identifier(arg))
 	{
 		ft_putstr_fd("minishell: export: '", STDERR_FILENO);
-		ft_putstr_fd((char *)arg, STDERR_FILENO);
+		str_found = (char *)arg;
+		ft_putstr_fd(str_found, STDERR_FILENO);
 		ft_putstr_fd("': not a valid identifier\n", STDERR_FILENO);
 		*err = 1;
 		return ;

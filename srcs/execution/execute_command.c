@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/20 05:15:05 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 12:08:01 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,13 @@ static void	exec_in_child(t_command *cmd, t_shell *shell)
 	{
 		ret = handle_input_file(cmd->input_file);
 		if (ret < 0)
-			exit (1);
+			exit(1);
+	}
+	if (cmd->output_file)
+	{
+		ret = handle_output_file(cmd->output_file, cmd->append_mode);
+		if (ret < 0)
+			exit(1);
 	}
 	execute_child_process(cmd, shell->env_list);
 }
@@ -51,4 +57,16 @@ int	execute_command(t_command *cmd, t_shell *shell)
 	waitpid(pid, &status, 0);
 	cmd->exit_status = WEXITSTATUS(status);
 	return (cmd->exit_status);
+}
+
+int	wait_for_child(pid_t pid)
+{
+	int	status;
+
+	if (waitpid(pid, &status, 0) == -1)
+	{
+		perror("waitpid");
+		return (-1);
+	}
+	return (status);
 }

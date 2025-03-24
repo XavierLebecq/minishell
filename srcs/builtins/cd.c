@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:07 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 03:19:43 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 09:26:22 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ static void	*get_target_path(t_command *cmd, t_shell *shell)
 		val = get_env_value(shell->env_list, "OLDPWD");
 		if (!val || !*val)
 		{
-			ft_putstr_fd("minishell: cd: OLDPWD not set\n", 2);
+			ft_putstr_fd("minishell: cd: OLDPWD not set\n", STDERR_FILENO);
 			return (NULL);
 		}
 		return (val);
@@ -55,7 +55,7 @@ static int	change_directory_and_display(t_command *cmd, const char *path)
 		tmp = getcwd(NULL, 0);
 		if (tmp)
 		{
-			ft_putendl_fd(tmp, 1);
+			ft_putendl_fd(tmp, STDOUT_FILENO);
 			free(tmp);
 		}
 	}
@@ -64,7 +64,7 @@ static int	change_directory_and_display(t_command *cmd, const char *path)
 
 static void	update_env_var(t_env **env_list, const char *key, const char *value)
 {
-	if (value)
+	if (!value)
 		return ;
 	remove_env_var(env_list, key);
 	env_list_add_back(env_list, env_list_new_node(key, value));

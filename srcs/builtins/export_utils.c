@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/26 01:34:27 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 03:17:27 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 09:32:12 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ void	update_or_add_env(t_env **env_list, const char *arg)
 	len = equal_sign - arg;
 	key = ft_substr(arg, 0, len);
 	value = ft_strdup(equal_sign + 1);
-	if (!key && !value)
+	if (!key || !value)
 		return ((void)(free(key), free(value)));
 	remove_env_var(env_list, key);
 	newv = env_list_new_node(key, value);

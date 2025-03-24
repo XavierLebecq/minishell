@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 14:25:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 03:19:03 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 09:23:57 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ static void	fork_and_run_builtin(void (*func)(t_command *, t_shell *),
 	if (pid == 0)
 	{
 		if (cmd->input_file && handle_input_file(cmd->input_file) < 0)
-			exit (1);
+			exit(1);
 		if (cmd->output_file
 			&& handle_output_file(cmd->output_file, cmd->append_mode) < 0)
 			exit(1);

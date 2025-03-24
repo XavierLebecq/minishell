@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:08:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 03:17:53 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 09:25:41 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ static void	print_arg(const char *arg, t_shell *shell)
 
 	if (ft_strcmp(arg, "$?") == 0)
 	{
-		tmp = ft_itoa(shell ->exit_status);
+		tmp = ft_itoa(shell->exit_status);
 		ft_putstr_fd(tmp, STDOUT_FILENO);
 		free(tmp);
 		return ;
@@ -95,7 +95,7 @@ void	ft_echo(t_command *cmd, t_shell *shell)
 	int		i;
 
 	newline = 1;
-	i = 0;
+	i = 1;
 	while (cmd->args[i] && has_only_n_flag(cmd->args[i]))
 	{
 		newline = 0;
