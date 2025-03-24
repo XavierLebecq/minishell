@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 15:46:01 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 16:38:23 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -160,5 +160,7 @@ char		*read_word(const char *line, int *i);
 void		read_quoted_part(const char *line, int *i, char *buffer,
 				int *buf_i);
 int			init_pipes(int nb_pipes, int ***pipes);
+int			is_valid_number(const char *str);
+int			is_out_of_range(const char *str);
 
 #endif

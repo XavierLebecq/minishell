@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/03/24 13:21:40 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/03/24 16:37:51 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -64,6 +64,7 @@ SRC_BUILTINS = \
 	builtins/pwd.c \
 	builtins/echo.c \
 	builtins/exit.c \
+	builtins/exit_utils.c \
 	builtins/unset.c \
 	builtins/env.c \
 	builtins/cd.c \
