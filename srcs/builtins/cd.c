@@ -6,13 +6,13 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:07 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 09:26:22 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 12:46:43 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static void	*get_target_path(t_command *cmd, t_shell *shell)
+static char	*get_target_path(t_command *cmd, t_shell *shell)
 {
 	char	*val;
 

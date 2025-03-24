@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 12:08:01 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 12:51:47 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,7 @@ int	wait_for_child(pid_t pid)
 {
 	int	status;
 
+	status = 0;
 	if (waitpid(pid, &status, 0) == -1)
 	{
 		perror("waitpid");

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 12:10:18 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 12:10:11 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 14:08:05 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,14 +78,39 @@ int	init_pipes_and_fork(t_command *cmd_list,
 	return (0);
 }
 
-void	wait_all_children(int nb_cmds)
+static int	do_no_pipe(t_command *cmd_list, t_shell *shell, int **pipes,
+	int nb_pipes)
 {
-	int	i;
+	execute_command(cmd_list, shell);
+	free_pipes_array(pipes, nb_pipes);
+	return (0);
+}
 
-	i = 0;
-	while (i < nb_cmds)
+int	execute_pipeline(t_command *cmd_list, t_shell *shell)
+{
+	int	nb_cmds;
+	int	nb_pipes;
+	int	**pipes;
+	int	ret;
+
+	nb_cmds = get_command_count(cmd_list);
+	if (nb_cmds > 0)
+		nb_pipes = nb_cmds - 1;
+	else
+		nb_pipes = 0;
+	ret = init_pipes(nb_pipes, &pipes);
+	if (ret == -1)
+		return (-1);
+	if (nb_pipes == 0)
+		return (do_no_pipe(cmd_list, shell, pipes, nb_pipes));
+	ret = init_pipes_and_fork(cmd_list, pipes, nb_pipes, shell);
+	if (ret == -1)
 	{
-		waitpid(-1, NULL, 0);
-		i++;
+		free_pipes_array(pipes, nb_pipes);
+		return (-1);
 	}
+	close_all_pipes(pipes, nb_pipes);
+	wait_all_children(nb_cmds);
+	free_pipes_array(pipes, nb_pipes);
+	return (0);
 }

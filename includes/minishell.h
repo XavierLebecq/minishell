@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 03:38:33 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 14:16:43 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -159,5 +159,6 @@ void		handle_multi_redirections(const char *line, int *i,
 char		*read_word(const char *line, int *i);
 void		read_quoted_part(const char *line, int *i, char *buffer,
 				int *buf_i);
+int			init_pipes(int nb_pipes, int ***pipes);
 
 #endif
