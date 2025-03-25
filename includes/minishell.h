@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/25 03:52:58 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/25 23:53:07 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,7 +115,7 @@ void		update_or_add_env_plus(t_env **env_list, const char *key,
 t_env		*get_env_node(t_env *env_list, const char *key);
 void		ft_pwd(t_command *cmd, t_shell *shell);
 void		ft_exit(t_command *cmd, t_shell *shell);
-void		ft_echo(t_command *cmd, t_shell *shedll);
+void		ft_echo(t_command *cmd, t_shell *shell);
 void		ft_unset(t_command *cmd, t_shell *shell);
 void		ft_env(t_command *cmd, t_shell *shell);
 void		ft_cd(t_command *cmd, t_shell *shell);
@@ -138,7 +138,8 @@ int			get_command_count(t_command *cmd_list);
 int			execute_command(t_command *cmd, t_shell *shell);
 void		ft_colon(t_command *cmd, t_shell *shell);
 void		ft_exclamation(t_command *cmd, t_shell *shell);
-int			parse_redirection(t_command *cmd, t_token **tmp, t_shell *shell);
+int			parse_redirection(t_command *cmd, t_token **tmp, t_shell *shell,
+				t_command *cmd_list);
 int			parse_error_token(t_token *tmp, t_command *cmd_list,
 				t_shell *shell);
 int			parse_pipe(t_command **cur, t_token **tmp, t_shell *shell);
@@ -168,4 +169,5 @@ int			try_execute_builtin_with_pipeline(t_command *cmd, t_shell *shell,
 int			close_all_fd(void);
 t_builtin	*get_builtins(void);
 int			handle_prompt_iteration(const char *user, t_shell *shell);
+
 #endif

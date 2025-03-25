@@ -6,13 +6,14 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 19:12:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 14:32:26 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/26 00:05:43 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static int	parse_one_token_part2(t_token *tmp, t_command **cur, t_shell *s)
+static int	parse_one_token_part2(t_token *tmp, t_command **cur, t_shell *s,
+	t_command *cmd_list)
 {
 	int	ret;
 
@@ -21,7 +22,7 @@ static int	parse_one_token_part2(t_token *tmp, t_command **cur, t_shell *s)
 		|| tmp->type == TOK_REDIR_IN
 		|| tmp->type == TOK_HEREDOC)
 	{
-		ret = parse_redirection(*cur, &tmp, s);
+		ret = parse_redirection(*cur, &tmp, s, cmd_list);
 		if (ret == 0)
 			return (0);
 	}
@@ -47,7 +48,7 @@ static int	parse_one_token(t_token *tmp, t_command **cur, t_command *lst,
 			return (0);
 		return (1);
 	}
-	ret = parse_one_token_part2(tmp, cur, s);
+	ret = parse_one_token_part2(tmp, cur, s, lst);
 	return (ret);
 }
 
@@ -105,7 +106,6 @@ void	simulate_command(const char *input, t_shell *shell)
 	t_command	*cmds;
 	int			ret;
 
-	ret = 0;
 	ret = check_line_and_lexer(input, shell, &tokens);
 	if (ret != 0)
 		return ;
