@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 14:25:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 09:23:57 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/25 01:48:28 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,40 @@ t_builtin	*get_builtins(void)
 	};
 
 	return (builtins);
+}
+
+int	try_execute_builtin_with_pipeline(t_command *cmd, t_shell *shell, int is_last)
+{
+	t_builtin	*builtins;
+	int			i;
+
+	if (!cmd->cmd_name)
+		return (0);
+	builtins = get_builtins();
+	i = 0;
+	while (builtins[i].name)
+	{
+		if (ft_strcmp(cmd->cmd_name, builtins[i].name) == 0)
+		{
+			if (ft_strcmp(builtins[i].name, "exit"))
+			{
+				if (is_last)
+						ft_exit(cmd, shell);
+				else
+					cmd->exit_status = 0;
+				return (1);
+			}
+			if (!ft_strcmp(builtins[i].name, "echo")
+				|| !ft_strcmp(builtins[i].name, "pwd")
+				|| !ft_strcmp(builtins[i].name, "env"))
+				fork_and_run_builtin(builtins[i].func, cmd, shell);
+			else
+				builtins[i].func(cmd, shell);
+			return (1);
+		}
+		i++;
+	}
+	return (0);
 }
 
 int	try_execute_builtin(t_command *cmd, t_shell *shell)

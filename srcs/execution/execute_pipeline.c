@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 12:10:18 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 14:08:05 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/25 02:24:23 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static void	handle_dup_pipes(int **pipes, int nb_pipes, int i)
 	close_all_pipes(pipes, nb_pipes);
 }
 
-static void	child_procedure(t_command *cmd, t_shell *shell)
+static void	child_procedure(t_command *cmd, t_shell *shell, int is_last)
 {
 	if (cmd->heredoc_delim)
 	{
@@ -44,7 +44,7 @@ static void	child_procedure(t_command *cmd, t_shell *shell)
 		if (handle_output_file(cmd->output_file, cmd->append_mode) < 0)
 			exit(1);
 	}
-	if (!try_execute_builtin(cmd, shell))
+	if (!try_execute_builtin_with_pipeline(cmd, shell, is_last))
 		execute_child_process(cmd, shell->env_list);
 	exit(cmd->exit_status);
 }
@@ -70,19 +70,11 @@ int	init_pipes_and_fork(t_command *cmd_list,
 		if (pid == 0)
 		{
 			handle_dup_pipes(pipes, nb_pipes, i);
-			child_procedure(current, shell);
+			child_procedure(current, shell, (i == nb_pipes));
 		}
 		current = current->next;
 		i++;
 	}
-	return (0);
-}
-
-static int	do_no_pipe(t_command *cmd_list, t_shell *shell, int **pipes,
-	int nb_pipes)
-{
-	execute_command(cmd_list, shell);
-	free_pipes_array(pipes, nb_pipes);
 	return (0);
 }
 
@@ -94,16 +86,13 @@ int	execute_pipeline(t_command *cmd_list, t_shell *shell)
 	int	ret;
 
 	nb_cmds = get_command_count(cmd_list);
-	if (nb_cmds > 0)
-		nb_pipes = nb_cmds - 1;
-	else
-		nb_pipes = 0;
+	if (nb_cmds <= 1)
+	{
+		execute_command(cmd_list, shell);
+		return (0);
+	}
+	nb_pipes = nb_cmds -1;
 	ret = init_pipes(nb_pipes, &pipes);
-	if (ret == -1)
-		return (-1);
-	if (nb_pipes == 0)
-		return (do_no_pipe(cmd_list, shell, pipes, nb_pipes));
-	ret = init_pipes_and_fork(cmd_list, pipes, nb_pipes, shell);
 	if (ret == -1)
 	{
 		free_pipes_array(pipes, nb_pipes);
