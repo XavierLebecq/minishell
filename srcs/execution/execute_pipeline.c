@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 12:10:18 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/25 05:25:30 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/25 23:13:11 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ static void	handle_dup_pipes(int **pipes, int nb_pipes, int i)
 			perror("dup2 out");
 	}
 	close_all_pipes(pipes, nb_pipes);
+	close_all_fd();
 }
 
 static void	child_procedure(t_command *cmd, t_shell *shell, int is_last)
@@ -71,9 +72,7 @@ int	init_pipes_and_fork(t_command *cmd_list,
 	{
 		pid = fork();
 		if (pid < 0)
-		{
 			return (close_all_pipes_and_free(pipes, nb_pipes));
-		}
 		if (pid == 0)
 		{
 			handle_dup_pipes(pipes, nb_pipes, i);

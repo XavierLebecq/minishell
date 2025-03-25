@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/25 21:52:32 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/25 23:11:49 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,7 @@ static void	exec_in_child(t_command *cmd, t_shell *shell)
 	ret = handle_redirections(cmd);
 	if (ret < 0)
 		cleanup_and_exit(shell, cmd, 1);
+	close_all_fd();
 	execute_child_process(cmd, shell->env_list);
 }
 
