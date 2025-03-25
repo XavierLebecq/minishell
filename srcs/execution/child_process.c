@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 10:38:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 03:37:02 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/25 21:52:59 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,22 +28,18 @@ static int	check_if_directory(char *full_path, char **env_array)
 	return (0);
 }
 
-void	execute_child_process(t_command *cmd, t_env *env_list)
+static void	handle_command_not_found(t_command *cmd, t_env **env_list)
 {
-	char	**env_array;
-	char	*full_path;
+	ft_putstr_fd("minishell: ", STDERR_FILENO);
+	ft_putstr_fd(cmd->cmd_name, STDERR_FILENO);
+	free_env_list(env_list);
+	free_command_list(cmd);
+	exit(127);
+}
 
-	full_path = find_executable(env_list, cmd->cmd_name);
-	if (!full_path)
-	{
-		ft_putstr_fd("minishell: ", STDERR_FILENO);
-		ft_putstr_fd(cmd->cmd_name, STDERR_FILENO);
-		ft_putendl_fd(": command not found", STDERR_FILENO);
-		exit(127);
-	}
-	env_array = convert_env_list_to_array(env_list);
-	if (check_if_directory(full_path, env_array))
-		exit(126);
+static void	do_execve(char *full_path, t_command *cmd,
+	char **env_array, t_env **env_list)
+{
 	execve(full_path, cmd->args, env_array);
 	ft_putstr_fd("execve: ", STDERR_FILENO);
 	ft_putstr_fd(full_path, STDERR_FILENO);
@@ -51,5 +47,25 @@ void	execute_child_process(t_command *cmd, t_env *env_list)
 	perror("");
 	free(full_path);
 	free_str_array(env_array);
+	free_env_list(env_list);
+	free_command_list(cmd);
 	exit(126);
+}
+
+void	execute_child_process(t_command *cmd, t_env *env_list)
+{
+	char	**env_array;
+	char	*full_path;
+
+	full_path = find_executable(env_list, cmd->cmd_name);
+	if (!full_path)
+		handle_command_not_found(cmd, &env_list);
+	env_array = convert_env_list_to_array(env_list);
+	if (check_if_directory(full_path, env_array))
+	{
+		free_env_list(&env_list);
+		free_command_list(cmd);
+		exit(126);
+	}
+	do_execve(full_path, cmd, env_array, &env_list);
 }

@@ -6,13 +6,13 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 12:51:47 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/25 21:52:32 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static void	exec_in_child(t_command *cmd, t_shell *shell)
+static int	handle_redirections(t_command *cmd)
 {
 	int	ret;
 
@@ -21,20 +21,39 @@ static void	exec_in_child(t_command *cmd, t_shell *shell)
 	{
 		ret = handle_heredoc(cmd->heredoc_delim);
 		if (ret < 0)
-			exit(1);
+			return (-1);
 	}
 	if (cmd->input_file)
 	{
 		ret = handle_input_file(cmd->input_file);
 		if (ret < 0)
-			exit(1);
+			return (-1);
 	}
 	if (cmd->output_file)
 	{
 		ret = handle_output_file(cmd->output_file, cmd->append_mode);
 		if (ret < 0)
-			exit(1);
+			return (-1);
 	}
+	return (0);
+}
+
+static void	cleanup_and_exit(t_shell *shell, t_command *cmd, int exit_code)
+{
+	if (shell->env_list)
+		free_env_list(&shell->env_list);
+	if (cmd)
+		free_command_list(cmd);
+	exit(exit_code);
+}
+
+static void	exec_in_child(t_command *cmd, t_shell *shell)
+{
+	int	ret;
+
+	ret = handle_redirections(cmd);
+	if (ret < 0)
+		cleanup_and_exit(shell, cmd, 1);
 	execute_child_process(cmd, shell->env_list);
 }
 
