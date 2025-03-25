@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/03/24 16:37:51 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/03/25 03:41:53 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -35,6 +35,7 @@ MAIN_FILE = \
 SRC_UTILS = \
 	utils/utils.c \
 	utils/utils_free.c \
+	utils/close_fd.c
 
 SRC_ENV = \
 	env_list/env_list_init.c \
@@ -70,10 +71,12 @@ SRC_BUILTINS = \
 	builtins/cd.c \
 	builtins/export.c \
 	builtins/export_utils.c \
-	builtins/builtins.c
+	builtins/builtins.c \
+	builtins/builtins_exec.c
 
 SRC_EXEC = \
 	execution/prompt.c \
+	execution/prompt_utils.c \
 	execution/execute_command.c \
 	execution/child_process.c \
 	execution/redirections.c \
