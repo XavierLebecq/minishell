@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/24 19:02:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/27 15:09:37 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/25 02:50:41 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,4 +105,21 @@ void	free_command_list(t_command *lst)
 		free_command(tmp);
 		tmp = nx;
 	}
+}
+
+int	close_all_fd(void)
+{
+	int	i;
+	int	ret;
+
+	i = 3;
+	while (i < 1024)
+	{
+		ret = close(i);
+		if (ret == -1)
+			i++;
+		else
+			i++;
+	}
+	return (0);
 }

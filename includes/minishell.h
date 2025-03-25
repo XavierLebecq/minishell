@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/25 01:38:00 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/25 02:43:07 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -164,4 +164,6 @@ int			init_pipes(int nb_pipes, int ***pipes);
 int			is_valid_number(const char *str);
 int			is_out_of_range(const char *str);
 int			try_execute_builtin_with_pipeline(t_command *cmd, t_shell *shell, int is_last);
+int			close_all_fd(void);
+
 #endif

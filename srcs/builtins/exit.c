@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:40 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/25 00:25:01 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/25 02:51:13 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ static void	exit_with_code(t_command *cmd, t_shell *shell, int code)
 	}
 	if (cmd != NULL)
 		free_command_list(cmd);
+	close_all_fd();
 	exit(code);
 }
 
