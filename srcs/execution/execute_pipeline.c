@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 12:10:18 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/25 02:24:23 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/25 05:25:30 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,13 @@ static void	child_procedure(t_command *cmd, t_shell *shell, int is_last)
 	}
 	if (!try_execute_builtin_with_pipeline(cmd, shell, is_last))
 		execute_child_process(cmd, shell->env_list);
+	if (shell->last_input)
+	{
+		free(shell->last_input);
+		shell->last_input = 0;
+	}
+	free_env_list(&shell->env_list);
+	free_command_list(cmd);
 	exit(cmd->exit_status);
 }
 

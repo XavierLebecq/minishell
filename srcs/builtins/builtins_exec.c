@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 03:34:20 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/25 04:24:14 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/25 05:19:17 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,11 @@ static void	fork_and_run_builtin(void (*func)(t_command *, t_shell *),
 	{
 		handle_child_redirects(cmd);
 		func(cmd, shell);
+		if (shell->last_input)
+		{
+			free(shell->last_input);
+			shell->last_input = 0;
+		}
 		free_env_list(&shell->env_list);
 		free_command_list(cmd);
 		exit(cmd->exit_status);
