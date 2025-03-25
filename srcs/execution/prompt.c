@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 03:18:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 14:24:03 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/25 01:23:52 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,10 +44,16 @@ static int	handle_prompt_iteration(const char *user, t_shell *shell)
 	}
 	ret = read_input_and_check(shell, prompt, &input);
 	if (ret == 0)
+	{
+		if (input)
+			free(input);
 		return (0);
+	}
 	input = read_multiline_if_needed(input);
+	shell->last_input = input;
 	simulate_command(input, shell);
 	free(input);
+	shell->last_input = NULL;
 	return (1);
 }
 

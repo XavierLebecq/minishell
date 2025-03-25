@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 16:38:23 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/25 00:22:31 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ typedef struct s_shell
 {
 	t_env	*env_list;
 	int		exit_status;
+	char	*last_input;
 }	t_shell;
 
 typedef enum e_tok_type

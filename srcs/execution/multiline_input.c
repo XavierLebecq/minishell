@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 02:20:43 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 14:23:46 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/25 00:35:34 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,8 +79,8 @@ static char	*append_multiline_input(char *full_input)
 		if (*line)
 			add_history(line);
 		new_full = join_lines(full_input, line);
-		full_input = new_full;
 		free(line);
+		full_input = new_full;
 	}
 	return (full_input);
 }
@@ -89,7 +89,6 @@ char	*read_multiline_if_needed(char *initial_input)
 {
 	char	*full_input;
 
-	full_input = NULL;
 	full_input = ft_strdup(initial_input);
 	free(initial_input);
 	if (!full_input)

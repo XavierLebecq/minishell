@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:40 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 16:48:33 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/25 00:25:01 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,11 @@ static void	exit_with_code(t_command *cmd, t_shell *shell, int code)
 {
 	if (shell->env_list != NULL)
 		free_env_list(&shell->env_list);
+	if (shell->last_input)
+	{
+		free(shell->last_input);
+		shell->last_input = 0;
+	}
 	if (cmd != NULL)
 		free_command_list(cmd);
 	exit(code);
