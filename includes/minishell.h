@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/25 23:53:07 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/27 07:04:01 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -169,5 +169,6 @@ int			try_execute_builtin_with_pipeline(t_command *cmd, t_shell *shell,
 int			close_all_fd(void);
 t_builtin	*get_builtins(void);
 int			handle_prompt_iteration(const char *user, t_shell *shell);
+void		handle_child_redirects(t_command *cmd);
 
 #endif
