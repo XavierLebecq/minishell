@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 03:34:20 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/25 05:19:17 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/27 04:35:55 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ static void	fork_and_run_builtin(void (*func)(t_command *, t_shell *),
 {
 	pid_t	pid;
 	int		status;
+	int		exit_code;
 
 	pid = fork();
 	if (pid < 0)
@@ -50,8 +51,9 @@ static void	fork_and_run_builtin(void (*func)(t_command *, t_shell *),
 			shell->last_input = 0;
 		}
 		free_env_list(&shell->env_list);
+		exit_code = cmd->exit_status;
 		free_command_list(cmd);
-		exit(cmd->exit_status);
+		exit(exit_code);
 	}
 	waitpid(pid, &status, 0);
 	cmd->exit_status = WEXITSTATUS(status);
