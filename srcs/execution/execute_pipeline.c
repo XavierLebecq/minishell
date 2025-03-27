@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 12:10:18 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/27 04:55:45 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/27 08:32:48 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,23 +27,22 @@ static void	handle_dup_pipes(int **pipes, int nb_pipes, int i)
 	close_all_pipes(pipes, nb_pipes);
 }
 
+static int	redirects_and_heredoc(t_command *cmd)
+{
+	if (cmd->heredoc_delim && handle_heredoc(cmd->heredoc_delim) < 0)
+		return (-1);
+	if (cmd->input_file && handle_input_file(cmd->input_file) < 0)
+		return (-1);
+	if (cmd->output_file
+		&& handle_output_file(cmd->output_file, cmd->append_mode) < 0)
+		return (-1);
+	return (0);
+}
+
 static void	child_procedure(t_command *cmd, t_shell *shell, int is_last)
 {
-	if (cmd->heredoc_delim)
-	{
-		if (handle_heredoc(cmd->heredoc_delim) < 0)
-			exit(1);
-	}
-	if (cmd->input_file)
-	{
-		if (handle_input_file(cmd->input_file) < 0)
-			exit(1);
-	}
-	if (cmd->output_file)
-	{
-		if (handle_output_file(cmd->output_file, cmd->append_mode) < 0)
-			exit(1);
-	}
+	if (redirects_and_heredoc(cmd) < 0)
+		exit(1);
 	close_all_fd();
 	if (!try_execute_builtin_with_pipeline(cmd, shell, is_last))
 		execute_child_process(cmd, shell->env_list);
