@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 19:12:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/27 08:23:54 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/27 10:08:16 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,6 @@ static int	check_line_and_lexer(const char *input, t_shell *shell,
 		return (1);
 	if (!*input)
 	{
-		shell->exit_status = 0;
 		return (1);
 	}
 	*tokens = lexer(input);
