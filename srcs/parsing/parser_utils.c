@@ -6,11 +6,17 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 02:55:34 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 14:37:32 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/27 08:24:47 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	is_empty_command(t_command *c)
+{
+	return (c && !c->cmd_name && !c->input_file && !c->output_file
+		&& !c->heredoc_delim && !c->next);
+}
 
 t_command	*init_command(void)
 {

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/27 07:04:01 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/27 07:41:46 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -170,5 +170,6 @@ int			close_all_fd(void);
 t_builtin	*get_builtins(void);
 int			handle_prompt_iteration(const char *user, t_shell *shell);
 void		handle_child_redirects(t_command *cmd);
+int			is_empty_command(t_command *c);
 
 #endif

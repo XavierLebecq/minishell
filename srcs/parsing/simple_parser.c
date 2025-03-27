@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 19:12:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/27 05:17:46 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/27 08:23:54 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ static t_command	*parser(t_token *tokens, t_shell *s)
 	while (tmp)
 	{
 		ok = parse_one_token(tmp, &cur, cmd_list, s);
-		if (ok == 0)
+		if (!ok)
 		{
 			s->exit_status = 2;
 			free_command_list(cmd_list);
@@ -73,11 +73,7 @@ static t_command	*parser(t_token *tokens, t_shell *s)
 		}
 		tmp = tmp->next;
 	}
-	if (cmd_list && !cmd_list->cmd_name
-		&& !cmd_list->input_file
-		&& !cmd_list->output_file
-		&& !cmd_list->heredoc_delim
-		&& !cmd_list->next)
+	if (is_empty_command(cmd_list))
 	{
 		free_command_list(cmd_list);
 		cmd_list = NULL;
