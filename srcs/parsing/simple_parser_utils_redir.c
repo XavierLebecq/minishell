@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 22:32:12 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/26 00:05:12 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/27 11:46:58 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,11 +42,11 @@ int	parse_redirection(t_command *cmd, t_token **tmp, t_shell *shell,
 	t_token	*next;
 	int		ret;
 
+	(void)cmd_list;
 	next = (*tmp)->next;
 	if (!next)
 	{
 		parse_redir_error("new_line");
-		free_command_list(cmd_list);
 		shell->exit_status = 2;
 		return (0);
 	}
@@ -55,7 +55,6 @@ int	parse_redirection(t_command *cmd, t_token **tmp, t_shell *shell,
 		|| next->type == TOK_PIPE || next->type == TOK_ERROR)
 	{
 		parse_redir_error(next->value);
-		free_command_list(cmd_list);
 		shell->exit_status = 2;
 		return (0);
 	}
@@ -63,3 +62,4 @@ int	parse_redirection(t_command *cmd, t_token **tmp, t_shell *shell,
 	*tmp = next;
 	return (ret);
 }
+
