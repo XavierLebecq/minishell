@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 02:55:34 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/27 11:47:06 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/27 12:18:49 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,11 +40,11 @@ t_command	*init_command(void)
 
 int	parse_error_token(t_token *tmp, t_command *cmd_list, t_shell *shell)
 {
+	(void)shell;
 	(void)cmd_list;
 	ft_putstr_fd("bash: syntax error near unexpected token `", STDERR_FILENO);
 	ft_putstr_fd(tmp->value, STDERR_FILENO);
 	ft_putstr_fd("'\n", STDERR_FILENO);
-	shell->exit_status = 2;
 	return (0);
 }
 
