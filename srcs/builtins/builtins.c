@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 14:25:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/25 03:35:40 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/27 22:58:54 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,20 @@ void	ft_exclamation(t_command *cmd, t_shell *shell)
 	cmd->exit_status = 1;
 }
 
+void	ft_dot(t_command *cmd, t_shell *shell)
+{
+	if (!cmd->args[1])
+	{
+		ft_putstr_fd("bash: .: filename argument required\n", STDERR_FILENO);
+		ft_putstr_fd(".: usage: . filename [arguments]\n", STDERR_FILENO);
+		cmd->exit_status = 2;
+		return ;
+	}
+	ft_putstr_fd("minishell: .: this feature is not implemented\n", STDERR_FILENO);
+	cmd->exit_status = 1;
+	shell->exit_status = 1;
+}
+
 t_builtin	*get_builtins(void)
 {
 	static t_builtin	builtins[] = {
@@ -36,6 +50,7 @@ t_builtin	*get_builtins(void)
 	{"export", &ft_export},
 	{":", &ft_colon},
 	{"!", &ft_exclamation},
+	{".", &ft_dot},
 	{NULL, NULL}
 	};
 

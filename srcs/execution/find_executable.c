@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 13:06:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 14:38:49 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/27 22:57:58 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ static char	*search_in_paths(char **paths, const char *cmd)
 		}
 		if (access(try_path, X_OK) == 0)
 		{
-			free_partial_env_array(paths, i + 1);
+			free_str_array(paths);
 			return (try_path);
 		}
 		free(try_path);
