@@ -6,11 +6,18 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 00:41:19 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 03:21:26 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/27 21:51:47 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+static void	skip_comment(const char *line, int *i)
+{
+
+	while (line[*i] && line[*i] != '\n')
+		(*i)++;
+}
 
 static void	skip_spaces(const char *line, int *i)
 {
@@ -44,6 +51,11 @@ static void	tokenize_char_or_word(const char *line, int *i, t_token **tokens)
 	int		handled;
 	char	*word;
 
+	if (line[*i] == '#')
+	{
+		skip_comment(line, i);
+		return;
+	}
 	handled = handle_line_char(line, i, tokens);
 	if (handled == 0)
 	{
