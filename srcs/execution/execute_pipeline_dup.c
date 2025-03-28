@@ -6,13 +6,13 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 06:43:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/28 06:58:20 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/28 07:12:01 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	handle_dup_pipes(int ***pipes, int nb_pipes, int i)
+void	handle_dup_pipes(int **pipes, int nb_pipes, int i)
 {
 	if (i > 0)
 	{
@@ -21,7 +21,7 @@ void	handle_dup_pipes(int ***pipes, int nb_pipes, int i)
 	}
 	if (i < nb_pipes)
 	{
-		if (dup2(pipes[i][1], STDOUT_FILENO < 0)
+		if (dup2(pipes[i][1], STDOUT_FILENO) < 0)
 			perror("dup2 out");
 	}
 	close_all_pipes(pipes, nb_pipes);
@@ -35,8 +35,8 @@ int	redirects_and_heredoc(t_command *cmd)
 	if (cmd->input_file && handle_input_file(cmd->input_file) < 0)
 		return (-1);
 	if (cmd->output_file
-			&& handle_output_file(cmd->output_file, cmd->append_mode) < 0)
-			return (-1);
+		&& handle_output_file(cmd->output_file, cmd->append_mode) < 0)
+		return (-1);
 	return (0);
 }
 
@@ -45,9 +45,9 @@ void	child_procedure(t_command *cmd, t_shell *shell, int is_last)
 	if (redirects_and_heredoc(cmd) < 0)
 		exit(1);
 	close_all_fd();
-	if (!try_execute_builtin_with_pipeline(cmd, shell, is last))
+	if (!try_execute_builtin_with_pipeline(cmd, shell, is_last))
 		execute_child_process(cmd, shell->env_list);
-	if (shell ->last_input)
+	if (shell->last_input)
 	{
 		free(shell->last_input);
 		shell->last_input = NULL;
