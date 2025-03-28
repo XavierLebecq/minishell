@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 02:55:34 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/27 21:47:45 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/28 04:30:05 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,4 +58,3 @@ void	apply_pipeline_and_status(t_command *cmds, t_shell *shell)
 		shell->exit_status = 1;
 	free_command_list(cmds);
 }
-
