@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/24 22:09:05 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/25 02:40:02 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,8 @@ static void	handle_sigint(int sig)
 
 static void	handle_sigquit(int sig)
 {
-	(void)sig;
-	rl_on_new_line();
-	rl_redisplay();
+	(void) sig;
+	ft_putstr_fd("Quit (core dumped)\n", STDOUT_FILENO);
 }
 
 static void	setup_signals(void)
@@ -48,13 +47,9 @@ int	main(int argc, char **argv, char **envp)
 	setup_signals();
 	shell.exit_status = 0;
 	shell.env_list = env_list_init(envp);
-	if (!shell.env_list)
-	{
-		perror("env_list_init");
-		return (EXIT_FAILURE);
-	}
 	ft_prompt_loop(&shell);
 	free_env_list(&shell.env_list);
 	rl_clear_history();
+	close_all_fd();
 	return (EXIT_SUCCESS);
 }

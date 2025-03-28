@@ -6,18 +6,17 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:16 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/24 22:19:12 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/19 07:59:50 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-// DEBUG lorsque j efface le dir sur un autre bash et ensuite ls et avec cd
-void	ft_pwd(t_command *cmd, t_env **env_list)
+void	ft_pwd(t_command *cmd, t_shell *shell)
 {
 	char	*cwd;
 
-	(void)env_list;
+	(void)shell;
 	cwd = getcwd(NULL, 0);
 	if (!cwd)
 	{

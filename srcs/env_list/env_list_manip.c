@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 16:19:21 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/23 19:50:26 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/24 09:32:49 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	remove_env_var(t_env **env_list, const char *key)
 			if (prev != NULL)
 				prev->next = current->next;
 			else
-				*env_list = current ->next;
+				*env_list = current->next;
 			free(current->key);
 			free(current->value);
 			free(current);
