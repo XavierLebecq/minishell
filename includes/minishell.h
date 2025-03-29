@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/28 06:41:58 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/29 18:25:39 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,7 +124,7 @@ void		simulate_command(const char *input, t_shell *shell);
 char		*read_multiline_if_needed(char *inital_input);
 int			handle_input_file(const char *input_file);
 int			handle_output_file(const char *output_file, int append_mode);
-int			try_execute_builtin(t_command *cmd, t_shell *shell);
+int			try_execute_builtin(t_command *cmd, t_shell *shell, t_command *cmd_list);
 int			handle_heredoc(const char *delim);
 void		execute_child_process(t_command *cmd, t_env *env_list);
 char		*find_executable(t_env *env_list, const char *cmd_name);
@@ -165,7 +165,7 @@ int			init_pipes(int nb_pipes, int ***pipes);
 int			is_valid_number(const char *str);
 int			is_out_of_range(const char *str);
 int			try_execute_builtin_with_pipeline(t_command *cmd, t_shell *shell,
-				int is_last);
+				int is_last, t_command *cmd_list);
 int			close_all_fd(void);
 t_builtin	*get_builtins(void);
 int			handle_prompt_iteration(const char *user, t_shell *shell);
