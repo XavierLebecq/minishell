@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 06:43:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/28 08:57:58 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/29 17:20:16 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int	redirects_and_heredoc(t_command *cmd)
 	return (0);
 }
 
-void	child_procedure(t_command *cmd, t_shell *shell, int is_last)
+void	child_procedure(t_command *cmd, t_shell *shell, int is_last, t_command *cmd_list)
 {
 	int	status;
 
@@ -56,7 +56,7 @@ void	child_procedure(t_command *cmd, t_shell *shell, int is_last)
 		shell->last_input = NULL;
 	}
 	free_env_list(&shell->env_list);
-	free_command_list(cmd);
+	free_command_list(cmd_list);
 	exit(status);
 }
 
@@ -80,7 +80,7 @@ int	init_pipes_and_fork(t_command *cmd_list, int **pipes, int nb_pipes,
 		if (pid == 0)
 		{
 			handle_dup_pipes(pipes, nb_pipes, i);
-			child_procedure(current, shell, (i == nb_pipes));
+			child_procedure(current, shell, (i == nb_pipes), cmd_list);
 		}
 		current = current->next;
 		i++;
