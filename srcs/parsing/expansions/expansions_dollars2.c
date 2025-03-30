@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 21:49:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/22 22:27:13 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/29 20:27:10 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,13 @@ static void	handle_dollar(t_shell *shell, const char *input, t_expando *e)
 
 	expanded = 0;
 	k = 1;
+	if (input[e->i + 1] && !ft_isalnum(input[e->i + 1])
+		&& input[e->i + 1] != '_' && input[e->i + 1] != '?')
+	{
+		e->result[e->j++] = '$';
+		e->i++;
+		return;
+	}
 	expanded = expand_one_dollar_var(shell, &input[e->i]);
 	ft_memcpy(&e->result[e->j], expanded, ft_strlen(expanded));
 	e->j = e->j + (int)ft_strlen(expanded);
