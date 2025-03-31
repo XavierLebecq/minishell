@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/03/31 20:50:10 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/03/31 20:55:38 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -57,11 +57,11 @@ SRC_PARSING = \
 	lexer/lexer_scanner.c \
 	lexer/lexer_scanner_extra.c \
 	lexer/lexer_utils.c \
-	parsing/expansions/expansions_args.c \
-	parsing/expansions/expansions_dollars.c \
-	parsing/expansions/expansions_dollars2.c \
-	parsing/expansions/expansions_tilde.c \
-	parsing/expansions/expansions_helpers.c
+	lexer/expansions_args.c \
+	lexer/expansions_dollars.c \
+	lexer/expansions_dollars2.c \
+	lexer/expansions_tilde.c \
+	lexer/expansions_helpers.c
 
 SRC_BUILTINS = \
 	builtins/pwd.c \
