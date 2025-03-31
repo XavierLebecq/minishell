@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/03/31 20:55:38 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/03/31 20:56:49 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -49,19 +49,19 @@ SRC_ENV = \
 
 SRC_PARSING = \
 	lexer/lexer.c \
-	parsing/parser.c\
-	parsing/simple_parser_utils.c \
-	parsing/simple_parser_utils_redir.c \
-	parsing/simple_parser_utils_pipe.c \
-	parsing/parser_utils.c \
 	lexer/lexer_scanner.c \
 	lexer/lexer_scanner_extra.c \
 	lexer/lexer_utils.c \
 	lexer/expansions_args.c \
+	lexer/expansions_helpers.c \
 	lexer/expansions_dollars.c \
 	lexer/expansions_dollars2.c \
 	lexer/expansions_tilde.c \
-	lexer/expansions_helpers.c
+	parsing/parser.c \
+	parsing/simple_parser_utils.c \
+	parsing/simple_parser_utils_redir.c \
+	parsing/simple_parser_utils_pipe.c \
+	parsing/parser_utils.c 
 
 SRC_BUILTINS = \
 	builtins/pwd.c \
