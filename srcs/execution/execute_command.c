@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/25 23:11:49 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/29 18:25:14 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ int	execute_command(t_command *cmd, t_shell *shell)
 	pid_t	pid;
 	int		status;
 
-	if (try_execute_builtin(cmd, shell))
+	if (try_execute_builtin(cmd, shell, cmd))
 		return (cmd->exit_status);
 	pid = fork();
 	if (pid < 0)

@@ -6,24 +6,11 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 00:41:19 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/27 21:51:47 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/28 06:54:50 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-static void	skip_comment(const char *line, int *i)
-{
-
-	while (line[*i] && line[*i] != '\n')
-		(*i)++;
-}
-
-static void	skip_spaces(const char *line, int *i)
-{
-	while (line[*i] == ' ' || line[*i] == '\t')
-		(*i)++;
-}
 
 static int	handle_line_char(const char *line, int *i, t_token **tokens)
 {
@@ -53,8 +40,9 @@ static void	tokenize_char_or_word(const char *line, int *i, t_token **tokens)
 
 	if (line[*i] == '#')
 	{
-		skip_comment(line, i);
-		return;
+		while (line[*i] && line[*i] != '\n')
+			(*i)++;
+		return ;
 	}
 	handled = handle_line_char(line, i, tokens);
 	if (handled == 0)
@@ -75,7 +63,8 @@ static void	tokenize_line(const char *line, t_token **tokens)
 	i = 0;
 	while (line[i])
 	{
-		skip_spaces(line, &i);
+		while (line[i] == ' ' || line[i] == '\t')
+			i++;
 		if (!line[i])
 			break ;
 		tokenize_char_or_word(line, &i, tokens);

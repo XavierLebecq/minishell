@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 14:25:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/27 22:58:54 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/28 04:29:14 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,8 @@ void	ft_dot(t_command *cmd, t_shell *shell)
 		cmd->exit_status = 2;
 		return ;
 	}
-	ft_putstr_fd("minishell: .: this feature is not implemented\n", STDERR_FILENO);
+	ft_putstr_fd("minishell: .: this feature is not implemented\n",
+		STDERR_FILENO);
 	cmd->exit_status = 1;
 	shell->exit_status = 1;
 }
