@@ -6,13 +6,13 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/31 14:17:10 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/31 17:10:19 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	tokenize(const char *input, int *i, t_token **tokens)
+void	lexer(const char *input, int *i, t_token **tokens)
 {
 	int		handled;
 	char	*word;
@@ -49,7 +49,7 @@ void	simulate_command(const char *input, t_shell *shell)
 			i++;
 		if (!input[i])
 			break ;
-		tokenize(input, &i, &tokens); // cree la structure token
+		lexer(input, &i, &tokens); // cree la structure token
 	}
 	if (!tokens)
 		return ;

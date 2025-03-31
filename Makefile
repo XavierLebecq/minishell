@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/03/31 17:00:06 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/03/31 17:44:29 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -48,7 +48,8 @@ SRC_ENV = \
 	env_list/env_print.c
 
 SRC_PARSING = \
-	parsing/tokenize.c \
+	parsing/lexer/lexer.c \
+	parsing/parser/parser.c\
 	parsing/simple_parser_utils.c \
 	parsing/simple_parser_utils_redir.c \
 	parsing/simple_parser_utils_pipe.c \

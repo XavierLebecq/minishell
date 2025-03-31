@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/31 16:57:53 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/31 17:14:58 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ int			handle_input(const char *input, int *i, t_token **tokens);
 void		handle_unexpected_symbols(const char *input, int *i,
 				t_token **tokens);
 int			handle_prompt_iteration(const char *user, t_shell *shell);
-void		tokenize(const char *input, int *i, t_token **tokens);
+void		lexer(const char *input, int *i, t_token **tokens);
 t_command	*parser(t_token *tokens, t_shell *s);
 void		handle_unexpected_symbols(const char *input, int *i,
 				t_token **tokens);
@@ -106,7 +106,6 @@ t_env		*env_list_new_node(const char *key, const char *value);
 char		*ft_strncpy(char *dest, const char *src, size_t n);
 void		free_partial_env_array(char **env_array, int count);
 t_command	*init_command(void);
-void		lexer(const char *line, t_token **tokens);
 void		free_token_list(t_token **lst);
 int			execute_pipeline(t_command *cmd_list, t_shell *shell);
 void		free_command_list(t_command *lst);
