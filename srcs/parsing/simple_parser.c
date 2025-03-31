@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 19:12:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/27 21:49:14 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/31 09:18:20 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,13 +85,9 @@ static int	check_line_and_lexer(const char *input, t_shell *shell,
 		t_token **tokens)
 {
 	(void)shell;
-	if (!input)
+	if (!input || !*input)
 		return (1);
-	if (!*input)
-	{
-		return (1);
-	}
-	*tokens = lexer(input);
+	lexer(input, tokens); // 2: dans lexer on va creer la structure tokens
 	if (!*tokens)
 		return (1);
 	return (0);
@@ -103,7 +99,9 @@ void	simulate_command(const char *input, t_shell *shell)
 	t_command	*cmds;
 	int			ret;
 
-	ret = check_line_and_lexer(input, shell, &tokens);
+	//printf("const char *input = %s\n\n", input);
+	tokens = NULL;
+	ret = check_line_and_lexer(input, shell, &tokens); // 1: on passe l input a lexer et la structure tokens
 	if (ret != 0)
 		return ;
 	cmds = parser(tokens, shell);

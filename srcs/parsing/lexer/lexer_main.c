@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 00:41:19 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/28 06:54:50 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/31 09:22:18 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,11 +56,13 @@ static void	tokenize_char_or_word(const char *line, int *i, t_token **tokens)
 	}
 }
 
-static void	tokenize_line(const char *line, t_token **tokens)
+void	lexer(const char *line, t_token **tokens)
 {
-	int	i;
+	int i;
 
 	i = 0;
+	if (!line || !*line || !tokens)
+		return ;
 	while (line[i])
 	{
 		while (line[i] == ' ' || line[i] == '\t')
@@ -69,15 +71,4 @@ static void	tokenize_line(const char *line, t_token **tokens)
 			break ;
 		tokenize_char_or_word(line, &i, tokens);
 	}
-}
-
-t_token	*lexer(const char *line)
-{
-	t_token	*tokens;
-
-	tokens = NULL;
-	if (!line || !*line)
-		return (NULL);
-	tokenize_line(line, &tokens);
-	return (tokens);
 }

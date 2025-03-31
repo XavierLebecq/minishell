@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/29 18:25:39 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/31 09:14:49 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,7 +95,7 @@ t_env		*env_list_new_node(const char *key, const char *value);
 char		*ft_strncpy(char *dest, const char *src, size_t n);
 void		free_partial_env_array(char **env_array, int count);
 t_command	*init_command(void);
-t_token		*lexer(const char *line);
+void		lexer(const char *line, t_token **tokens);
 void		free_token_list(t_token **lst);
 int			execute_pipeline(t_command *cmd_list, t_shell *shell);
 void		free_command_list(t_command *lst);
