@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 06:03:53 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 03:21:51 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/31 06:02:57 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ static void	handle_redir_loop(const char *line, int *i, t_token **tokens)
 	{
 		if (line[*i] == '>' && line[*i + 1] == '>')
 		{
-			lexer_add(tokens, ">>", TOK_ERROR);
+			lexer_add(tokens, ">>", TOK_APPEND);
 			(*i) += 2;
 		}
 		else if (line[*i] == '>')
@@ -96,7 +96,7 @@ static void	handle_redir_loop(const char *line, int *i, t_token **tokens)
 		}
 		else if (line[*i] == '<' && line[*i + 1] == '<')
 		{
-			lexer_add(tokens, "<<", TOK_ERROR);
+			lexer_add(tokens, "<<", TOK_HEREDOC);
 			(*i) += 2;
 		}
 		else
