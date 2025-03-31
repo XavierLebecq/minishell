@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 00:28:56 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 14:30:33 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/31 12:45:07 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,22 +59,4 @@ void	lexer_add(t_token **list, const char *str, t_tok_type type)
 		return ;
 	}
 	add_token(list, new);
-}
-
-void	free_token_list(t_token **lst)
-{
-	t_token	*cur;
-	t_token	*nxt;
-
-	if (!lst || !*lst)
-		return ;
-	cur = *lst;
-	while (cur)
-	{
-		nxt = cur->next;
-		free(cur->value);
-		free(cur);
-		cur = nxt;
-	}
-	*lst = NULL;
 }

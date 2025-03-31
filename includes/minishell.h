@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/31 09:14:49 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/31 14:13:50 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,8 +86,17 @@ typedef struct s_expando
 	int		j;
 }	t_expando;
 
+void		handle_sigint(int sig);
+void		handle_sigquit(int sig);
+void		setup_signals(void);
+
+int			handle_input(const char *input, int *i, t_token **tokens);
+void		handle_unexpected_symbols(const char *input, int *i, t_token **tokens);
+int			handle_prompt_iteration(const char *user, t_shell *shell);
+void		tokenize(const char *input, int *i, t_token **tokens);
+t_command	*parser(t_token *tokens, t_shell *s);
+void		handle_unexpected_symbols(const char *input, int *i, t_token **tokens);
 int			ft_strcmp(const char *s1, const char *s2);
-int			ft_prompt_loop(t_shell *shell);
 t_env		*env_list_init(char **envp);
 void		free_env_list(t_env **env);
 void		env_list_add_back(t_env **lst, t_env *new_node);
@@ -153,10 +162,8 @@ char		*expand_question(t_shell *shell);
 char		*expand_one_dollar_var(t_shell *shell, const char *start);
 char		*get_var_key(const char *str_after_dollar);
 int			parse_pipe(t_command **cur, t_token **tmp, t_shell *shell);
-void		handle_unexpected_symbols(const char *line, int *i,
-				t_token **tokens);
 void		handle_multi_pipes(const char *line, int *i, t_token **tokens);
-void		handle_multi_redirections(const char *line, int *i,
+void		handle_multi_redirections(const char *input, int *i,
 				t_token **tokens);
 char		*read_word(const char *line, int *i);
 void		read_quoted_part(const char *line, int *i, char *buffer,
@@ -168,7 +175,6 @@ int			try_execute_builtin_with_pipeline(t_command *cmd, t_shell *shell,
 				int is_last, t_command *cmd_list);
 int			close_all_fd(void);
 t_builtin	*get_builtins(void);
-int			handle_prompt_iteration(const char *user, t_shell *shell);
 void		handle_child_redirects(t_command *cmd);
 int			is_empty_command(t_command *c);
 int			init_pipes_and_fork(t_command *cmd_list, int **pipes, int nb_pipes,
@@ -179,5 +185,10 @@ void		free_pipes_array(int **pipes, int nb_pipes);
 void		wait_all_children(int nb_cmds);
 int			get_command_count(t_command *cmd_list);
 int			execute_command(t_command *cmd, t_shell *shell);
+
+void		free_token_list(t_token **lst);
+
+void		print_command_list(t_command *cmds);
+void		print_tokens(t_token *head);
 
 #endif
