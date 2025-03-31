@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/03/28 06:39:43 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/03/31 17:00:06 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -30,12 +30,14 @@ GREEN = \033[32m
 RESET = \033[0m
 
 MAIN_FILE = \
-	main.c
+	main.c \
 
 SRC_UTILS = \
 	utils/utils.c \
 	utils/utils_free.c \
-	utils/close_fd.c
+	utils/close_fd.c \
+	debug.c \
+	signals.c
 
 SRC_ENV = \
 	env_list/env_list_init.c \
@@ -46,12 +48,11 @@ SRC_ENV = \
 	env_list/env_print.c
 
 SRC_PARSING = \
-	parsing/simple_parser.c \
+	parsing/tokenize.c \
 	parsing/simple_parser_utils.c \
 	parsing/simple_parser_utils_redir.c \
 	parsing/simple_parser_utils_pipe.c \
 	parsing/parser_utils.c \
-	parsing/lexer/lexer_main.c \
 	parsing/lexer/lexer_scanner.c \
 	parsing/lexer/lexer_scanner_extra.c \
 	parsing/lexer/lexer_utils.c \
@@ -76,8 +77,6 @@ SRC_BUILTINS = \
 	builtins/builtins_exec_utils.c
 
 SRC_EXEC = \
-	execution/prompt.c \
-	execution/prompt_utils.c \
 	execution/execute_command.c \
 	execution/child_process.c \
 	execution/redirections.c \

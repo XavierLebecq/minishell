@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 03:34:20 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/29 18:21:55 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/31 16:53:10 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,8 @@ static void	child_run_builtin(void (*func)(t_command *, t_shell *),
 	exit(exit_code);
 }
 
-static void	fork_and_run_builtin(void (*func)(t_command *, t_shell *), t_command *cmd, t_shell *shell, t_command *cmd_list)
+static void	fork_and_run_builtin(void (*func)(t_command *, t_shell *),
+		t_shell *shell, t_command *cmd_list)
 {
 	pid_t	pid;
 	int		status;
@@ -38,38 +39,38 @@ static void	fork_and_run_builtin(void (*func)(t_command *, t_shell *), t_command
 	if (pid < 0)
 	{
 		perror("fork builtin");
-		cmd->exit_status = 1;
+		cmd_list->exit_status = 1;
 		return ;
 	}
 	if (pid == 0)
 	{
-		handle_child_redirects(cmd);
+		handle_child_redirects(cmd_list);
 		close_all_fd();
-		child_run_builtin(func, cmd, shell, cmd_list);
+		child_run_builtin(func, cmd_list, shell, cmd_list);
 	}
 	waitpid(pid, &status, 0);
-	cmd->exit_status = WEXITSTATUS(status);
+	cmd_list->exit_status = WEXITSTATUS(status);
 }
 
-static int	handle_found_builtin_pipeline(t_builtin built, t_command *cmd,
+static int	handle_found_builtin_pipeline(t_builtin built,
 	t_shell *shell, int is_last, t_command *cmd_list)
 {
 	if (ft_strcmp(built.name, "exit") == 0)
 	{
 		if (is_last)
-			ft_exit(cmd, shell);
+			ft_exit(cmd_list, shell);
 		else
-			cmd->exit_status = 0;
+			cmd_list->exit_status = 0;
 		return (1);
 	}
 	if (!ft_strcmp(built.name, "echo")
 		|| !ft_strcmp(built.name, "pwd")
 		|| !ft_strcmp(built.name, "env"))
 	{
-		fork_and_run_builtin(built.func, cmd, shell, cmd_list);
+		fork_and_run_builtin(built.func, shell, cmd_list);
 	}
 	else
-		built.func(cmd, shell);
+		built.func(cmd_list, shell);
 	return (1);
 }
 
@@ -87,7 +88,7 @@ int	try_execute_builtin_with_pipeline(t_command *cmd, t_shell *shell,
 	{
 		if (ft_strcmp(cmd->cmd_name, builtins[i].name) == 0)
 			return (handle_found_builtin_pipeline(builtins[i],
-					cmd, shell, is_last, cmd_list));
+					shell, is_last, cmd_list));
 		i++;
 	}
 	return (0);
@@ -111,7 +112,7 @@ int	try_execute_builtin(t_command *cmd, t_shell *shell, t_command *cmd_list)
 				|| !ft_strcmp(builtins[i].name, "env"))
 			{
 				handle_child_redirects(cmd);
-				fork_and_run_builtin(builtins[i].func, cmd, shell, cmd_list);
+				fork_and_run_builtin(builtins[i].func, shell, cmd_list);
 			}
 			else
 				builtins[i].func(cmd, shell);

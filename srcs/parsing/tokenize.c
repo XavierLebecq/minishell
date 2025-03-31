@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   simple_parser.c                                    :+:      :+:    :+:   */
+/*   tokenize.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 19:12:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/27 21:49:14 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/31 14:17:20 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ static int	parse_one_token(t_token *tmp, t_command **cur, t_command *lst,
 	return (ret);
 }
 
-static t_command	*parser(t_token *tokens, t_shell *s)
+t_command	*parser(t_token *tokens, t_shell *s)
 {
 	t_command	*cmd_list;
 	t_command	*cur;
@@ -81,34 +81,91 @@ static t_command	*parser(t_token *tokens, t_shell *s)
 	return (cmd_list);
 }
 
-static int	check_line_and_lexer(const char *input, t_shell *shell,
-		t_token **tokens)
+static void	unexpected_paren(const char *input, int *i, t_token **tokens,
+	char *buffer)
 {
-	(void)shell;
-	if (!input)
-		return (1);
-	if (!*input)
+	int	buf_i;
+
+	buf_i = 0;
+	if (input[*i] == '(')
 	{
+		(*i)++;
+		lexer_add(tokens, ")", TOK_ERROR);
+	}
+	else
+	{
+		buffer[buf_i] = input[*i];
+		(*i)++;
+		buf_i++;
+		buffer[buf_i] = '\0';
+		lexer_add(tokens, buffer, TOK_ERROR);
+	}
+}
+
+static void	unexpected_ampersand_semicolon(const char *line, int *i,
+	t_token **tokens, char *buffer)
+{
+	int		buf_i;
+	char	current;
+	int		count;
+
+	buf_i = 0;
+	current = line[*i];
+	count = 0;
+	while (line[*i] == current)
+	{
+		if (count < 2)
+		{
+			buffer[buf_i] = line[*i];
+			buf_i++;
+		}
+		count++;
+		(*i)++;
+	}
+	buffer[buf_i] = '\0';
+	lexer_add(tokens, buffer, TOK_ERROR);
+}
+
+int	handle_input(const char *input, int *i, t_token **tokens)
+{
+	if (input[*i] == '&' || input[*i] == ';'
+		|| input[*i] == '(' || input[*i] == ')')
+	{
+		handle_unexpected_symbols(input, i, tokens);
 		return (1);
 	}
-	*tokens = lexer(input);
-	if (!*tokens)
+	if (input[*i] == '|')
+	{
+		handle_multi_pipes(input, i, tokens);
 		return (1);
+	}
+	if (input[*i] == '<' || input[*i] == '>')
+	{
+		handle_multi_redirections(input, i, tokens);
+		return (1);
+	}
 	return (0);
 }
 
-void	simulate_command(const char *input, t_shell *shell)
+void	handle_unexpected_symbols(const char *input, int *i, t_token **tokens)
 {
-	t_token		*tokens;
-	t_command	*cmds;
-	int			ret;
+	char	buffer[1024];
+	int		buf_i;
 
-	ret = check_line_and_lexer(input, shell, &tokens);
-	if (ret != 0)
+	buf_i = 0;
+	if (input[*i] == '(' || input[*i] == ')')
+	{
+		unexpected_paren(input, i, tokens, buffer);
 		return ;
-	cmds = parser(tokens, shell);
-	free_token_list(&tokens);
-	if (!cmds)
+	}
+	if (input[*i] == '&' || input[*i] == ';')
+	{
+		unexpected_ampersand_semicolon(input, i, tokens, buffer);
 		return ;
-	apply_pipeline_and_status(cmds, shell);
+	}
+	buffer[buf_i] = input[*i];
+	(*i)++;
+	buf_i++;
+	buffer[buf_i] = '\0';
+	lexer_add(tokens, buffer, TOK_ERROR);
 }

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 06:43:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/29 18:03:50 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/31 16:56:59 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,8 @@ int	redirects_and_heredoc(t_command *cmd)
 	return (0);
 }
 
-void	child_procedure(t_command *cmd, t_shell *shell, int is_last, t_command *cmd_list)
+void	child_procedure(t_command *cmd, t_shell *shell, int is_last,
+			t_command *cmd_list)
 {
 	int	status;
 
