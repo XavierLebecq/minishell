@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/31 17:10:19 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/01 06:49:13 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,12 +49,12 @@ void	simulate_command(const char *input, t_shell *shell)
 			i++;
 		if (!input[i])
 			break ;
-		lexer(input, &i, &tokens); // cree la structure token
+		lexer(input, &i, &tokens);
 	}
 	if (!tokens)
 		return ;
 	print_tokens(tokens);
-	cmds = parser(tokens, shell); // cree la structure cmds
+	cmds = parser(tokens, shell);
 	free_token_list(&tokens);
 	if (!cmds)
 		return ;

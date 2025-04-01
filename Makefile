@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/03/31 20:58:15 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/04/01 06:31:49 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -61,8 +61,8 @@ SRC_LEXER = \
 SRC_PARSING = \
 	parsing/parser.c \
 	parsing/simple_parser_utils.c \
-	parsing/simple_parser_utils_redir.c \
-	parsing/simple_parser_utils_pipe.c \
+	parsing/parser_utils_redir.c \
+	parsing/parser_utils_pipe.c \
 	parsing/parser_utils.c 
 
 SRC_BUILTINS = \

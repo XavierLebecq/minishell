@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 17:17:47 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/31 17:42:32 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/01 06:48:31 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,5 +80,3 @@ t_command	*parser(t_token *tokens, t_shell *s)
 	}
 	return (cmd_list);
 }
-
-
