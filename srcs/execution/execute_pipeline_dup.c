@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 06:43:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/31 16:56:59 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/01 17:47:34 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ void	child_procedure(t_command *cmd, t_shell *shell, int is_last,
 	if (redirects_and_heredoc(cmd) < 0)
 		exit(1);
 	close_all_fd();
-	if (!try_execute_builtin_with_pipeline(cmd, shell, is_last, cmd_list))
+	if (!try_execute_builtin_with_pipeline(cmd, shell))
 		execute_child_process(cmd, shell->env_list);
 	if (shell->last_input)
 	{

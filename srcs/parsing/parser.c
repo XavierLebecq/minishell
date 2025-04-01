@@ -6,50 +6,43 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 17:17:47 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/01 06:48:31 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/01 18:16:01 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static int	parse_one_token_part2(t_token *tmp, t_command **cur, t_shell *s,
+static int	parse_one_token_part2(t_token **ptmp, t_command **cur, t_shell *s,
 	t_command *cmd_list)
 {
-	int	ret;
-
-	if (tmp->type == TOK_REDIR_OUT
-		|| tmp->type == TOK_APPEND
-		|| tmp->type == TOK_REDIR_IN
-		|| tmp->type == TOK_HEREDOC)
+	if ((*ptmp)->type == TOK_REDIR_OUT
+		|| (*ptmp)->type == TOK_APPEND
+		|| (*ptmp)->type == TOK_REDIR_IN
+		|| (*ptmp)->type == TOK_HEREDOC)
 	{
-		ret = parse_redirection(*cur, &tmp, s, cmd_list);
-		if (ret == 0)
+		if (!parse_redirection(*cur, ptmp, s, cmd_list))
 			return (0);
 	}
 	return (1);
 }
 
-static int	parse_one_token(t_token *tmp, t_command **cur, t_command *lst,
+static int	parse_one_token(t_token **ptmp, t_command **cur, t_command *lst,
 		t_shell *s)
 {
-	int	ret;
-
-	if (tmp->type == TOK_ERROR)
-		return (parse_error_token(tmp, lst, s));
-	if (tmp->type == TOK_WORD)
+	if ((*ptmp)->type == TOK_ERROR)
+		return (parse_error_token((*ptmp), lst, s));
+	if ((*ptmp)->type == TOK_WORD)
 	{
-		add_argument_or_cmd_name(*cur, tmp->value, s);
+		add_argument_or_cmd_name(*cur, (*ptmp)->value, s);
 		return (1);
 	}
-	if (tmp->type == TOK_PIPE)
+	if ((*ptmp)->type == TOK_PIPE)
 	{
-		ret = parse_pipe(cur, &tmp, s);
-		if (ret == 0)
+		if (!parse_pipe(cur, ptmp, s))
 			return (0);
 		return (1);
 	}
-	ret = parse_one_token_part2(tmp, cur, s, lst);
-	return (ret);
+	return (parse_one_token_part2(ptmp, cur, s, lst));
 }
 
 t_command	*parser(t_token *tokens, t_shell *s)
@@ -64,7 +57,7 @@ t_command	*parser(t_token *tokens, t_shell *s)
 	tmp = tokens;
 	while (tmp)
 	{
-		ok = parse_one_token(tmp, &cur, cmd_list, s);
+		ok = parse_one_token(&tmp, &cur, cmd_list, s);
 		if (!ok)
 		{
 			s->exit_status = 2;

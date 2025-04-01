@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/31 17:14:58 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/01 17:52:51 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ typedef struct s_command
 	char				*heredoc_delim;
 	int					error_pipe;
 	struct s_command	*next;
-	int					exit_status;
+	unsigned char		exit_status;
 }	t_command;
 
 typedef struct s_shell
@@ -134,8 +134,7 @@ void		simulate_command(const char *input, t_shell *shell);
 char		*read_multiline_if_needed(char *inital_input);
 int			handle_input_file(const char *input_file);
 int			handle_output_file(const char *output_file, int append_mode);
-int			try_execute_builtin(t_command *cmd, t_shell *shell,
-				t_command *cmd_list);
+int			try_execute_builtin(t_command *cmd, t_shell *shell);
 int			handle_heredoc(const char *delim);
 void		execute_child_process(t_command *cmd, t_env *env_list);
 char		*find_executable(t_env *env_list, const char *cmd_name);
@@ -146,7 +145,6 @@ int			init_pipes_and_fork(t_command *cmd_list, int **pipes,
 void		free_pipes_array(int **pipes, int nb_pipes);
 void		wait_all_children(int nb_cmds);
 int			get_command_count(t_command *cmd_list);
-int			execute_command(t_command *cmd, t_shell *shell);
 void		ft_colon(t_command *cmd, t_shell *shell);
 void		ft_exclamation(t_command *cmd, t_shell *shell);
 int			parse_redirection(t_command *cmd, t_token **tmp, t_shell *shell,
@@ -173,8 +171,7 @@ void		read_quoted_part(const char *line, int *i, char *buffer,
 int			init_pipes(int nb_pipes, int ***pipes);
 int			is_valid_number(const char *str);
 int			is_out_of_range(const char *str);
-int			try_execute_builtin_with_pipeline(t_command *cmd, t_shell *shell,
-				int is_last, t_command *cmd_list);
+int			try_execute_builtin_with_pipeline(t_command *cmd, t_shell *shell);
 int			close_all_fd(void);
 t_builtin	*get_builtins(void);
 void		handle_child_redirects(t_command *cmd);

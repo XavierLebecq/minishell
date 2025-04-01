@@ -1,12 +1,25 @@
 {
-        leak readline
-        Memcheck:Leak
-        ...
-        fun:readline
+   readline_leak
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   fun:malloc
+   fun:xmalloc
+   fun:rl_initialize
+   fun:readline
 }
+
 {
-        leak add_history
-        Memcheck:Leak
-        ...
-        fun:add_history
+   execve_leak
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   fun:malloc
+   fun:strdup
+   fun:execve
+}
+
+{
+   ignore_libreadline_leaks
+   Memcheck:Leak
+   ...
+   obj:*/libreadline.so.*
 }

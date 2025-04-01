@@ -6,12 +6,12 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/04/01 06:53:35 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/04/01 18:16:30 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = minishell
-CC = gcc
+CC = clang
 CFLAGS = -Wall -Wextra -Werror -MMD
 RM = rm -f
 
@@ -133,8 +133,9 @@ run: all
 	@echo "$(GREEN)Starting $(NAME)...$(RESET)"
 	./$(NAME)
 
-valgrind: $(LIBFT) $(OBJS)
-	@$(CC) $(CFLAGS) -g3 $(OBJS) -o $(NAME) $(LIBS) -L$(LIBFT_DIR) -lft
+valgrind:
+	@$(MAKE) fclean
+	@$(MAKE) CFLAGS="$(CFLAGS) -g3"
 	@valgrind --suppressions=./tests/readline_leaks_supp.txt --leak-check=full \
 	--show-leak-kinds=all --track-fds=yes --track-origins=yes \
 	--trace-children=yes --num-callers=20 ./$(NAME)
