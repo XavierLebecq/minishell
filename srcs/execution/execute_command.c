@@ -6,21 +6,16 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/01 18:17:06 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/01 19:13:47 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static void	exec_in_child(t_command *cmd, t_shell *shell)
+static void	cleanup_child_and_exit(int exit_code)
 {
-	int	ret;
-
-	ret = handle_redirections(cmd);
-	if (ret < 0)
-		cleanup_and_exit(shell, cmd, 1);
 	close_all_fd();
-	execute_child_process(cmd, shell->env_list);
+	exit(exit_code);
 }
 
 int	execute_command(t_command *cmd, t_shell *shell)
@@ -50,7 +45,7 @@ int	execute_command(t_command *cmd, t_shell *shell)
 			cmd->append_mode) < 0)
 			cleanup_child_and_exit(1);
 		close_all_fd();
-		if (!try_execute_builtin_with_pipeline(cmd, shell, 1))
+		if (!try_execute_builtin_with_pipeline(cmd, shell))
 			execute_child_process(cmd, shell->env_list);
 		free_env_list(&shell->env_list);
 		status = cmd->exit_status;
