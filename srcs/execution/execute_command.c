@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/01 19:13:47 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/01 19:28:50 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	execute_command(t_command *cmd, t_shell *shell)
 		if (cmd->input_file && handle_input_file(cmd->input_file) < 0)
 			cleanup_child_and_exit(1);
 		if (cmd->output_file && handle_output_file(cmd->output_file,
-			cmd->append_mode) < 0)
+				cmd->append_mode) < 0)
 			cleanup_child_and_exit(1);
 		close_all_fd();
 		if (!try_execute_builtin_with_pipeline(cmd, shell))

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 17:17:47 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/01 18:16:01 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/01 19:26:48 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,8 @@ static int	parse_one_token_part2(t_token **ptmp, t_command **cur, t_shell *s,
 	{
 		if (!parse_redirection(*cur, ptmp, s, cmd_list))
 			return (0);
+		if ((*ptmp)->next)
+			*ptmp = (*ptmp)->next;
 	}
 	return (1);
 }

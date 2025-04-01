@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 03:34:20 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/01 17:51:12 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/01 19:27:16 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ int	try_execute_builtin(t_command *cmd, t_shell *shell)
 	{
 		if (ft_strcmp(cmd->cmd_name, builtins[i].name) == 0)
 		{
-			builtins[i].func(cmd,shell);
+			builtins[i].func(cmd, shell);
 			return (1);
 		}
 		i++;
