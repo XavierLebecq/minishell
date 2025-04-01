@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/03/31 20:56:49 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/03/31 20:58:15 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -47,7 +47,7 @@ SRC_ENV = \
 	env_list/env_sort.c \
 	env_list/env_print.c
 
-SRC_PARSING = \
+SRC_LEXER = \
 	lexer/lexer.c \
 	lexer/lexer_scanner.c \
 	lexer/lexer_scanner_extra.c \
@@ -57,6 +57,8 @@ SRC_PARSING = \
 	lexer/expansions_dollars.c \
 	lexer/expansions_dollars2.c \
 	lexer/expansions_tilde.c \
+
+SRC_PARSING = \
 	parsing/parser.c \
 	parsing/simple_parser_utils.c \
 	parsing/simple_parser_utils_redir.c \
@@ -91,6 +93,7 @@ SRC_EXEC = \
 
 SRC_FILES = \
 	$(MAIN_FILE) \
+	$(SRC_LEXER) \
 	$(SRC_UTILS) \
 	$(SRC_ENV) \
 	$(SRC_PARSING) \
