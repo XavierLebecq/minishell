@@ -6,37 +6,38 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/24 19:02:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/25 02:53:56 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/03/31 12:48:10 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	free_command(t_command *cmd)
+void	free_command_list(t_command *cmd)
 {
-	int	i;
+	t_command	*next;
+	int			i;
 
-	i = 0;
-	if (!cmd)
-		return ;
-	if (cmd->cmd_name)
-		free(cmd->cmd_name);
-	if (cmd->args)
+	while (cmd)
 	{
-		while (cmd->args[i])
+		next = cmd->next;
+		if (cmd->cmd_name)
+			free(cmd->cmd_name);
+		if (cmd->args)
 		{
-			free(cmd->args[i]);
-			i++;
+			i = 0;
+			while (cmd->args[i])
+				free(cmd->args[i++]);
+			free(cmd->args);
 		}
-		free(cmd->args);
+		if (cmd->input_file)
+			free(cmd->input_file);
+		if (cmd->output_file)
+			free(cmd->output_file);
+		if (cmd->heredoc_delim)
+			free(cmd->heredoc_delim);
+		free(cmd);
+		cmd = next;
 	}
-	if (cmd->input_file)
-		free(cmd->input_file);
-	if (cmd->output_file)
-		free(cmd->output_file);
-	if (cmd->heredoc_delim)
-		free(cmd->heredoc_delim);
-	free(cmd);
 }
 
 void	free_partial_env_array(char **env_array, int count)
@@ -93,16 +94,20 @@ void	free_env_list(t_env **env)
 	*env = NULL;
 }
 
-void	free_command_list(t_command *lst)
+void	free_token_list(t_token **lst)
 {
-	t_command	*tmp;
-	t_command	*nx;
+	t_token	*cur;
+	t_token	*nxt;
 
-	tmp = lst;
-	while (tmp)
+	if (!lst || !*lst)
+		return ;
+	cur = *lst;
+	while (cur)
 	{
-		nx = tmp->next;
-		free_command(tmp);
-		tmp = nx;
+		nxt = cur->next;
+		free(cur->value);
+		free(cur);
+		cur = nxt;
 	}
+	*lst = NULL;
 }

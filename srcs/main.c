@@ -6,31 +6,99 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/25 02:40:02 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/02 08:09:01 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static void	handle_sigint(int sig)
+void	lexer(const char *input, int *i, t_token **tokens)
 {
-	(void)sig;
-	ft_putstr_fd("\n", STDOUT_FILENO);
-	rl_on_new_line();
-	rl_replace_line("", 0);
-	rl_redisplay();
+	int		handled;
+	char	*word;
+
+	if (input[*i] == '#')
+	{
+		while (input[*i] && input[*i] != '\n')
+			(*i)++;
+		return ;
+	}
+	handled = handle_input(input, i, tokens);
+	if (handled == 0)
+	{
+		word = read_word(input, i);
+		if (word)
+		{
+			lexer_add(tokens, word, TOK_WORD);
+			free(word);
+		}
+	}
 }
 
-static void	handle_sigquit(int sig)
+void	simulate_command(const char *input, t_shell *shell)
 {
-	(void) sig;
-	ft_putstr_fd("Quit (core dumped)\n", STDOUT_FILENO);
+	t_token		*tokens;
+	t_command	*cmds;
+	int			i;
+
+	tokens = NULL;
+	i = 0;
+	while (input[i])
+	{
+		while (input[i] == ' ' || input[i] == '\t')
+			i++;
+		if (!input[i])
+			break ;
+		lexer(input, &i, &tokens);
+	}
+	if (!tokens)
+		return ;
+	print_tokens(tokens);
+	cmds = parser(tokens, shell);
+	free_token_list(&tokens);
+	if (!cmds)
+		return ;
+	print_command_list(cmds);
+	apply_pipeline_and_status(cmds, shell);
 }
 
-static void	setup_signals(void)
+int	handle_prompt_iteration(const char *user, t_shell *shell)
 {
-	signal(SIGINT, &handle_sigint);
-	signal(SIGQUIT, &handle_sigquit);
+	char		*prompt;
+	char		*input;
+
+	prompt = ft_strjoin(user, "@minishell> ");
+	if (!prompt)
+		return (1);
+	input = readline(prompt);
+	free(prompt);
+	if (!input)
+	{
+		ft_putstr_fd("exit\n", STDOUT_FILENO);
+		return (0);
+	}
+	add_history(input);
+	input = read_multiline_if_needed(input);
+	shell->last_input = input;
+	simulate_command(input, shell);
+	free(input);
+	shell->last_input = NULL;
+	return (1);
+}
+
+static int	ft_prompt_loop(t_shell *shell)
+{
+	const char	*user;
+
+	user = get_env_value(shell->env_list, "USER");
+	if (!user)
+		user = "unknown";
+	while (1)
+	{
+		if (!handle_prompt_iteration(user, shell))
+			break ;
+	}
+	return (0);
 }
 
 int	main(int argc, char **argv, char **envp)

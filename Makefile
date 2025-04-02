@@ -6,12 +6,12 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/03/31 05:02:17 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/04/02 10:47:04 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = minishell
-CC = gcc
+CC = clang
 CFLAGS = -Wall -Wextra -Werror -MMD
 RM = rm -f
 
@@ -30,12 +30,14 @@ GREEN = \033[32m
 RESET = \033[0m
 
 MAIN_FILE = \
-	main.c
+	main.c \
 
 SRC_UTILS = \
 	utils/utils.c \
 	utils/utils_free.c \
-	utils/close_fd.c
+	utils/close_fd.c \
+	debug.c \
+	signals.c
 
 SRC_ENV = \
 	env_list/env_list_init.c \
@@ -45,21 +47,23 @@ SRC_ENV = \
 	env_list/env_sort.c \
 	env_list/env_print.c
 
+SRC_LEXER = \
+	lexer/lexer.c \
+	lexer/lexer_scanner.c \
+	lexer/lexer_scanner_extra.c \
+	lexer/lexer_utils.c \
+	lexer/expansions_args.c \
+	lexer/expansions_helpers.c \
+	lexer/expansions_dollars.c \
+	lexer/expansions_dollars2.c \
+	lexer/expansions_tilde.c \
+
 SRC_PARSING = \
-	parsing/simple_parser.c \
-	parsing/simple_parser_utils.c \
-	parsing/simple_parser_utils_redir.c \
-	parsing/simple_parser_utils_pipe.c \
-	parsing/parser_utils.c \
-	parsing/lexer/lexer_main.c \
-	parsing/lexer/lexer_scanner.c \
-	parsing/lexer/lexer_scanner_extra.c \
-	parsing/lexer/lexer_utils.c \
-	parsing/expansions/expansions_args.c \
-	parsing/expansions/expansions_dollars.c \
-	parsing/expansions/expansions_dollars2.c \
-	parsing/expansions/expansions_tilde.c \
-	parsing/expansions/expansions_helpers.c
+	parsing/parser.c \
+	parsing/parser_utils2.c \
+	parsing/parser_utils_redir.c \
+	parsing/parser_utils_pipe.c \
+	parsing/parser_utils.c 
 
 SRC_BUILTINS = \
 	builtins/pwd.c \
@@ -76,8 +80,6 @@ SRC_BUILTINS = \
 	builtins/builtins_exec_utils.c
 
 SRC_EXEC = \
-	execution/prompt.c \
-	execution/prompt_utils.c \
 	execution/execute_command.c \
 	execution/child_process.c \
 	execution/redirections.c \
@@ -91,6 +93,7 @@ SRC_EXEC = \
 
 SRC_FILES = \
 	$(MAIN_FILE) \
+	$(SRC_LEXER) \
 	$(SRC_UTILS) \
 	$(SRC_ENV) \
 	$(SRC_PARSING) \
@@ -130,8 +133,9 @@ run: all
 	@echo "$(GREEN)Starting $(NAME)...$(RESET)"
 	./$(NAME)
 
-valgrind: $(LIBFT) $(OBJS)
-	@$(CC) $(CFLAGS) -g3 $(OBJS) -o $(NAME) $(LIBS) -L$(LIBFT_DIR) -lft
+valgrind:
+	@$(MAKE) fclean
+	@$(MAKE) CFLAGS="$(CFLAGS) -g3"
 	@valgrind --suppressions=./tests/readline_leaks_supp.txt --leak-check=full \
 	--show-leak-kinds=all --track-fds=yes --track-origins=yes \
 	--trace-children=yes --num-callers=20 ./$(NAME)
