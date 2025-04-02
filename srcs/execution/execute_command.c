@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/02 09:39:51 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/02 13:11:14 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,6 @@ int	execute_command(t_command *cmd, t_shell *shell)
 
 	if (cmd->cmd_name && !ft_strcmp(cmd->cmd_name, "exit") && cmd->pipe == 0)
 	{
-		printf("test\n");
 		ft_exit(cmd, shell);
 		return (cmd->exit_status);
 	}
