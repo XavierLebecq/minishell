@@ -6,11 +6,29 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/01 19:28:50 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/01 19:54:14 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	is_builtin(char *name)
+{
+	t_builtin	*builtins;
+	int			i;
+
+	if (!name)
+		return (0);
+	builtins = get_builtins();
+	i = 0;
+	while (builtins[i].name)
+	{
+		if (ft_strcmp(name, builtins[i].name) == 0)
+			return (1);
+		i++;
+	}
+	return (0);
+}
 
 static void	cleanup_child_and_exit(int exit_code)
 {
@@ -34,6 +52,16 @@ int	execute_command(t_command *cmd, t_shell *shell)
 		perror("fork");
 		cmd->exit_status = 1;
 		return (-1);
+	}
+	if (cmd->cmd_name
+		&& is_builtin(cmd->cmd_name)         // Ne l'exécute pas encore
+		&& cmd->pipe == 0
+		&& !cmd->input_file
+		&& !cmd->output_file
+		&& !cmd->heredoc_delim)
+	{
+		try_execute_builtin(cmd, shell);     // Exécute ici, dans le parent
+		return (cmd->exit_status);
 	}
 	if (pid == 0)
 	{

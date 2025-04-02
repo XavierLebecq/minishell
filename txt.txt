@@ -1,5 +1,0 @@
-[?2004hxavier@minishell> ddddd
-[?2004l[?2004hxavier@minishell> ddd
-[?2004l[?2004hxavier@minishell> ^C[?2004l
-xavier@minishell> [?2004h[?2004l
-exit

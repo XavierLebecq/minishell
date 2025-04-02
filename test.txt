@@ -1,5 +1,0 @@
-[?2004hxavier@minishell> eqL:^C[?2004l
-xavier@minishell> [?2004hc^C[?2004l
-xavier@minishell> [?2004h^C[?2004l
-xavier@minishell> [?2004h[?2004l
-exit
