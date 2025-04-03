@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:25 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/03 17:43:10 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/03 18:18:21 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ int	export_no_equal(const char *arg, t_shell *shell)
 		existing->exported = 1;
 	else
 	{
-		newv = env_list_new_node(arg, "");
+		newv = env_list_new_node(arg, NULL);
 		if (newv)
 			newv->exported = 1;
 		newv->aff_env = false;
