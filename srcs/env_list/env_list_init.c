@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 11:11:38 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/19 04:34:44 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/03 16:42:29 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ static t_env	*env_list_create_node_from_str(char *env_str)
 	new_node = env_list_new_node(key, value);
 	if (new_node)
 		new_node->exported = 1;
+	new_node->aff_env = true;
 	return (free(key), free(value), new_node);
 }
 

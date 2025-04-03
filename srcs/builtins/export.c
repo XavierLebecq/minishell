@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:25 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 12:06:51 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/03 16:56:52 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static void	export_equal(const char *arg, t_shell *shell)
 		existing->exported = 1;
 }
 
-static void	export_no_equal(const char *arg, t_shell *shell)
+int	export_no_equal(const char *arg, t_shell *shell)
 {
 	t_env	*existing;
 	t_env	*newv;
@@ -37,8 +37,10 @@ static void	export_no_equal(const char *arg, t_shell *shell)
 		newv = env_list_new_node(arg, "");
 		if (newv)
 			newv->exported = 1;
+		newv->aff_env = false;
 		env_list_add_back(&shell->env_list, newv);
 	}
+	return (1);
 }
 
 static	void	handle_no_arg(t_command *cmd, t_shell *shell)
@@ -54,7 +56,7 @@ static	void	handle_no_arg(t_command *cmd, t_shell *shell)
 		return ;
 	}
 	sort_env_array(env_array);
-	print_env_sorted(env_array);
+	print_env_sorted(env_array, shell);
 	free_str_array(env_array);
 	cmd->exit_status = 0;
 }

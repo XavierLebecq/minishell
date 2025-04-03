@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/22 10:58:44 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/23 19:53:01 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/03 16:59:06 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,27 +54,27 @@ void	print_declare_x(const char *key, const char *value)
 	ft_putstr_fd("\n", STDOUT_FILENO);
 }
 
-void	ft_print_env_entry(const char *env)
+static void	ft_print_env_entry(const char *env, t_shell *shell)
 {
 	char	*key;
 	char	*value;
 
 	if (parse_env_entry(env, &key, &value) == -1)
 		return ;
-	print_declare_x(key, value);
+	print_declare_x(key, value, shell);
 	free(key);
 	if (value)
 		free(value);
 }
 
-void	print_env_sorted(char **sorted_env)
+void	print_env_sorted(char **sorted_env, t_shell *shell)
 {
 	int	i;
 
 	i = 0;
 	while (sorted_env[i])
 	{
-		ft_print_env_entry(sorted_env[i]);
+		ft_print_env_entry(sorted_env[i], shell);
 		i++;
 	}
 }

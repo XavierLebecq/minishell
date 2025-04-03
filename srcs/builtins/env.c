@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/20 02:02:48 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/03 16:34:29 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void	ft_env(t_command *cmd, t_shell *shell)
 	}
 	while (current)
 	{
-		if (current->exported == 1 && current->value)
+		if (current->exported == 1 && current->aff_env)
 		{
 			ft_putstr_fd(current->key, STDOUT_FILENO);
 			ft_putstr_fd("=", STDOUT_FILENO);

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/03 12:19:46 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/03 16:57:43 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@
 # include <sys/stat.h>
 # include <limits.h>
 # include "libft.h"
+# include <stdbool.h>
 
 typedef struct s_env
 {
@@ -31,6 +32,7 @@ typedef struct s_env
 	char			*value;
 	int				exported;
 	struct s_env	*next;
+	bool			aff_env;
 }	t_env;
 
 typedef struct s_command
@@ -116,7 +118,7 @@ int			remove_env_var(t_env **env_list, const char *key);
 char		*get_env_value(t_env *env_list, const char *key);
 char		**convert_env_list_to_array(t_env *env_list);
 void		sort_env_array(char **env_array);
-void		print_env_sorted(char **sorted_env);
+void		print_env_sorted(char **sorted_env, t_shell *shell);
 void		free_str_array(char **env_array);
 void		handle_export_plus(t_env **env_list, const char *arg);
 void		update_or_add_env(t_env **env_list, const char *arg);
@@ -188,5 +190,7 @@ void		free_token_list(t_token **lst);
 
 void		print_command_list(t_command *cmds);
 void		print_tokens(t_token *head);
+
+int			export_no_equal(const char *arg, t_shell *shell);
 
 #endif
