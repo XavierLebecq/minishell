@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/04/02 17:49:40 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/04/03 12:21:04 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -76,8 +76,7 @@ SRC_BUILTINS = \
 	builtins/export.c \
 	builtins/export_utils.c \
 	builtins/builtins.c \
-	builtins/builtins_exec.c \
-	builtins/builtins_exec_utils.c
+	builtins/builtins_exec.c
 
 SRC_EXEC = \
 	execution/execute_command.c \
@@ -87,7 +86,6 @@ SRC_EXEC = \
 	execution/utils_pipeline.c \
 	execution/utils_execution_pipeline.c \
 	execution/find_executable.c \
-	execution/exec_single_no_pipe.c \
 	execution/multiline_input.c \
 	execution/execute_pipeline_dup.c
 

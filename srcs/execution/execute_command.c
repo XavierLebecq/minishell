@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/02 13:11:14 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/03 14:40:08 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,13 +47,13 @@ int	execute_command(t_command *cmd, t_shell *shell)
 		return (cmd->exit_status);
 	}
 	if (cmd->cmd_name
-		&& is_builtin(cmd->cmd_name)         // Ne l'exécute pas encore
+		&& is_builtin(cmd->cmd_name)
 		&& cmd->pipe == 0
 		&& !cmd->input_file
 		&& !cmd->output_file
 		&& !cmd->heredoc_delim)
 	{
-		try_execute_builtin(cmd, shell);     // Exécute ici, dans le parent
+		try_execute_builtin(cmd, shell);
 		return (cmd->exit_status);
 	}
 	pid = fork();

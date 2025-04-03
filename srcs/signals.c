@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 11:10:46 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/31 11:11:43 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/03 12:22:37 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,19 +31,4 @@ void	setup_signals(void)
 {
 	signal(SIGINT, &handle_sigint);
 	signal(SIGQUIT, &handle_sigquit);
-}
-
-int	ft_prompt_loop(t_shell *shell)
-{
-	const char	*user;
-
-	user = get_env_value(shell->env_list, "USER");
-	if (!user)
-		user = "unknown";
-	while (1)
-	{
-		if (!handle_prompt_iteration(user, shell))
-			break ;
-	}
-	return (0);
 }

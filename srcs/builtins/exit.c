@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:40 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/25 02:51:13 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/03 14:38:49 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static void	exit_checks(t_command *cmd, t_shell *shell, long long *exit_code)
 {
 	int	out_range;
 
-	if (!cmd->args)
+	if (!cmd->args && cmd->pipe == 0)
 	{
 		ft_putstr_fd("exit\n", STDERR_FILENO);
 		exit_with_code(cmd, shell, 1);

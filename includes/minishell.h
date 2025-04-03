@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/01 17:52:51 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/03 12:19:46 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -174,7 +174,6 @@ int			is_out_of_range(const char *str);
 int			try_execute_builtin_with_pipeline(t_command *cmd, t_shell *shell);
 int			close_all_fd(void);
 t_builtin	*get_builtins(void);
-void		handle_child_redirects(t_command *cmd);
 int			is_empty_command(t_command *c);
 int			init_pipes_and_fork(t_command *cmd_list, int **pipes, int nb_pipes,
 				t_shell *shell);
