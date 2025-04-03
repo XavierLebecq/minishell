@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:25 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/03 16:56:52 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/03 17:43:10 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ static	void	handle_no_arg(t_command *cmd, t_shell *shell)
 		return ;
 	}
 	sort_env_array(env_array);
-	print_env_sorted(env_array, shell);
+	print_env_sorted(env_array);
 	free_str_array(env_array);
 	cmd->exit_status = 0;
 }
