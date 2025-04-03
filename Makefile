@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/04/03 12:21:04 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/04/03 17:51:19 by rparodi          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -145,6 +145,16 @@ asan: $(LIBFT) $(NAME)
 
 norm:
 	norminette $(SRCS_DIR) $(HEADER_DIR) $(LIBFT_DIR)
+
+clangd:
+	@echo -en			\
+	"CompileFlags:\n"	\
+	"  Add:\n"			\
+	"    - \"-Wall -Wextra -Werror\"\n"	\
+	"    - \"-I"$(shell pwd)"/includes\"\n"	\
+	"    - \"-I"$(shell pwd)"/libft\"\n"	\
+	"    - \"-xc\"\n"	\
+	> .clangd
 
 -include $(OBJS:.o=.d)
 
