@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/03 17:44:11 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/04 01:49:23 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,6 +86,7 @@ typedef struct s_expando
 	char	*result;
 	int		i;
 	int		j;
+	size_t	capacity;
 }	t_expando;
 
 void		handle_sigint(int sig);
