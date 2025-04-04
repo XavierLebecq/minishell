@@ -1,23 +1,16 @@
-/* ************************************************************************** */
+//* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   expansions_dollars2.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/03/22 21:49:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/04 02:35:57 by xlebecq          ###   ########.fr       */
+/*                                                +#+#+#+#+#+   +#+        */
+/*   Created: 2025/03/21 00:13:04 by xlebecq           #+#    #+#             */
+/*   Updated: 2025/04/04 10:48:41 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-/*
-** Cette structure sert à stocker les infos durant l'expansion :
-** - result  : buffer où l'on stocke le résultat final
-** - i, j    : indices pour parcourir 'input' et remplir 'result'
-** - capacity: taille allouée pour 'result'
-*/
 
 static void	expand_append(t_expando *e, const char *str)
 {
@@ -28,16 +21,12 @@ static void	expand_append(t_expando *e, const char *str)
 	if (!str)
 		return ;
 	len_str = ft_strlen(str);
-	/*
-	** On vérifie qu'on a assez de place pour copier la suite,
-	** sinon on réalloue un buffer plus grand.
-	*/
 	if (e->j + len_str + 1 >= e->capacity)
 	{
 		new_capacity = e->capacity;
 		while (e->j + len_str + 1 >= new_capacity)
 			new_capacity *= 2;
-		new_buf = malloc(new_capacity * sizeof(char));
+		new_buf = malloc(new_capacity);
 		if (!new_buf)
 			return ;
 		ft_memcpy(new_buf, e->result, e->j);
@@ -56,9 +45,6 @@ static void	handle_dollar(t_shell *shell, const char *input, t_expando *e)
 	int		k;
 	char	*tmp_var;
 
-	/* Si juste après '$' on n'a ni alphanum, ni '_', ni '?', 
-	** on ne fait pas d'expansion. Exemple: $"
-	*/
 	if (input[e->i + 1]
 		&& !ft_isalnum(input[e->i + 1])
 		&& input[e->i + 1] != '_'
@@ -68,12 +54,12 @@ static void	handle_dollar(t_shell *shell, const char *input, t_expando *e)
 		e->i++;
 		return ;
 	}
-	/* Sinon, on fait l'expansion classique. */
 	expanded = expand_one_dollar_var(shell, &input[e->i]);
-	expand_append(e, expanded);
-	free(expanded);
-
-	/* Calcul du nombre de caractères consommés : $ + key */
+	if (expanded)
+	{
+		expand_append(e, expanded);
+		free(expanded);
+	}
 	k = 1;
 	if (input[e->i + 1] == '?')
 		k = 2;
@@ -89,11 +75,6 @@ static void	handle_dollar(t_shell *shell, const char *input, t_expando *e)
 	e->i += k;
 }
 
-/*
-** Nouveau petit helper pour gérer le cas "$"HOME" ou "$''HOME"
-** On saute '$' + la quote, on collecte le texte jusqu'à la quote fermante
-** sans faire d'expansion. On stocke le résultat brut dans e->result.
-*/
 static void	handle_dollar_quote(const char *input, t_expando *e)
 {
 	char	quote;
@@ -101,44 +82,38 @@ static void	handle_dollar_quote(const char *input, t_expando *e)
 	char	*raw;
 
 	quote = input[e->i + 1];
-	e->i += 2; /* On saute '$' et la quote */
+	e->i += 2;
 	start = e->i;
 	while (input[e->i] && input[e->i] != quote)
 		e->i++;
 	raw = ft_substr(input, start, e->i - start);
-	expand_append(e, raw);
-	free(raw);
+	if (raw)
+	{
+		expand_append(e, raw);
+		free(raw);
+	}
 	if (input[e->i] == quote)
-		e->i++; /* On saute la quote fermante si on l'a trouvée */
+		e->i++;
 }
 
-/*
-** On modifie handle_char() pour ajouter la détection du "$" suivi de " ou '
-** => on capture la chaîne brute jusqu'à la fermeture de la quote,
-**    SANS expansion de variable.
-*/
 static void	handle_char(t_shell *shell, const char *input, t_expando *e)
 {
 	char	tmp[2];
 
-	/* Cas "\$" : on veut juste afficher '$' littéral */
 	if (input[e->i] == '\\' && input[e->i + 1] == '$')
 	{
 		expand_append(e, "$");
 		e->i += 2;
 	}
-	/* Cas "$" + guillemet : on applique handle_dollar_quote() */
 	else if (input[e->i] == '$'
 		&& (input[e->i + 1] == '"' || input[e->i + 1] == '\''))
 	{
 		handle_dollar_quote(input, e);
 	}
-	/* Cas "$" classique : on tente l'expansion */
 	else if (input[e->i] == '$')
 	{
 		handle_dollar(shell, input, e);
 	}
-	/* Sinon, on recopie juste le caractère */
 	else
 	{
 		tmp[0] = input[e->i];
@@ -148,11 +123,6 @@ static void	handle_char(t_shell *shell, const char *input, t_expando *e)
 	}
 }
 
-/*
-** Fonction principale appelée pour tout expand de dollars.
-** On parcourt la string, et on gère au fil de l'eau les caractères
-** ou séquences spéciales.
-*/
 char	*expand_dollars_in_string(t_shell *shell, const char *input)
 {
 	t_expando	e;
@@ -160,7 +130,7 @@ char	*expand_dollars_in_string(t_shell *shell, const char *input)
 	if (!input)
 		return (NULL);
 	e.capacity = ft_strlen(input) + 64;
-	e.result = malloc(sizeof(char) * e.capacity);
+	e.result = malloc(e.capacity);
 	if (!e.result)
 		return (NULL);
 	e.i = 0;
@@ -171,3 +141,98 @@ char	*expand_dollars_in_string(t_shell *shell, const char *input)
 	return (e.result);
 }
 
+static char	*full_expand_arg(t_shell *shell, const char *arg)
+{
+	char	*tmp;
+	char	*final;
+
+	tmp = expand_dollars_in_string(shell, arg);
+	if (!tmp)
+		return (NULL);
+	final = expand_tilde(shell, tmp);
+	free(tmp);
+	return (final);
+}
+
+static void	expand_args(t_shell *shell, char **args)
+{
+	int		i;
+	char	*expanded;
+
+	if (!args)
+		return ;
+	i = 0;
+	while (args[i])
+	{
+		expanded = full_expand_arg(shell, args[i]);
+		if (expanded)
+		{
+			free(args[i]);
+			args[i] = expanded;
+		}
+		i++;
+	}
+}
+
+static void	expand_command_name(t_command *cmd, t_shell *shell)
+{
+	char	*tmp;
+
+	if (!cmd->cmd_name)
+		return ;
+	tmp = full_expand_arg(shell, cmd->cmd_name);
+	free(cmd->cmd_name);
+	cmd->cmd_name = tmp;
+}
+
+static void	remove_empty_args(t_command *cmd)
+{
+	char	**new_args;
+	int		i;
+	int		j;
+	int		count_non_empty;
+
+	if (!cmd->args)
+		return ;
+	count_non_empty = 0;
+	i = 0;
+	while (cmd->args[i])
+	{
+		if (cmd->args[i][0] != '\0')
+			count_non_empty++;
+		i++;
+	}
+	new_args = malloc(sizeof(char *) * (count_non_empty + 1));
+	if (!new_args)
+		return ;
+	new_args[count_non_empty] = NULL;
+	i = 0;
+	j = 0;
+	while (cmd->args[i])
+	{
+		if (cmd->args[i][0] != '\0')
+		{
+			new_args[j] = cmd->args[i];
+			j++;
+		}
+		else
+			free(cmd->args[i]);
+		i++;
+	}
+	free(cmd->args);
+	cmd->args = new_args;
+}
+
+void	expand_all_commands(t_command *cmds, t_shell *shell)
+{
+	t_command	*curr;
+
+	curr = cmds;
+	while (curr)
+	{
+		expand_command_name(curr, shell);
+		expand_args(shell, curr->args);
+		remove_empty_args(curr);
+		curr = curr->next;
+	}
+}

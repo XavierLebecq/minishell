@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/04/03 17:51:19 by rparodi          ###   ########.fr        #
+#    Updated: 2025/04/04 09:56:28 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -52,7 +52,6 @@ SRC_LEXER = \
 	lexer/lexer_scanner.c \
 	lexer/lexer_scanner_extra.c \
 	lexer/lexer_utils.c \
-	lexer/expansions_args.c \
 	lexer/expansions_helpers.c \
 	lexer/expansions_dollars.c \
 	lexer/expansions_dollars2.c \
