@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 19:37:55 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/06 21:26:02 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/06 22:35:28 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,6 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 		&& line[*i] != '<')
 	{
 		if (line[*i] == '\'' || line[*i] == '\"') {
-			dprintf(2, "\t%d:%s -> read_word\n", __LINE__, __FILE_NAME__);
 			read_quoted_part(line, i, buffer, &j, shell);
 		}
 		else
@@ -55,71 +54,49 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 		}
 	}
 	buffer[j] = '\0';
-	dprintf(2, "\t%d:%s -> read_word : %s (RESULT)\n", __LINE__, __FILE_NAME__, buffer);
 	return (ft_strdup(buffer));
 }
 
-void    read_quoted_part(const char *line, int *i, char *buffer, int *buf_i, t_shell *shell)
+// tab i / buf_i
+void	read_quoted_part(const char *line, int *i, char *buffer, int *buf_i, t_shell *shell)
 {
-	printf("FONCTION de FILS DE PUTE");
-    char quote;
-    char *expanded;
-    //int  start;
+	char	quote;
+	char	*expanded;
+	int		delta;
+	int		k;
 
-    quote = line[*i];
-    // On saute le guillemet ouvrant
-    (*i)++;
-
-    while (line[*i] && line[*i] != quote)
-    {
-        // 1. Si on détecte un '$', on traite l'expansion
-        if (line[*i] == '$')
-        {
-            // Logique d’expansion
-            expanded = expand_one_dollar_var(shell, &line[*i]);
-            // Calcule la longueur correspondant à la variable dans la chaîne
-            // (ex: si c'est $? --> avance de 2, sinon on récupère la clé)
-            // On peut réutiliser get_var_key pour connaître la taille.
-            
-            int delta = 1; // Par défaut, on saute 1 pour le '$'
-            if (line[*i + 1] == '?')
-                delta = 2;
-            else
-            {
-                char *tmp_var = get_var_key(&line[*i + 1]);
-                if (tmp_var)
-                {
-                    delta = 1 + (int)ft_strlen(tmp_var);
-                    free(tmp_var);
-                }
-            }
-
-            // On copie la chaîne expandue dans le buffer
-            if (expanded)
-            {
-                // Ajoute expanded dans buffer
-                int k = 0;
-                while (expanded[k])
-                    buffer[(*buf_i)++] = expanded[k++];
-                free(expanded);
-            }
-            // On avance le pointeur global de i pour sauter la variable
-            (*i) += delta;
-        }
-        else
-        {
-            // 2. Sinon, cas normal : on copie le caractère dans le buffer
-            buffer[*buf_i] = line[*i];
-            (*buf_i)++;
-            (*i)++;
-        }
-    }
-
-    // Fermer la chaîne lue
-    buffer[*buf_i] = '\0';
-    // Si on est sorti parce qu’on a croisé le guillemet fermant
-    if (line[*i] == quote)
-        (*i)++;
+	k = 0;
+	quote = line[*i];
+	(*i)++;
+	delta = 1;
+	while (line[*i] && line[*i] != quote)
+	{
+		if (line[*i] == '$')
+		{
+			expanded = expand_one_dollar_var(shell, &line[*i]);
+			if (line[*i + 1] == '?')
+				delta = 2;
+			else
+				if (get_var_key(&line[*i + 1]))
+					delta = 1 + ft_strlen(get_var_key(&line[*i + 1]));
+			if (expanded)
+			{
+				while (expanded[k])
+					buffer[(*buf_i)++] = expanded[k++];
+				free(expanded);
+			}
+			(*i) += delta;
+		}
+		else
+		{
+			buffer[*buf_i] = line[*i];
+			(*buf_i)++;
+			(*i)++;
+		}
+	}
+	buffer[*buf_i] = '\0';
+	if (line[*i] == quote)
+		(*i)++;
 }
 
 static void	read_dollar_quote_token(const char *line, int *i, t_token **tokens)

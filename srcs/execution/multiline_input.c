@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 02:20:43 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/06 16:16:50 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/06 22:32:01 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,6 @@ char	*read_multiline_if_needed(char *initial_input)
 {
 	char	*full_input;
 
-	dprintf(2, "\t%d:%s\n", __LINE__, __FILE_NAME__);
 	full_input = NULL;
 	full_input = append_multiline_input(initial_input);
 	return (full_input);
