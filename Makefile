@@ -12,7 +12,7 @@
 
 NAME = minishell
 CC = clang
-CFLAGS = -Wall -Wextra -Werror -MMD -Wunused-function
+CFLAGS = -Wall -Wextra -Werror -MMD -Wunused-function -g
 RM = rm -f
 
 HEADER_DIR = ./includes/

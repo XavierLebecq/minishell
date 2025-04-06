@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 19:37:55 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/05 02:04:32 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/06 17:07:44 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,11 @@ void	handle_multi_pipes(const char *line, int *i, t_token **tokens)
 		(*i)++;
 	count = *i - start;
 	if (count == 1)
-		pipeval = ft_strdup("|");
+		pipeval = ft_strdup("|\n");
 	else
-		pipeval = ft_strdup("||");
+		pipeval = ft_strdup("||\n");
 	if (!pipeval)
-		return ;
+		return ;read_quoted_part
 	lexer_add(tokens, pipeval, TOK_PIPE);
 	free(pipeval);
 }
@@ -43,8 +43,10 @@ char	*read_word(const char *line, int *i)
 		&& line[*i] != '|' && line[*i] != '>'
 		&& line[*i] != '<')
 	{
-		if (line[*i] == '\'' || line[*i] == '\"')
+		if (line[*i] == '\'' || line[*i] == '\"') {
+			dprintf(2, "\t%d:%s -> read_word\n", __LINE__, __FILE_NAME__);
 			read_quoted_part(line, i, buffer, &j);
+		}
 		else
 		{
 			buffer[j] = line[*i];
@@ -53,6 +55,7 @@ char	*read_word(const char *line, int *i)
 		}
 	}
 	buffer[j] = '\0';
+	dprintf(2, "\t%d:%s -> read_word : %s (RESULT)\n", __LINE__, __FILE_NAME__, buffer);
 	return (ft_strdup(buffer));
 }
 
@@ -62,12 +65,15 @@ void	read_quoted_part(const char *line, int *i, char *buffer, int *buf_i)
 
 	quote = line[*i];
 	(*i)++;
+	dprintf(2, "\t");
 	while (line[*i] && line[*i] != quote)
 	{
 		buffer[*buf_i] = line[*i];
+		dprintf(2, "%c", line[*i]);
 		(*buf_i)++;
 		(*i)++;
 	}
+	dprintf(2, "\n");
 	if (line[*i] == quote)
 		(*i)++;
 }
@@ -115,4 +121,3 @@ int	handle_input(const char *input, int *i, t_token **tokens)
 	}
 	return (0);
 }
-

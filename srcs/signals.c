@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 11:10:46 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/03 12:22:37 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/06 15:28:41 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@ void	handle_sigint(int sig)
 void	handle_sigquit(int sig)
 {
 	(void) sig;
-	ft_putstr_fd("Quit (core dumped)\n", STDOUT_FILENO);
 }
 
 void	setup_signals(void)

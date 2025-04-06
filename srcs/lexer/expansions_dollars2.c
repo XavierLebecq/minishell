@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+        */
 /*   Created: 2025/03/21 00:13:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/04 10:48:41 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/06 16:12:23 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,9 +54,12 @@ static void	handle_dollar(t_shell *shell, const char *input, t_expando *e)
 		e->i++;
 		return ;
 	}
+	dprintf(2, "\t%d:%s -> %s\n", __LINE__, __FILE_NAME__, &input[e->i]);
 	expanded = expand_one_dollar_var(shell, &input[e->i]);
-	if (expanded)
+	dprintf(2, "\t%d:%s -> %s\n", __LINE__, __FILE_NAME__, expanded);
+	if (expanded && !strcmp("", expanded))
 	{
+		dprintf(2, "\t%d:%s\n", __LINE__, __FILE_NAME__);
 		expand_append(e, expanded);
 		free(expanded);
 	}
