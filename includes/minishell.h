@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/04 01:49:23 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/06 17:24:59 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,7 @@ int			handle_input(const char *input, int *i, t_token **tokens);
 void		handle_unexpected_symbols(const char *input, int *i,
 				t_token **tokens);
 int			handle_prompt_iteration(const char *user, t_shell *shell);
-void		lexer(const char *input, int *i, t_token **tokens);
+void		lexer(const char *input, int *i, t_token **tokens, t_shell *shell);
 t_command	*parser(t_token *tokens, t_shell *s);
 void		handle_unexpected_symbols(const char *input, int *i,
 				t_token **tokens);
@@ -168,9 +168,7 @@ int			parse_pipe(t_command **cur, t_token **tmp, t_shell *shell);
 void		handle_multi_pipes(const char *line, int *i, t_token **tokens);
 void		handle_multi_redirections(const char *input, int *i,
 				t_token **tokens);
-char		*read_word(const char *line, int *i);
-void		read_quoted_part(const char *line, int *i, char *buffer,
-				int *buf_i);
+char		*read_word(const char *line, int *i, t_shell *shell);
 int			init_pipes(int nb_pipes, int ***pipes);
 int			is_valid_number(const char *str);
 int			is_out_of_range(const char *str);
@@ -191,7 +189,7 @@ void		free_token_list(t_token **lst);
 
 void		print_command_list(t_command *cmds);
 void		print_tokens(t_token *head);
-
+void		read_quoted_part(const char *line, int *i, char *buffer, int *buf_i, t_shell *shell);
 int			export_no_equal(const char *arg, t_shell *shell);
 
 #endif

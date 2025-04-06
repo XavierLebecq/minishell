@@ -6,13 +6,13 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/06 15:19:16 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/06 17:23:41 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	lexer(const char *input, int *i, t_token **tokens)
+void	lexer(const char *input, int *i, t_token **tokens, t_shell *shell)
 {
 	int		handled;
 	char	*word;
@@ -26,7 +26,7 @@ void	lexer(const char *input, int *i, t_token **tokens)
 	handled = handle_input(input, i, tokens);
 	if (handled == 0)
 	{
-		word = read_word(input, i);
+		word = read_word(input, i, shell);
 		if (word)
 		{
 			lexer_add(tokens, word, TOK_WORD);
@@ -49,7 +49,7 @@ void	simulate_command(const char *input, t_shell *shell)
 			i++;
 		if (!input[i])
 			break ;
-		lexer(input, &i, &tokens);
+		lexer(input, &i, &tokens, shell);
 	}
 	if (!tokens)
 		return ;
