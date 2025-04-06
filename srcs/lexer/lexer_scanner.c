@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 19:37:55 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/04 02:39:18 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/05 02:04:32 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,31 +72,19 @@ void	read_quoted_part(const char *line, int *i, char *buffer, int *buf_i)
 		(*i)++;
 }
 
-/*
-** handle_unexpected_symbols() et handle_multi_redirections() restent inchangés
-** ...
-*/
-
 static void	read_dollar_quote_token(const char *line, int *i, t_token **tokens)
 {
-	/*
-	** On détecte $' ou $" :
-	** on va lire TOUT le bloc $"..."
-	** (ou $'...') jusqu'à la quote fermante, sans casser la structure.
-	** Ainsi, on crée un SEUL token qui contient par ex: $"HOME"
-	*/
 	char	quote;
 	int		start;
 	char	*token_value;
 
-	quote = line[*i + 1];    // c’est soit '"' soit '\''
+	quote = line[*i + 1];
 	start = *i;
-	*i += 2;                 // on saute $ et " (ou ')
+	*i += 2;
 	while (line[*i] && line[*i] != quote)
 		(*i)++;
 	if (line[*i] == quote)
-		(*i)++;             // on saute la quote fermante
-	// maintenant, on a le token complet, ex: $"HOME"
+		(*i)++;
 	token_value = ft_substr(line, start, *i - start);
 	lexer_add(tokens, token_value, TOK_WORD);
 	free(token_value);
@@ -104,17 +92,11 @@ static void	read_dollar_quote_token(const char *line, int *i, t_token **tokens)
 
 int	handle_input(const char *input, int *i, t_token **tokens)
 {
-	/*
-	** 1) On intercepte le cas $"
-	**    (ou $') pour le transformer en token unique : $"HOME" par ex.
-	*/
 	if (input[*i] == '$' && (input[*i + 1] == '"' || input[*i + 1] == '\''))
 	{
 		read_dollar_quote_token(input, i, tokens);
 		return (1);
 	}
-
-	/* Ensuite, comme avant : */
 	if (input[*i] == '&' || input[*i] == ';'
 		|| input[*i] == '(' || input[*i] == ')')
 	{
