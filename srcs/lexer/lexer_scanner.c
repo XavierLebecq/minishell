@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 19:37:55 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/06 17:25:53 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/06 21:26:02 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,7 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 
 void    read_quoted_part(const char *line, int *i, char *buffer, int *buf_i, t_shell *shell)
 {
+	printf("FONCTION de FILS DE PUTE");
     char quote;
     char *expanded;
     //int  start;
