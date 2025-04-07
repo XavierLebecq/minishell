@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 06:43:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/01 19:18:44 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/07 12:08:28 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,7 @@ int	init_pipes_and_fork(t_command *cmd_list, int **pipes, int nb_pipes,
 		{
 			handle_dup_pipes(pipes, nb_pipes, i);
 			child_procedure(current, shell, cmd_list);
-		}
+		} 
 		current = current->next;
 		i++;
 	}

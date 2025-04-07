@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:40 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/06 14:21:11 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/07 12:33:42 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ static void	exit_checks(t_command *cmd, t_shell *shell, long long *exit_code)
 	if (is_valid_number(cmd->args[1]) == 0)
 		print_numeric_error(cmd, shell);
 	out_range = is_out_of_range(cmd->args[1]);
-	if (out_range == 1 || ft_strcmp("9223372036854775807", cmd->args[1]) < 0)
+	if (out_range)
 		print_numeric_error(cmd, shell);
 	*exit_code = ft_atoll(cmd->args[1]);
 	if (cmd->args[2] != NULL)
