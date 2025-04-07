@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/06 17:24:59 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/07 14:18:31 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -189,7 +189,7 @@ void		free_token_list(t_token **lst);
 
 void		print_command_list(t_command *cmds);
 void		print_tokens(t_token *head);
-void		read_quoted_part(const char *line, int *i, char *buffer, int *buf_i, t_shell *shell);
+void		read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_shell *shell);
 int			export_no_equal(const char *arg, t_shell *shell);
 
 #endif

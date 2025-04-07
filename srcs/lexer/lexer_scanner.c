@@ -6,11 +6,23 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 19:37:55 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/06 22:35:28 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/07 15:23:03 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+static bool	ft_is_valid_varname(const char *str) {
+	size_t	i;
+
+	i = 0;
+	while (str[i] != '\0') {
+		if (!ft_isalnum(str[i]) && str[i] != '_')
+			return (false);
+		i++;
+	}
+	return (true);
+}
 
 void	handle_multi_pipes(const char *line, int *i, t_token **tokens)
 {
@@ -36,15 +48,54 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 {
 	char	buffer[1024];
 	int		j;
+	bool	in_squote;
+	char	*expanded;
+	int		delta;
+	int		k;
 
 	j = 0;
+	k = 0;
+	delta = 1;
+	in_squote = false;
 	while (line[*i]
 		&& line[*i] != ' ' && line[*i] != '\t'
 		&& line[*i] != '|' && line[*i] != '>'
 		&& line[*i] != '<')
 	{
-		if (line[*i] == '\'' || line[*i] == '\"') {
-			read_quoted_part(line, i, buffer, &j, shell);
+		if (line[*i] == '\'') {
+			in_squote = !in_squote;
+			(*i)++;
+		}
+		else if (in_squote == false && line[*i] == '\"') {
+			read_dquoted_part(line, i, buffer, &j, shell);
+		}
+		else if (in_squote == false && line[*i] == '$') {
+			while (line[*i] || line[*i] == ' ')
+			{
+				if (line[*i] == '$' && ft_is_valid_varname(&line[*i + 1]))
+				{
+					expanded = expand_one_dollar_var(shell, &line[*i]);
+					if (line[*i + 1] == '?')
+						delta = 2;
+					else
+						if (get_var_key(&line[*i + 1]))
+							delta = 1 + ft_strlen(get_var_key(&line[*i + 1]));
+					if (expanded)
+					{
+						while (expanded[k])
+							buffer[(j)++] = expanded[k++];
+						free(expanded);
+					}
+					(*i) += delta;
+				}
+				else
+				{
+					buffer[j] = line[*i];
+					(j)++;
+					(*i)++;
+				}
+			}
+			buffer[j] = '\0';
 		}
 		else
 		{
@@ -58,7 +109,7 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 }
 
 // tab i / buf_i
-void	read_quoted_part(const char *line, int *i, char *buffer, int *buf_i, t_shell *shell)
+void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_shell *shell)
 {
 	char	quote;
 	char	*expanded;
