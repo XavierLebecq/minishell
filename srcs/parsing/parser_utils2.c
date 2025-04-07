@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   simple_parser_utils.c                              :+:      :+:    :+:   */
+/*   parser_utils2.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 21:24:34 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/26 00:00:16 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/07 20:11:44 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,11 +89,13 @@ void	add_argument_or_cmd_name(t_command *cmd, const char *value, t_shell *s)
 	int	check;
 
 	check = is_key_value_assignment(value);
-	if (!cmd->cmd_name && check == 1)
+	if (!cmd->cmd_name && check == 1 && ft_strncmp(value, "export", 6) != 0)
 	{
 		update_or_add_env(&s->env_list, value);
 		return ;
 	}
+	if (!cmd->cmd_name && check == 1 && ft_strncmp(value, "export", 6) == 0)
+		return ;
 	if (!cmd->cmd_name)
 	{
 		handle_no_cmd_name(cmd, value);
