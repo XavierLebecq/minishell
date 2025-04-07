@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/07 11:24:34 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/07 13:33:37 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,12 +53,12 @@ void	simulate_command(const char *input, t_shell *shell)
 	}
 	if (!tokens)
 		return ;
-	//print_tokens(tokens);
 	cmds = parser(tokens, shell);
+	print_tokens(tokens);
 	free_token_list(&tokens);
 	if (!cmds)
 		return ;
-	//print_command_list(cmds);
+	print_command_list(cmds);
 	apply_pipeline_and_status(cmds, shell);
 }
 
