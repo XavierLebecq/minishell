@@ -1,5 +1,5 @@
 *.o
 *.d
 *.a
-./.objs/
-./.direnv/
+.objs/
+.direnv/
