@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 16:47:33 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/03 18:20:24 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/08 10:28:19 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,14 +57,17 @@ char	**convert_env_list_to_array(t_env *env_list)
 	i = 0;
 	while (env_list)
 	{
-		env_array[i] = create_env_entry(env_list);
-		if (!env_array[i])
+		if (env_list->exported == 1)
 		{
-			free_partial_env_array(env_array, i);
-			return (NULL);
+			env_array[i] = create_env_entry(env_list);
+			if (!env_array[i])
+			{
+				free_partial_env_array(env_array, i);
+				return (NULL);
+			}
+			i++;
 		}
 		env_list = env_list->next;
-		i++;
 	}
 	env_array[i] = NULL;
 	return (env_array);

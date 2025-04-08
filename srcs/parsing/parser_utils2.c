@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 21:24:34 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/07 20:11:44 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/08 10:25:25 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,36 @@ static int	is_key_value_assignment(const char *word)
 			return (1);
 	}
 	return (0);
+}
+
+
+
+static void	update_or_add_local_var(t_env **env_list, const char *arg)
+{
+	char	*equal_sign;
+	char	*key;
+	char	*value;
+	size_t	len;
+	t_env	*newv;
+
+	equal_sign = ft_strchr(arg, '=');
+	if (!equal_sign)
+		return;
+	len = equal_sign - arg;
+	key = ft_substr(arg, 0, len);
+	value = ft_strdup(equal_sign + 1);
+	if (!key || !value)
+		return ((void)(free(key), free(value)));
+	remove_env_var(env_list, key);
+	newv = env_list_new_node(key, value);
+	if (newv)
+	{
+		newv->exported = 0;
+		newv->aff_env = false;
+	}
+	env_list_add_back(env_list, newv);
+	free(key);
+	free(value);
 }
 
 static void	handle_no_cmd_name(t_command *cmd, const char *value)
@@ -91,7 +121,7 @@ void	add_argument_or_cmd_name(t_command *cmd, const char *value, t_shell *s)
 	check = is_key_value_assignment(value);
 	if (!cmd->cmd_name && check == 1 && ft_strncmp(value, "export", 6) != 0)
 	{
-		update_or_add_env(&s->env_list, value);
+		update_or_add_local_var(&s->env_list, value);
 		return ;
 	}
 	if (!cmd->cmd_name && check == 1 && ft_strncmp(value, "export", 6) == 0)
