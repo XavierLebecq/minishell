@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 19:37:55 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/07 15:34:23 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/08 09:56:06 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,9 @@ void	handle_multi_pipes(const char *line, int *i, t_token **tokens)
 		(*i)++;
 	count = *i - start;
 	if (count == 1)
-		pipeval = ft_strdup("|\n");
+		pipeval = ft_strdup("|");
 	else
-		pipeval = ft_strdup("||\n");
+		pipeval = ft_strdup("||");
 	if (!pipeval)
 		return ;
 	lexer_add(tokens, pipeval, TOK_PIPE);
