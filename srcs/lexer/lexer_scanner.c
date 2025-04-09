@@ -72,7 +72,7 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 			in_squote = !in_squote;
 			(*i)++;
 		}
-		else if (in_squote == false && line[*i] == '\"' && ft_is_valid_varname(line + (*i + 1)))
+		else if (in_squote == false && line[*i] == '\"')
 			read_dquoted_part(line, i, buffer, &j, shell);
 		else if (in_squote == false && line[*i] == '$' && ft_is_valid_varname(line + (*i + 1)))
 		{
