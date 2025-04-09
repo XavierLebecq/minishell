@@ -1,13 +1,4 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   lexer_scanner.c                                    :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/03/23 19:37:55 by xlebecq           #+#    #+#             */
-/* ************************************************************************** */
-
+#include "libft.h"
 #include "minishell.h"
 
 /**
@@ -20,7 +11,7 @@ static bool	ft_is_valid_varname(const char *str) {
 	size_t	i;
 
 	i = 0;
-	while (str[i] != '\0') {
+	while (str[i] != '\0' || str[i] == ' ') {
 		if (!ft_isalnum(str[i]) && str[i] != '_')
 			return (false);
 		i++;
@@ -35,7 +26,7 @@ static bool	ft_is_valid_varname(const char *str) {
  * @return true if the char ended the expansion overwise false
  */
 static bool	end_expand(char c){
-	if (c == '\0' || c == '|' || c == ';')
+	if (c == '\0' || c == '|' || c == ';' || ft_isdigit(c))
 		return (true);
 	return (false);
 }
@@ -81,11 +72,11 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 			in_squote = !in_squote;
 			(*i)++;
 		}
-		else if (in_squote == false && ft_is_valid_varname(line + *i) && line[*i] == '\"') {
+		else if (in_squote == false && line[*i] == '\"' && ft_is_valid_varname(line + (*i + 1)))
 			read_dquoted_part(line, i, buffer, &j, shell);
-		}
-		else if (in_squote == false && ft_is_valid_varname(line + *i) && line[*i] == '$') {
-			while (end_expand(line[*i]) == false)
+		else if (in_squote == false && line[*i] == '$' && ft_is_valid_varname(line + (*i + 1)))
+		{
+			while (!end_expand(line[*i]))
 			{
 				if (line[*i] == '$' && line[*i + 1] != '\0')
 				{
