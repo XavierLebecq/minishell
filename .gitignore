@@ -4,3 +4,4 @@
 .clangd
 .objs/
 .direnv/
+minishell

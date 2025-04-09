@@ -1,6 +1,0 @@
-CompileFlags:
-   Add:
-     - "-Wall -Wextra -Werror"
-     - "-I/home/raphael/Documents/help/minishell/includes"
-     - "-I/home/raphael/Documents/help/minishell/libft"
-     - "-xc"
