@@ -11,8 +11,8 @@ static bool	ft_is_valid_varname(const char *str) {
 	size_t	i;
 
 	i = 0;
-	while (str[i] != '\0' || str[i] == ' ') {
-		if (!ft_isalnum(str[i]) && str[i] != '_')
+	while (str[i] != '$' || str[i] != '\0' || str[i] == ' ') {
+		if (!ft_isalnum(str[i]) && str[i] != '_' && str[i] != '?')
 			return (false);
 		i++;
 	}
@@ -26,7 +26,7 @@ static bool	ft_is_valid_varname(const char *str) {
  * @return true if the char ended the expansion overwise false
  */
 static bool	end_expand(char c){
-	if (c == '\0' || c == '|' || c == ';' || ft_isdigit(c))
+	if (c == '\0' || c == '$' || c == '|' || c == ';' || ft_isdigit(c))
 		return (true);
 	return (false);
 }
