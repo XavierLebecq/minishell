@@ -6,8 +6,6 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 19:37:55 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/09 19:46:53 by rparodi          ###   ########.fr       */
-/*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
@@ -70,7 +68,7 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 			read_dquoted_part(line, i, buffer, &j, shell);
 		}
 		else if (in_squote == false && line[*i] == '$') {
-			while (line[*i])
+			while (line[*i] != ';' && line[*i] != '|' && line[*i])
 			{
 				if (line[*i] == '$' && line[*i + 1] != '\0')
 				{
