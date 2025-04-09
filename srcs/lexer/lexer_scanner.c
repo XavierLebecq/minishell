@@ -22,6 +22,12 @@ static bool	ft_is_valid_varname(const char *str) {
 	return (true);
 }
 
+static bool	end_expand(char c){
+	if (c == '\0' || c == '|' || c == ';')
+		return (true);
+	return (false);
+}
+
 void	handle_multi_pipes(const char *line, int *i, t_token **tokens)
 {
 	int		start;
@@ -41,19 +47,13 @@ void	handle_multi_pipes(const char *line, int *i, t_token **tokens)
 	lexer_add(tokens, pipeval, TOK_PIPE);
 	free(pipeval);
 }
-
-static bool	end_expand(char c){
-	if (c == '\0' || c == '|' || c == ';')
-		return (true);
-	return (false);
-}
 char	*read_word(const char *line, int *i, t_shell *shell)
 {
 	char	buffer[1024];
-	int		j;
 	bool	in_squote;
 	char	*expanded;
 	int		delta;
+	int		j;
 	int		k;
 
 	j = 0;
@@ -69,10 +69,10 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 			in_squote = !in_squote;
 			(*i)++;
 		}
-		else if (in_squote == false && line[*i] == '\"') {
+		else if (in_squote == false && ft_is_valid_varname(line + *i) && line[*i] == '\"') {
 			read_dquoted_part(line, i, buffer, &j, shell);
 		}
-		else if (in_squote == false && line[*i] == '$') {
+		else if (in_squote == false && ft_is_valid_varname(line + *i) && line[*i] == '$') {
 			while (end_expand(line[*i]) == false)
 			{
 				if (line[*i] == '$' && line[*i + 1] != '\0')
