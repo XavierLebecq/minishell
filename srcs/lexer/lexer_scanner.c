@@ -10,6 +10,12 @@
 
 #include "minishell.h"
 
+/**
+ * @brief check if the string is a valid variable name
+ *
+ * @param str name of the expand to check
+ * @return true if the string is a valid variable name overwise false
+ */
 static bool	ft_is_valid_varname(const char *str) {
 	size_t	i;
 
@@ -22,6 +28,12 @@ static bool	ft_is_valid_varname(const char *str) {
 	return (true);
 }
 
+/**
+ * @brief check if the char ended the expansion
+ *
+ * @param c char to check
+ * @return true if the char ended the expansion overwise false
+ */
 static bool	end_expand(char c){
 	if (c == '\0' || c == '|' || c == ';')
 		return (true);
