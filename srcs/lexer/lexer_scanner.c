@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 19:37:55 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/08 09:56:06 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/09 19:46:53 by rparodi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 		else if (in_squote == false && line[*i] == '$') {
 			while (line[*i])
 			{
-				if (line[*i] == '$')
+				if (line[*i] == '$' && line[*i + 1] != '\0')
 				{
 					expanded = expand_one_dollar_var(shell, &line[*i]);
 					if (line[*i + 1] == '?')
