@@ -98,7 +98,6 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 			read_squoted_part(line, i, buffer, &j);
 		}
 		else if (in_squote == false && line[*i] == '\"')
-
 			read_dquoted_part(line, i, buffer, &j, shell);
 		else if (in_squote == false && line[*i] == '$' && ft_is_valid_varname(line + (*i + 1)) && (*i == 0 || line[*i - 1] != '\\'))
 		{
@@ -150,7 +149,9 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 		}
 	}
 	buffer[j] = '\0';
-	return (ft_strdup(buffer));
+	if (ft_strlen(buffer))
+		return (ft_strdup(buffer));
+	return (NULL);
 }
 
 // tab i / buf_i
