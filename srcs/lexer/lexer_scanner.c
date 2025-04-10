@@ -118,7 +118,7 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 				}
 				else
 				{
-					if (line[*i] == '\\' && line[*i + 1] == '$')
+					if (line[*i] == '\\' && line[*i + 1])
 					{
 						(*i)++;
 					}
@@ -134,7 +134,7 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 		}
 		else
 		{
-			if (line[*i] == '\\' && line[*i + 1] == '$')
+			if (line[*i] == '\\' && line[*i + 1])
 				*i += 1;
 			else
 			{
