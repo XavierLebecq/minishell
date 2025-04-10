@@ -80,7 +80,8 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 		{
 			if (!ft_is_valid_varname(&line[*i + 1]))
 			{
-				buffer[(*j)++] = '$';
+				if (line[*i + 1] != '"' && line[*i + 1] != '\'')
+					buffer[(*j)++] = '$';
 				(*i)++;
 				continue;
 			}
