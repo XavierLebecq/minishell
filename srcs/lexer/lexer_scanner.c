@@ -50,6 +50,20 @@ void	handle_multi_pipes(const char *line, int *i, t_token **tokens)
 	lexer_add(tokens, pipeval, TOK_PIPE);
 	free(pipeval);
 }
+
+static void read_squoted_part(const char *input, int *i, char *buffer, int *j)
+{
+	while(input[*i] && input[*i] != '\'')
+	{
+		buffer[*j] = input[*i];
+		(*i)++;
+		(*j)++;
+	}
+	buffer[*j] = '\0';
+	if (input[*i] == '\'')
+		(*i)++;
+}
+
 char	*read_word(const char *line, int *i, t_shell *shell)
 {
 	char	buffer[1024];
@@ -68,9 +82,11 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 		&& line[*i] != '|' && line[*i] != '>'
 		&& line[*i] != '<')
 	{
-		if (line[*i] == '\'') {
+		if (line[*i] == '\'')
+		{
 			in_squote = !in_squote;
 			(*i)++;
+			read_squoted_part(line, i, buffer, &j);
 		}
 		else if (in_squote == false && line[*i] == '\"')
 			read_dquoted_part(line, i, buffer, &j, shell);
@@ -111,6 +127,7 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 		}
 	}
 	buffer[j] = '\0';
+	printf("BUFFER = [%s]\n", buffer);
 	return (ft_strdup(buffer));
 }
 
