@@ -1,6 +1,26 @@
 #include "libft.h"
 #include "minishell.h"
 
+void	handle_multi_pipes(const char *line, int *i, t_token **tokens)
+{
+	int		start;
+	int		count;
+	char	*pipeval;
+
+	start = *i;
+	while (line[*i] == '|')
+		(*i)++;
+	count = *i - start;
+	if (count == 1)
+		pipeval = ft_strdup("|");
+	else
+		pipeval = ft_strdup("||");
+	if (!pipeval)
+		return ;
+	lexer_add(tokens, pipeval, TOK_PIPE);
+	free(pipeval);
+}
+
 /**
  * @brief check if the string is a valid variable name
  *
@@ -32,28 +52,9 @@ static bool	end_expand(char c){
 	return (false);
 }
 
-void	handle_multi_pipes(const char *line, int *i, t_token **tokens)
-{
-	int		start;
-	int		count;
-	char	*pipeval;
-
-	start = *i;
-	while (line[*i] == '|')
-		(*i)++;
-	count = *i - start;
-	if (count == 1)
-		pipeval = ft_strdup("|");
-	else
-		pipeval = ft_strdup("||");
-	if (!pipeval)
-		return ;
-	lexer_add(tokens, pipeval, TOK_PIPE);
-	free(pipeval);
-}
-
 static void read_squoted_part(const char *input, int *i, char *buffer, int *j)
 {
+	(*i)++;
 	if (input[*i] == '\'' && input[*i + 1] == ' ')
 	{
 		buffer[*j] = ' ';
@@ -77,7 +78,6 @@ static void read_squoted_part(const char *input, int *i, char *buffer, int *j)
 char	*read_word(const char *line, int *i, t_shell *shell)
 {
 	char	buffer[1024];
-	bool	in_squote;
 	char	*expanded;
 	int		delta;
 	int		j;
@@ -86,20 +86,16 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 	j = 0;
 	k = 0;
 	delta = 1;
-	in_squote = false;
 	while (line[*i]
 		&& line[*i] != ' ' && line[*i] != '\t'
 		&& line[*i] != '|' && line[*i] != '>'
 		&& line[*i] != '<')
 	{
 		if (line[*i] == '\'')
-		{
-			(*i)++;
 			read_squoted_part(line, i, buffer, &j);
-		}
-		else if (in_squote == false && line[*i] == '\"')
+		else if (line[*i] == '\"')
 			read_dquoted_part(line, i, buffer, &j, shell);
-		else if (in_squote == false && line[*i] == '$' && ft_is_valid_varname(line + (*i + 1)) && (*i == 0 || line[*i - 1] != '\\'))
+		else if (line[*i] == '$' && ft_is_valid_varname(line + (*i + 1)) && (*i == 0 || line[*i - 1] != '\\'))
 		{
 			while (!end_expand(line[*i]))
 			{
@@ -225,13 +221,8 @@ static void	read_dollar_quote_token(const char *line, int *i, t_token **tokens)
 
 int	handle_input(const char *input, int *i, t_token **tokens)
 {
-	if (input[*i] == '$' && input[*i + 1] == '\'' && input[*i + 2] == '\'')
-	{
-		*i += 3;
-		return 1;
-	}
-
-	if (input[*i] == '$' && input[*i + 1] == '"' && input[*i + 2] == '"')
+	if (input[*i] == '$' && ((input[*i + 1] == '\'' && input[*i + 2] == '\'')
+		|| (input[*i + 1] == '"' && input[*i + 2] == '"')))
 	{
 		*i += 3;
 		return 1;
