@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 09:32:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/10 23:42:47 by rparodi          ###   ########.fr       */
+/*   Updated: 2025/04/10 23:48:15 by rparodi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	print_command_list(t_command *cmd)
 	while (cmd)
 	{
 		printf("%s\n======== t_command #%d ========%s\n", CLR_BLUE, index++, CLR_RESET);
-		printf("%scmd_name      : %s%s%s\n", CLR_YELLOW, CLR_GOLD, cmd->cmd_name ? cmd->cmd_name : "(null)", CLR_RESET);
+		printf("%scmd_name      : `%s%s%s`%s\n", CLR_YELLOW, CLR_GOLD, cmd->cmd_name ? cmd->cmd_name : "(null)", CLR_YELLOW, CLR_RESET);
 		printf("%sargs          : %s", CLR_YELLOW, CLR_RESET);
 		if (cmd->args)
 		{
@@ -28,10 +28,10 @@ void	print_command_list(t_command *cmd)
 			while (cmd->args[i])
 			{
 				if (i == 0) {
-					printf("%s[%s%d%s] %s%s \n%s", CLR_YELLOW, CLR_GOLD, i, CLR_YELLOW, CLR_GOLD, cmd->args[i], CLR_RESET);
+					printf("%s[%s%d%s] `%s%s%s` \n%s", CLR_YELLOW, CLR_GOLD, i, CLR_YELLOW, CLR_GOLD, cmd->args[i], CLR_YELLOW, CLR_RESET);
 					i++;
 				}
-				printf("                %s[%s%d%s] %s%s \n%s", CLR_YELLOW, CLR_GOLD, i, CLR_YELLOW, CLR_GOLD, cmd->args[i], CLR_RESET);
+				printf("                %s[%s%d%s] `%s%s%s` \n%s", CLR_YELLOW, CLR_GOLD, i, CLR_YELLOW, CLR_GOLD, cmd->args[i], CLR_YELLOW, CLR_RESET);
 				i++;
 			}
 			printf("\n");
