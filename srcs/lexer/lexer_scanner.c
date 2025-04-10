@@ -54,11 +54,20 @@ void	handle_multi_pipes(const char *line, int *i, t_token **tokens)
 
 static void read_squoted_part(const char *input, int *i, char *buffer, int *j)
 {
-	while(input[*i] && input[*i] != '\'')
+	if (input[*i] == '\'' && input[*i + 1] == ' ')
 	{
-		buffer[*j] = input[*i];
-		(*i)++;
+		buffer[*j] = ' ';
 		(*j)++;
+		*i += 2;
+	}
+	else
+	{
+		while(input[*i] && input[*i] != '\'')
+		{	
+			buffer[*j] = input[*i];
+			(*i)++;
+			(*j)++;
+		}
 	}
 	buffer[*j] = '\0';
 	if (input[*i] == '\'')
@@ -85,12 +94,11 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 	{
 		if (line[*i] == '\'')
 		{
-			in_squote = !in_squote;
 			(*i)++;
 			read_squoted_part(line, i, buffer, &j);
-			in_squote = false;
 		}
 		else if (in_squote == false && line[*i] == '\"')
+
 			read_dquoted_part(line, i, buffer, &j, shell);
 		else if (in_squote == false && line[*i] == '$' && ft_is_valid_varname(line + (*i + 1)) && (*i == 0 || line[*i - 1] != '\\'))
 		{
