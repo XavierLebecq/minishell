@@ -55,13 +55,6 @@ static bool	end_expand(char c){
 static void read_squoted_part(const char *input, int *i, char *buffer, int *j)
 {
 	(*i)++;
-	if (input[*i] == '\'' && input[*i + 1] == ' ')
-	{
-		buffer[*j] = ' ';
-		(*j)++;
-		*i += 2;
-	}
-	else
 	{
 		while(input[*i] && input[*i] != '\'')
 		{	
@@ -75,77 +68,68 @@ static void read_squoted_part(const char *input, int *i, char *buffer, int *j)
 		(*i)++;
 }
 
+static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_shell *shell)
+{
+	int k = 0;
+	int delta = 0;
+	char *expanded;
+
+	while (line[*i] && line[*i] != ' ' && line[*i] != '"' && line[*i] != '\'')
+	{
+		if (line[*i] == '$')
+		{
+			expanded = expand_one_dollar_var(shell, &line[*i]);
+		if (line[*i + 1] == '?')
+				delta = 1;
+			else
+				if (get_var_key(&line[*i + 1]))
+					delta = ft_strlen(get_var_key(&line[*i + 1]));
+			if (expanded)
+			{
+				k = 0;
+				while (expanded[k]) {
+					buffer[(*j)++] = expanded[k++];
+				}
+				free(expanded);
+			}
+			(*i) += delta;
+		}
+		else {
+			buffer[(*j)] = line[*i];
+			((*j))++;
+		}
+		(*i)++;
+	}
+}
+
+/// Create new argument
+/// => line == $"1 2"
+/// => argv[1] = "1 2"
 char	*read_word(const char *line, int *i, t_shell *shell)
 {
 	char	buffer[1024];
 	char	*expanded;
-	int		delta;
 	int		j;
-	int		k;
+	int		empty_buffer;
 
 	j = 0;
-	k = 0;
-	delta = 1;
+	empty_buffer = 0;
+
 	while (line[*i]
 		&& line[*i] != ' ' && line[*i] != '\t'
 		&& line[*i] != '|' && line[*i] != '>'
 		&& line[*i] != '<')
 	{
+		empty_buffer |= (line[*i] == '\'' || line[*i] == '\"');
 		if (line[*i] == '\'')
 			read_squoted_part(line, i, buffer, &j);
 		else if (line[*i] == '\"')
 			read_dquoted_part(line, i, buffer, &j, shell);
-		else if (line[*i] == '$' && ft_is_valid_varname(line + (*i + 1)) && (*i == 0 || line[*i - 1] != '\\'))
-		{
-			while (!end_expand(line[*i]))
-			{
-				if (line[*i] == '$' && line[*i + 1] != '\0'&& (*i == 0 || line[*i - 1] != '\\'))
-				{
-					expanded = expand_one_dollar_var(shell, &line[*i]);
-					if (line[*i + 1] == '?')
-						delta = 2;
-					else
-						if (get_var_key(&line[*i + 1]))
-							delta = 1 + ft_strlen(get_var_key(&line[*i + 1]));
-					if (expanded)
-					{
-						k = 0;
-						while (expanded[k])
-							buffer[(j)++] = expanded[k++];
-						free(expanded);
-					}
-					(*i) += delta;
-				}
-				else
-				{
-					if (line[*i] == '\\' && line[*i + 1])
-					{
-						(*i)++;
-					}
-					else
-					{
-						buffer[j] = line[*i];
-						(j)++;
-						(*i)++;
-					}
-				}
-			}
-			buffer[j] = '\0';
-		}
 		else
-		{
-			if (line[*i] == '\\' && line[*i + 1])
-				*i += 1;
-			else
-			{
-				buffer[j] = line[*i];
-				j++;
-				(*i)++;
-			}
-		}
+			read_nquote_part(line, i, buffer, &j, shell);
 	}
 	buffer[j] = '\0';
-	if (ft_strlen(buffer))
+	if (empty_buffer || ft_strlen(buffer))
 		return (ft_strdup(buffer));
 	return (NULL);
 }
@@ -162,18 +146,12 @@ void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_she
 	quote = line[*i];
 	(*i)++;
 	delta = 1;
-	if (line[*i] == '\"' && line[*i + 1] == ' ')
-	{
-		buffer[*buf_i] = ' ';
-		(*buf_i)++;
-		(*i) += 2;
-	}
-	else
 	{
 		while (line[*i] && line[*i] != quote)
 		{
 			if (line[*i] == '$')
 			{
+				
 				expanded = expand_one_dollar_var(shell, &line[*i]);
 				if (line[*i + 1] == '?')
 					delta = 2;
@@ -221,17 +199,6 @@ static void	read_dollar_quote_token(const char *line, int *i, t_token **tokens)
 
 int	handle_input(const char *input, int *i, t_token **tokens)
 {
-	if (input[*i] == '$' && ((input[*i + 1] == '\'' && input[*i + 2] == '\'')
-		|| (input[*i + 1] == '"' && input[*i + 2] == '"')))
-	{
-		*i += 3;
-		return 1;
-	}
-	if (input[*i] == '$' && (input[*i + 1] == '"' || input[*i + 1] == '\''))
-	{
-		read_dollar_quote_token(input, i, tokens);
-		return (1);
-	}
 	if (input[*i] == '&' || input[*i] == ';'
 		|| input[*i] == '(' || input[*i] == ')')
 	{

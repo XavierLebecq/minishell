@@ -62,7 +62,7 @@ static char	*expand_one_dollar_not_question(t_shell *shell, const char *start)
 	val = NULL;
 	if (!start[1] || start[1] == '\"' || start[1] == '\'' || start[1] == ' ')
 	{
-		res = ft_strdup("$");
+		res = ft_strdup("");
 		return (res);
 	}
 	val = get_var_key(start + 1);
