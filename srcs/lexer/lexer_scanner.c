@@ -11,7 +11,8 @@ static bool	ft_is_valid_varname(const char *str) {
 	size_t	i;
 
 	i = 0;
-	while (str[i] != '$' || str[i] != '\0' || str[i] == ' ') {
+	while (str[i]) 
+	{
 		if (!ft_isalnum(str[i]) && str[i] != '_' && str[i] != '?')
 			return (false);
 		i++;
@@ -26,7 +27,7 @@ static bool	ft_is_valid_varname(const char *str) {
  * @return true if the char ended the expansion overwise false
  */
 static bool	end_expand(char c){
-	if (c == '\0' || c == '$' || c == '|' || c == ';' || ft_isdigit(c))
+	if (c == '\0' || c == '|' || c == ';' || ft_isdigit(c))
 		return (true);
 	return (false);
 }
@@ -180,19 +181,31 @@ static void	read_dollar_quote_token(const char *line, int *i, t_token **tokens)
 	char	*token_value;
 
 	quote = line[*i + 1];
-	start = *i;
+	start = *i += 2;
 	*i += 2;
 	while (line[*i] && line[*i] != quote)
 		(*i)++;
 	if (line[*i] == quote)
 		(*i)++;
-	token_value = ft_substr(line, start, *i - start);
+	token_value = ft_substr(line, start, *i - start - 1);
+	printf("token_value = [%s]\n", token_value);
 	lexer_add(tokens, token_value, TOK_WORD);
 	free(token_value);
 }
 
 int	handle_input(const char *input, int *i, t_token **tokens)
 {
+	if (input[*i] == '$' && input[*i + 1] == '\'' && input[*i + 2] == '\'')
+	{
+		*i += 3;
+		return 1;
+	}
+
+	if (input[*i] == '$' && input[*i + 1] == '"' && input[*i + 2] == '"')
+	{
+		*i += 3;
+		return 1;
+	}
 	if (input[*i] == '$' && (input[*i + 1] == '"' || input[*i + 1] == '\''))
 	{
 		read_dollar_quote_token(input, i, tokens);
