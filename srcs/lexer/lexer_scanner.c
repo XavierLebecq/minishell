@@ -11,7 +11,7 @@ static bool	ft_is_valid_varname(const char *str) {
 	size_t	i;
 
 	i = 0;
-	while (str[i]) 
+	while (str[i] && str[i] != ' ') 
 	{
 		if (!ft_isalnum(str[i]) && str[i] != '_' && (str[i] != '?' && str[i] != '$'))
 			return (false);
@@ -111,7 +111,7 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 						delta = 2;
 					else
 						if (get_var_key(&line[*i + 1]))
-							delta = 1 + ft_strlen(get_var_key(&line[*i + 1]));
+							delta = 2 + ft_strlen(get_var_key(&line[*i + 1]));
 					if (expanded)
 					{
 						while (expanded[k])
