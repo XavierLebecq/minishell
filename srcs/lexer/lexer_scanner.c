@@ -13,7 +13,7 @@ static bool	ft_is_valid_varname(const char *str) {
 	i = 0;
 	while (str[i]) 
 	{
-		if (!ft_isalnum(str[i]) && str[i] != '_' && str[i] != '?')
+		if (!ft_isalnum(str[i]) && str[i] != '_' && (str[i] != '?' && str[i] != '$'))
 			return (false);
 		i++;
 	}
@@ -88,10 +88,11 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 			in_squote = !in_squote;
 			(*i)++;
 			read_squoted_part(line, i, buffer, &j);
+			in_squote = false;
 		}
 		else if (in_squote == false && line[*i] == '\"')
 			read_dquoted_part(line, i, buffer, &j, shell);
-		else if (in_squote == false && line[*i] == '$' && ft_is_valid_varname(line + (*i + 1)))
+		else if (in_squote == false && line[*i] == '$' && ft_is_valid_varname(line + (*i + 1)) && (*i == 0 || line[*i - 1] != '\\'))
 		{
 			while (!end_expand(line[*i]))
 			{
@@ -122,9 +123,14 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 		}
 		else
 		{
-			buffer[j] = line[*i];
-			j++;
-			(*i)++;
+			if (line[*i] == '\\' && line[*i + 1] == '$')
+				*i += 1;
+			else
+			{
+				buffer[j] = line[*i];
+				j++;
+				(*i)++;
+			}
 		}
 	}
 	buffer[j] = '\0';
