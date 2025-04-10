@@ -27,16 +27,13 @@ void	handle_multi_pipes(const char *line, int *i, t_token **tokens)
  * @param str name of the expand to check
  * @return true if the string is a valid variable name overwise false
  */
-static bool	ft_is_valid_varname(const char *str) {
+static bool	ft_is_valid_start_varname(const char *str) {
 	size_t	i;
 
 	i = 0;
-	while (str[i] && str[i] != ' ' && str[i] != '$') 
-	{
-		if (!ft_isalnum(str[i]) && str[i] != '_' && (str[i] != '?' && str[i] != '$'))
-			return (false);
-		i++;
-	}
+	if (!ft_isalnum(str[i]) && str[i] != '_' && (str[i] != '?' && str[i] != '$'))
+		return (false);
+	i++;
 	return (true);
 }
 
@@ -78,7 +75,7 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 	{
 		if (line[*i] == '$')
 		{
-			if (!ft_is_valid_varname(&line[*i + 1]))
+			if (!ft_is_valid_start_varname(&line[*i + 1]))
 			{
 				if (line[*i + 1] != '"' && line[*i + 1] != '\'')
 					buffer[(*j)++] = '$';
@@ -158,7 +155,12 @@ void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_she
 		{
 			if (line[*i] == '$')
 			{
-				
+				if (!ft_is_valid_start_varname(&line[*i + 1]))
+				{
+					buffer[(*buf_i)++] = '$';
+					(*i)++;
+					continue;
+				}
 				expanded = expand_one_dollar_var(shell, &line[*i]);
 				if (line[*i + 1] == '?')
 					delta = 2;
