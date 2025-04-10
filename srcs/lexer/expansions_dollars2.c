@@ -232,8 +232,6 @@ void	expand_all_commands(t_command *cmds, t_shell *shell)
 	while (curr)
 	{
 		expand_command_name(curr, shell);
-		//expand_args(shell, curr->args);
-		remove_empty_args(curr);
 		curr = curr->next;
 	}
 }
