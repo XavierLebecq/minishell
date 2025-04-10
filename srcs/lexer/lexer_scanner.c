@@ -11,7 +11,7 @@ static bool	ft_is_valid_varname(const char *str) {
 	size_t	i;
 
 	i = 0;
-	while (str[i] && str[i] != ' ') 
+	while (str[i] && str[i] != ' ' && str[i] != '$') 
 	{
 		if (!ft_isalnum(str[i]) && str[i] != '_' && (str[i] != '?' && str[i] != '$'))
 			return (false);
@@ -27,7 +27,7 @@ static bool	ft_is_valid_varname(const char *str) {
  * @return true if the char ended the expansion overwise false
  */
 static bool	end_expand(char c){
-	if (c == '\0' || c == '|' || c == ';' || ft_isdigit(c))
+	if (c == '\0' || c == '|' || c == ';' || ft_isdigit(c) || c == ' ')
 		return (true);
 	return (false);
 }
@@ -104,14 +104,14 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 		{
 			while (!end_expand(line[*i]))
 			{
-				if (line[*i] == '$' && line[*i + 1] != '\0')
+				if (line[*i] == '$' && line[*i + 1] != '\0'&& (*i == 0 || line[*i - 1] != '\\'))
 				{
 					expanded = expand_one_dollar_var(shell, &line[*i]);
 					if (line[*i + 1] == '?')
 						delta = 2;
 					else
 						if (get_var_key(&line[*i + 1]))
-							delta = 2 + ft_strlen(get_var_key(&line[*i + 1]));
+							delta = 1 + ft_strlen(get_var_key(&line[*i + 1]));
 					if (expanded)
 					{
 						k = 0;
@@ -123,9 +123,16 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 				}
 				else
 				{
-					buffer[j] = line[*i];
-					(j)++;
-					(*i)++;
+					if (line[*i] == '\\' && line[*i + 1] == '$')
+					{
+						(*i)++;
+					}
+					else
+					{
+						buffer[j] = line[*i];
+						(j)++;
+						(*i)++;
+					}
 				}
 			}
 			buffer[j] = '\0';
