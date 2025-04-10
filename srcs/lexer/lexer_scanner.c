@@ -78,8 +78,14 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 	{
 		if (line[*i] == '$')
 		{
+			if (!line[*i + 1])
+			{
+				buffer[(*j)++] = '$';
+				(*i)++;
+				continue;
+			}
 			expanded = expand_one_dollar_var(shell, &line[*i]);
-		if (line[*i + 1] == '?')
+			if (line[*i + 1] == '?')
 				delta = 1;
 			else
 				if (get_var_key(&line[*i + 1]))
