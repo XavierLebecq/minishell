@@ -114,6 +114,7 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 							delta = 2 + ft_strlen(get_var_key(&line[*i + 1]));
 					if (expanded)
 					{
+						k = 0;
 						while (expanded[k])
 							buffer[(j)++] = expanded[k++];
 						free(expanded);
