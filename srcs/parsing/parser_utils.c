@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 02:55:34 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/08 10:59:35 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/10 06:45:58 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,5 @@ void	apply_pipeline_and_status(t_command *cmds, t_shell *shell)
 		shell->exit_status = cmds->exit_status;
 	else
 		shell->exit_status = 1;
-	//printf("==== shell->exit_status = %d ====\n\n", shell->exit_status);
-	//printf("==== cmd_list->exit_status = %d ====\n\n", cmds->exit_status);
 	free_command_list(cmds);
 }

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:08:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 09:25:41 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/10 06:50:16 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,8 +81,8 @@ static void	echo_print_args(t_command *cmd, int i, int newline, t_shell *shell)
 	while (cmd->args[i])
 	{
 		print_arg(cmd->args[i], shell);
-		if (cmd->args[i + 1])
-			ft_putstr_fd(" ", STDOUT_FILENO);
+		//if (cmd->args[i + 1])
+		//	ft_putstr_fd(" ", STDOUT_FILENO);
 		i++;
 	}
 	if (newline)

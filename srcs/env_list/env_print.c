@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/22 10:58:44 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/03 18:16:39 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/10 06:50:23 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,6 @@ void	print_declare_x(const char *key, const char *value)
 	ft_putstr_fd((char *)key, STDOUT_FILENO);
 	if (value)
 	{
-		//printf("TEST\n");
 		ft_putstr_fd("=\"", STDOUT_FILENO);
 		ft_putstr_fd((char *)value, STDOUT_FILENO);
 		ft_putstr_fd("\"", STDOUT_FILENO);

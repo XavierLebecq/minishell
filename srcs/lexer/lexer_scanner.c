@@ -142,7 +142,6 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 		}
 	}
 	buffer[j] = '\0';
-	printf("BUFFER = [%s]\n", buffer);
 	return (ft_strdup(buffer));
 }
 
@@ -158,34 +157,43 @@ void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_she
 	quote = line[*i];
 	(*i)++;
 	delta = 1;
-	while (line[*i] && line[*i] != quote)
+	if (line[*i] == '\"' && line[*i + 1] == ' ')
 	{
-		if (line[*i] == '$')
-		{
-			expanded = expand_one_dollar_var(shell, &line[*i]);
-			if (line[*i + 1] == '?')
-				delta = 2;
-			else
-				if (get_var_key(&line[*i + 1]))
-					delta = 1 + ft_strlen(get_var_key(&line[*i + 1]));
-			if (expanded)
-			{
-				while (expanded[k])
-					buffer[(*buf_i)++] = expanded[k++];
-				free(expanded);
-			}
-			(*i) += delta;
-		}
-		else
-		{
-			buffer[*buf_i] = line[*i];
-			(*buf_i)++;
-			(*i)++;
-		}
+		buffer[*buf_i] = ' ';
+		(*buf_i)++;
+		(*i) += 2;
 	}
-	buffer[*buf_i] = '\0';
-	if (line[*i] == quote)
-		(*i)++;
+	else
+	{
+		while (line[*i] && line[*i] != quote)
+		{
+			if (line[*i] == '$')
+			{
+				expanded = expand_one_dollar_var(shell, &line[*i]);
+				if (line[*i + 1] == '?')
+					delta = 2;
+				else
+					if (get_var_key(&line[*i + 1]))
+						delta = 1 + ft_strlen(get_var_key(&line[*i + 1]));
+				if (expanded)
+				{
+					while (expanded[k])
+						buffer[(*buf_i)++] = expanded[k++];
+					free(expanded);
+				}
+				(*i) += delta;
+			}
+			else
+			{
+				buffer[*buf_i] = line[*i];
+				(*buf_i)++;
+				(*i)++;
+			}
+		}
+		buffer[*buf_i] = '\0';
+		if (line[*i] == quote)
+			(*i)++;
+	}
 }
 
 static void	read_dollar_quote_token(const char *line, int *i, t_token **tokens)
@@ -202,7 +210,6 @@ static void	read_dollar_quote_token(const char *line, int *i, t_token **tokens)
 	if (line[*i] == quote)
 		(*i)++;
 	token_value = ft_substr(line, start, *i - start - 1);
-	printf("token_value = [%s]\n", token_value);
 	lexer_add(tokens, token_value, TOK_WORD);
 	free(token_value);
 }

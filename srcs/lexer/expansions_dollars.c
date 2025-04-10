@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 10:05:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/10 01:41:39 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/10 06:50:05 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,9 +65,7 @@ static char	*expand_one_dollar_not_question(t_shell *shell, const char *start)
 		res = ft_strdup("$");
 		return (res);
 	}
-	//printf("Avant -> %s\n", start);
 	val = get_var_key(start + 1);
-	//printf("Apres -> %s\n", val);
 	if (!val)
 	{
 		res = ft_strdup("$");
