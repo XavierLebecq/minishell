@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+        */
 /*   Created: 2025/03/21 00:13:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/10 03:06:40 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/11 11:57:12 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -231,7 +231,7 @@ void	expand_all_commands(t_command *cmds, t_shell *shell)
 	(void)shell;
 	while (curr)
 	{
-		expand_command_name(curr, shell);
+		//expand_command_name(curr, shell);
 		curr = curr->next;
 	}
 }

@@ -71,8 +71,15 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 	int delta = 0;
 	char *expanded;
 
-	while (line[*i] && line[*i] != ' ' && line[*i] != '"' && line[*i] != '\'')
+	while (line[*i] && line[*i] != ' ' && line[*i] != '"' && line[*i] != '\''
+		&& line[*i] != '\t' && line[*i] != '>' && line[*i] != '<')
 	{
+		if (line[*i] == '\\')
+		{
+            buffer[(*j)] = line[*i + 1];
+            (*j)++;
+            (*i) += 2;
+        }
 		if (line[*i] == '$')
 		{
 			if (!ft_is_valid_start_varname(&line[*i + 1]))
@@ -106,39 +113,6 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 	}
 }
 
-/// Create new argument
-/// => line == $"1 2"
-/// => argv[1] = "1 2"
-char	*read_word(const char *line, int *i, t_shell *shell)
-{
-	char	buffer[1024];
-	char	*expanded;
-	int		j;
-	int		empty_buffer;
-
-	j = 0;
-	empty_buffer = 0;
-
-	while (line[*i]
-		&& line[*i] != ' ' && line[*i] != '\t'
-		&& line[*i] != '|' && line[*i] != '>'
-		&& line[*i] != '<')
-	{
-		empty_buffer |= (line[*i] == '\'' || line[*i] == '\"');
-		if (line[*i] == '\'')
-			read_squoted_part(line, i, buffer, &j);
-		else if (line[*i] == '\"')
-			read_dquoted_part(line, i, buffer, &j, shell);
-		else
-			read_nquote_part(line, i, buffer, &j, shell);
-	}
-	buffer[j] = '\0';
-	if (empty_buffer || ft_strlen(buffer))
-		return (ft_strdup(buffer));
-	return (NULL);
-}
-
-// tab i / buf_i
 void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_shell *shell)
 {
 	char	quote;
@@ -153,6 +127,12 @@ void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_she
 	{
 		while (line[*i] && line[*i] != quote)
 		{
+			if (line[*i] == '\\')
+			{
+				buffer[(*buf_i)] = line[*i + 1];
+				(*buf_i)++;
+				(*i) += 2;
+			}
 			if (line[*i] == '$')
 			{
 				if (!ft_is_valid_start_varname(&line[*i + 1]))
@@ -186,6 +166,35 @@ void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_she
 		if (line[*i] == quote)
 			(*i)++;
 	}
+}
+
+char	*read_word(const char *line, int *i, t_shell *shell)
+{
+	char	buffer[1024];
+	char	*expanded;
+	int		j;
+	int		empty_buffer;
+
+	j = 0;
+	empty_buffer = 0;
+
+	while (line[*i]
+		&& line[*i] != ' ' && line[*i] != '\t'
+		&& line[*i] != '|' && line[*i] != '>'
+		&& line[*i] != '<')
+	{
+		empty_buffer |= (line[*i] == '\'' || line[*i] == '\"');
+		if (line[*i] == '\'')
+			read_squoted_part(line, i, buffer, &j);
+		else if (line[*i] == '\"')
+			read_dquoted_part(line, i, buffer, &j, shell);
+		else
+			read_nquote_part(line, i, buffer, &j, shell);
+	}
+	buffer[j] = '\0';
+	if (empty_buffer || ft_strlen(buffer))
+		return (ft_strdup(buffer));
+	return (NULL);
 }
 
 static void	read_dollar_quote_token(const char *line, int *i, t_token **tokens)
