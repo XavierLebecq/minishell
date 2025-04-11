@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+        */
 /*   Created: 2025/03/21 00:13:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/11 11:57:12 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/11 15:40:09 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,7 +141,7 @@ char	*expand_dollars_in_string(t_shell *shell, const char *input)
 	return (e.result);
 }
 
-static char	*full_expand_arg(t_shell *shell, const char *arg)
+/*static char	*full_expand_arg(t_shell *shell, const char *arg)
 {
 	char	*tmp;
 	char	*final;
@@ -152,9 +152,9 @@ static char	*full_expand_arg(t_shell *shell, const char *arg)
 	final = expand_tilde(shell, tmp);
 	free(tmp);
 	return (final);
-}
+}*/
 
-static void	expand_args(t_shell *shell, char **args)
+/*static void	expand_args(t_shell *shell, char **args)
 {
 	int		i;
 	char	*expanded;
@@ -172,9 +172,9 @@ static void	expand_args(t_shell *shell, char **args)
 		}
 		i++;
 	}
-}
+}*/
 
-static void	expand_command_name(t_command *cmd, t_shell *shell)
+/*static void	expand_command_name(t_command *cmd, t_shell *shell)
 {
 	char	*tmp;
 
@@ -183,9 +183,9 @@ static void	expand_command_name(t_command *cmd, t_shell *shell)
 	tmp = full_expand_arg(shell, cmd->cmd_name);
 	free(cmd->cmd_name);
 	cmd->cmd_name = tmp;
-}
+}*/
 
-static void	remove_empty_args(t_command *cmd)
+/*static void	remove_empty_args(t_command *cmd)
 {
 	char	**new_args;
 	int		i;
@@ -221,7 +221,7 @@ static void	remove_empty_args(t_command *cmd)
 	}
 	free(cmd->args);
 	cmd->args = new_args;
-}
+}*/
 
 void	expand_all_commands(t_command *cmds, t_shell *shell)
 {

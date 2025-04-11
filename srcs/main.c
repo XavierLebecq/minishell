@@ -6,11 +6,13 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/10 02:17:46 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/11 15:49:24 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+volatile sig_atomic_t	g_signal = 0;
 
 void	lexer(const char *input, int *i, t_token **tokens, t_shell *shell)
 {
@@ -70,6 +72,11 @@ int	handle_prompt_iteration(const char *user, t_shell *shell)
 	prompt = ft_strjoin(user, "@minishell> ");
 	if (!prompt)
 		return (1);
+	if (g_signal == 130)
+	{
+		shell->exit_status = 130;
+		g_signal = 0;
+	}
 	input = readline(prompt);
 	free(prompt);
 	if (!input)

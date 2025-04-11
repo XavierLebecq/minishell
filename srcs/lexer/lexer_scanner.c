@@ -43,11 +43,12 @@ static bool	ft_is_valid_start_varname(const char *str) {
  * @param c char to check
  * @return true if the char ended the expansion overwise false
  */
-static bool	end_expand(char c){
+/*static bool	end_expand(char c){
 	if (c == '\0' || c == '|' || c == ';' || ft_isdigit(c) || c == ' ')
 		return (true);
 	return (false);
 }
+*/
 
 static void read_squoted_part(const char *input, int *i, char *buffer, int *j)
 {
@@ -171,7 +172,6 @@ void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_she
 char	*read_word(const char *line, int *i, t_shell *shell)
 {
 	char	buffer[1024];
-	char	*expanded;
 	int		j;
 	int		empty_buffer;
 
@@ -197,7 +197,7 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 	return (NULL);
 }
 
-static void	read_dollar_quote_token(const char *line, int *i, t_token **tokens)
+/*static void	read_dollar_quote_token(const char *line, int *i, t_token **tokens)
 {
 	char	quote;
 	int		start;
@@ -213,7 +213,7 @@ static void	read_dollar_quote_token(const char *line, int *i, t_token **tokens)
 	token_value = ft_substr(line, start, *i - start - 1);
 	lexer_add(tokens, token_value, TOK_WORD);
 	free(token_value);
-}
+}*/
 
 int	handle_input(const char *input, int *i, t_token **tokens)
 {

@@ -6,14 +6,13 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/04/04 09:56:28 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/04/11 15:36:27 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = minishell
 CC = clang
-# CFLAGS = -Wall -Wextra -Werror -MMD -Wunused-function
-CFLAGS = -g
+CFLAGS = -Wall -Wextra -Werror -MMD -Wunused-function -g
 RM = rm -f
 
 HEADER_DIR = ./includes/

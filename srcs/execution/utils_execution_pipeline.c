@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 19:10:54 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 13:18:54 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/11 23:04:18 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,9 +38,14 @@ void	wait_all_children(int nb_cmds)
 	int	status;
 
 	i = 0;
+	signal(SIGINT, SIG_IGN);
+	signal(SIGQUIT, SIG_IGN);
 	while (i < nb_cmds)
 	{
 		wait(&status);
+		if (WIFSIGNALED(status))
+			ft_putchar_fd('\n', STDERR_FILENO);
 		i++;
 	}
+	setup_signals();
 }

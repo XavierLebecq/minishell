@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/11 15:29:59 by rparodi          ###   ########.fr       */
+/*   Updated: 2025/04/11 20:16:27 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@
 # include "libft.h"
 # include <stdbool.h>
 
-extern volatile	g_signal = 0;
+extern volatile sig_atomic_t	g_signal;
 
 typedef struct s_env
 {
@@ -191,7 +191,8 @@ void		free_token_list(t_token **lst);
 
 void		print_command_list(t_command *cmds);
 void		print_tokens(t_token *head);
-void		read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_shell *shell);
+void		read_dquoted_part(const char *line, int *i, char *buffer,
+				int *buf_i, t_shell *shell);
 int			export_no_equal(const char *arg, t_shell *shell);
 
 # define CLR_RESET "\033[0m"
