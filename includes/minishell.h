@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/11 15:27:46 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/11 15:29:59 by rparodi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -194,17 +194,17 @@ void		print_tokens(t_token *head);
 void		read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_shell *shell);
 int			export_no_equal(const char *arg, t_shell *shell);
 
-#define CLR_RESET "\033[0m"
+# define CLR_RESET "\033[0m"
 
-#define CLR_BLACK "\033[0;30m"
-#define CLR_RED "\033[0;31m"
-#define CLR_GREEN "\033[0;32m"
-#define CLR_YELLOW "\033[0;33m"
-#define CLR_BLUE "\033[0;34m"
-#define CLR_MAGENTA "\033[0;35m"
-#define CLR_CYAN "\033[0;36m"
-#define CLR_WHITE "\033[0;37m"
-#define CLR_GOLD "\033[38;5;220m"
-#define CLR_GREY "\033[38;5;240m"
+# define CLR_BLACK "\033[0;30m"
+# define CLR_RED "\033[0;31m"
+# define CLR_GREEN "\033[0;32m"
+# define CLR_YELLOW "\033[0;33m"
+# define CLR_BLUE "\033[0;34m"
+# define CLR_MAGENTA "\033[0;35m"
+# define CLR_CYAN "\033[0;36m"
+# define CLR_WHITE "\033[0;37m"
+# define CLR_GOLD "\033[38;5;220m"
+# define CLR_GREY "\033[38;5;240m"
 
 #endif
