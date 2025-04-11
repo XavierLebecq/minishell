@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/10 23:35:03 by rparodi          ###   ########.fr       */
+/*   Updated: 2025/04/11 15:27:46 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,8 @@
 # include <limits.h>
 # include "libft.h"
 # include <stdbool.h>
+
+extern volatile	g_signal = 0;
 
 typedef struct s_env
 {

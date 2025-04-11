@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 11:10:46 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/06 15:28:41 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/11 14:39:07 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,10 +24,11 @@ void	handle_sigint(int sig)
 void	handle_sigquit(int sig)
 {
 	(void) sig;
+	printf("TEST");
 }
 
 void	setup_signals(void)
 {
 	signal(SIGINT, &handle_sigint);
-	signal(SIGQUIT, &handle_sigquit);
+	signal(SIGQUIT, SIG_IGN);
 }
