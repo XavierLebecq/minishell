@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 09:32:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/11 11:25:41 by rparodi          ###   ########.fr       */
+/*   Updated: 2025/04/11 11:28:31 by rparodi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ void	print_command_list(t_command *cmd)
 			printf("\n");
 		}
 		else
-			printf("%s[%s%d%s] `%s%s%s` \n%s", CLR_YELLOW, CLR_GOLD, i, CLR_YELLOW, CLR_GOLD, cmd->args[i], CLR_YELLOW, CLR_RESET);
+			printf("%s[%s0%s] `%s(null)%s` \n\n%s", CLR_YELLOW, CLR_GOLD, CLR_YELLOW, CLR_GOLD, CLR_YELLOW, CLR_RESET);
 
 		printf("%sinput_file    : %s%s\n%s", CLR_YELLOW, CLR_GOLD, cmd->input_file ? cmd->input_file : "Default", CLR_RESET);
 		printf("%soutput_file   : %s%s\n%s", CLR_YELLOW, CLR_GOLD, cmd->output_file ? cmd->output_file : "Default", CLR_RESET);
