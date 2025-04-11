@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/11 20:16:27 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/11 23:11:57 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -148,7 +148,7 @@ int			close_all_pipes_and_free(int **pipes, int nb_pipes);
 int			init_pipes_and_fork(t_command *cmd_list, int **pipes,
 				int nb_pipes, t_shell *shell);
 void		free_pipes_array(int **pipes, int nb_pipes);
-void		wait_all_children(int nb_cmds);
+void		wait_all_children(int nb_cmds, t_command *cmds, t_shell *shell);
 int			get_command_count(t_command *cmd_list);
 void		ft_colon(t_command *cmd, t_shell *shell);
 void		ft_exclamation(t_command *cmd, t_shell *shell);
@@ -183,7 +183,6 @@ int			init_pipes_and_fork(t_command *cmd_list, int **pipes, int nb_pipes,
 int			init_pipes(int nb_pipes, int ***pipes);
 void		close_all_pipes(int **pipes, int nb_pipes);
 void		free_pipes_array(int **pipes, int nb_pipes);
-void		wait_all_children(int nb_cmds);
 int			get_command_count(t_command *cmd_list);
 int			execute_command(t_command *cmd, t_shell *shell);
 
