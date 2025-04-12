@@ -71,46 +71,57 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 	int k = 0;
 	int delta = 0;
 	char *expanded;
+	char *tmp_var;
 
 	while (line[*i] && line[*i] != ' ' && line[*i] != '"' && line[*i] != '\''
 		&& line[*i] != '\t' && line[*i] != '>' && line[*i] != '<')
 	{
 		if (line[*i] == '\\')
 		{
-            buffer[(*j)] = line[*i + 1];
-            (*j)++;
-            (*i) += 2;
-        }
+			if (line[*i + 1])
+				buffer[(*j)++] = line[*i + 1];
+			(*i) += 2;
+			continue;
+		}
+
 		if (line[*i] == '$')
 		{
-			if (!ft_is_valid_start_varname(&line[*i + 1]))
+			if (!line[*i + 1]) // 💥 évite les invalid read
 			{
-				if (line[*i + 1] != '"' && line[*i + 1] != '\'')
-					buffer[(*j)++] = '$';
+				buffer[(*j)++] = '$';
 				(*i)++;
 				continue;
 			}
 			expanded = expand_one_dollar_var(shell, &line[*i]);
+
 			if (line[*i + 1] == '?')
-				delta = 1;
+				delta = 2;
 			else
-				if (get_var_key(&line[*i + 1]))
-					delta = ft_strlen(get_var_key(&line[*i + 1]));
+			{
+				tmp_var = get_var_key(&line[*i + 1]);
+				if (tmp_var)
+				{
+					delta = 1 + ft_strlen(tmp_var);
+					free(tmp_var);
+				}
+				else
+					delta = 1;
+			}
+
 			if (expanded)
 			{
 				k = 0;
-				while (expanded[k]) {
+				while (expanded[k])
 					buffer[(*j)++] = expanded[k++];
-				}
 				free(expanded);
 			}
 			(*i) += delta;
 		}
-		else {
-			buffer[(*j)] = line[*i];
-			((*j))++;
+		else
+		{
+			buffer[(*j)++] = line[*i];
+			(*i)++;
 		}
-		(*i)++;
 	}
 }
 
