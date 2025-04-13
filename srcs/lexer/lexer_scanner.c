@@ -138,6 +138,7 @@ void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_she
 	char	*expanded;
 	int		delta;
 	int		k;
+	char	*tmp_var;
 
 	k = 0;
 	quote = line[*i];
@@ -164,8 +165,16 @@ void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_she
 				if (line[*i + 1] == '?')
 					delta = 2;
 				else
-					if (get_var_key(&line[*i + 1]))
-						delta = 1 + ft_strlen(get_var_key(&line[*i + 1]));
+				{
+					tmp_var = get_var_key(&line[*i + 1]);
+					if (tmp_var)
+					{
+						delta = 1 + ft_strlen(tmp_var);
+						free(tmp_var);
+					}
+					else
+						delta = 1;
+				}
 				if (expanded)
 				{
 					while (expanded[k])
