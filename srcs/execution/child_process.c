@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 10:38:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/07 11:43:50 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/13 21:46:49 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,12 +37,13 @@ static int	check_if_directory(char *full_path, char **env_array)
 ** Si on ne trouve pas la commande (find_executable() renvoie NULL),
 ** on affiche 'command not found' et on quitte.
 */
-static void	handle_command_not_found(t_command *cmd, t_env **env_list)
+static void	handle_command_not_found(t_command *cmd, t_env **env_list, char *input)
 {
 	ft_putstr_fd("minishell: ", STDERR_FILENO);
 	ft_putstr_fd(cmd->cmd_name, STDERR_FILENO);
 	ft_putstr_fd(": command not found\n", STDERR_FILENO);
 	free_env_list(env_list);
+	free(input);
 	free_command_list(cmd);
 	exit(127);
 }
@@ -75,7 +76,7 @@ static void	do_execve(char *full_path, t_command *cmd,
 ** On vérifie si le chemin existe, s'il est accessible,
 ** ou si c'est un répertoire, etc., afin d'imiter le comportement de bash.
 */
-void	execute_child_process(t_command *cmd, t_env *env_list)
+void	execute_child_process(t_command *cmd, t_env *env_list, char *input)
 {
 	char		**env_array;
 	char		*full_path;
@@ -83,12 +84,12 @@ void	execute_child_process(t_command *cmd, t_env *env_list)
 
 	/* Cas particulier: si l'utilisateur tape ".." seul */
 	if (ft_strcmp(cmd->cmd_name, "..") == 0)
-		handle_command_not_found(cmd, &env_list);
+		handle_command_not_found(cmd, &env_list, input);
 
 	/* On essaie de trouver le chemin exécutable (soit via PATH, soit chemin direct). */
 	full_path = find_executable(env_list, cmd->cmd_name);
 	if (!full_path)
-		handle_command_not_found(cmd, &env_list);
+		handle_command_not_found(cmd, &env_list, input);
 
 	env_array = convert_env_list_to_array(env_list);
 
@@ -126,7 +127,6 @@ void	execute_child_process(t_command *cmd, t_env *env_list)
 		free_command_list(cmd);
 		exit(126);
 	}
-
 	/* Si tout est correct, on exécute. */
 	do_execve(full_path, cmd, env_array, &env_list);
 }

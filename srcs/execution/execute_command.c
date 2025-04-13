@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/11 16:03:03 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/13 21:35:45 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ static void	cleanup_child_and_exit(int exit_code)
 	exit(exit_code);
 }
 
-int	execute_command(t_command *cmd, t_shell *shell)
+int	execute_command(t_command *cmd, t_shell *shell, char *input)
 {
 	pid_t	pid;
 	int		status;
@@ -74,7 +74,7 @@ int	execute_command(t_command *cmd, t_shell *shell)
 			cleanup_child_and_exit(1);
 		close_all_fd();
 		if (!try_execute_builtin_with_pipeline(cmd, shell))
-			execute_child_process(cmd, shell->env_list);
+			execute_child_process(cmd, shell->env_list, input);
 		free_env_list(&shell->env_list);
 		status = cmd->exit_status;
 		free_command_list(cmd);

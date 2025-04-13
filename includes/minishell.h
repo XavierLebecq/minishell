@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/11 23:11:57 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/13 21:41:09 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,7 +112,7 @@ char		*ft_strncpy(char *dest, const char *src, size_t n);
 void		free_partial_env_array(char **env_array, int count);
 t_command	*init_command(void);
 void		free_token_list(t_token **lst);
-int			execute_pipeline(t_command *cmd_list, t_shell *shell);
+int			execute_pipeline(t_command *cmd_list, t_shell *shell, char *input);
 void		free_command_list(t_command *lst);
 void		lexer_add(t_token **list, const char *str, t_tok_type type);
 long long	ft_atoll(const char *str);
@@ -135,18 +135,18 @@ void		ft_unset(t_command *cmd, t_shell *shell);
 void		ft_env(t_command *cmd, t_shell *shell);
 void		ft_cd(t_command *cmd, t_shell *shell);
 void		ft_export(t_command *cmd, t_shell *shell);
-void		simulate_command(const char *input, t_shell *shell);
+void		simulate_command(char *input, t_shell *shell);
 char		*read_multiline_if_needed(char *inital_input);
 int			handle_input_file(const char *input_file);
 int			handle_output_file(const char *output_file, int append_mode);
 int			try_execute_builtin(t_command *cmd, t_shell *shell);
 int			handle_heredoc(const char *delim);
-void		execute_child_process(t_command *cmd, t_env *env_list);
+void		execute_child_process(t_command *cmd, t_env *env_list, char *input);
 char		*find_executable(t_env *env_list, const char *cmd_name);
 void		close_all_pipes(int **pipes, int nb_pipes);
 int			close_all_pipes_and_free(int **pipes, int nb_pipes);
 int			init_pipes_and_fork(t_command *cmd_list, int **pipes,
-				int nb_pipes, t_shell *shell);
+				int nb_pipes, t_shell *shell, char *input);
 void		free_pipes_array(int **pipes, int nb_pipes);
 void		wait_all_children(int nb_cmds, t_command *cmds, t_shell *shell);
 int			get_command_count(t_command *cmd_list);
@@ -159,7 +159,7 @@ int			parse_error_token(t_token *tmp, t_command *cmd_list,
 int			parse_pipe(t_command **cur, t_token **tmp, t_shell *shell);
 void		add_argument_or_cmd_name(t_command *cmd, const char *value,
 				t_shell *shell);
-void		apply_pipeline_and_status(t_command *cmds, t_shell *shell);
+void		apply_pipeline_and_status(t_command *cmds, t_shell *shell, char *input);
 void		expand_all_commands(t_command *cmds, t_shell *shell);
 char		*expand_dollars_in_string(t_shell *shell, const char *input);
 char		*expand_tilde(t_shell *shell, const char *arg);
@@ -178,13 +178,11 @@ int			try_execute_builtin_with_pipeline(t_command *cmd, t_shell *shell);
 int			close_all_fd(void);
 t_builtin	*get_builtins(void);
 int			is_empty_command(t_command *c);
-int			init_pipes_and_fork(t_command *cmd_list, int **pipes, int nb_pipes,
-				t_shell *shell);
 int			init_pipes(int nb_pipes, int ***pipes);
 void		close_all_pipes(int **pipes, int nb_pipes);
 void		free_pipes_array(int **pipes, int nb_pipes);
 int			get_command_count(t_command *cmd_list);
-int			execute_command(t_command *cmd, t_shell *shell);
+int			execute_command(t_command *cmd, t_shell *shell, char *input);
 
 void		free_token_list(t_token **lst);
 
