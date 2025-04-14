@@ -93,7 +93,7 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 				(*i)++;
 				continue;
 			}
-			if (!line[*i + 1]) // 💥 évite les invalid read
+			if (!line[*i + 1])
 			{
 				buffer[(*j)++] = '$';
 				(*i)++;
@@ -118,8 +118,12 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 			if (expanded)
 			{
 				k = 0;
-				while (expanded[k])
-					buffer[(*j)++] = expanded[k++];
+				while (expanded[k]) {
+					if (expanded[k] == ' ' && (expanded[k + 1] == ' ' || expanded[k + 1] == '\0'))
+						k++;
+					else
+						buffer[(*j)++] = expanded[k++];
+				}
 				free(expanded);
 			}
 			(*i) += delta;
