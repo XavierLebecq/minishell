@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/13 21:41:09 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/15 13:12:56 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,13 +51,6 @@ typedef struct s_command
 	unsigned char		exit_status;
 }	t_command;
 
-typedef struct s_shell
-{
-	t_env	*env_list;
-	int		exit_status;
-	char	*last_input;
-}	t_shell;
-
 typedef enum e_tok_type
 {
 	TOK_WORD,
@@ -70,12 +63,21 @@ typedef enum e_tok_type
 	TOK_ERROR
 }	t_tok_type;
 
+
 typedef struct s_token
 {
 	char			*value;
 	t_tok_type		type;
 	struct s_token	*next;
 }	t_token;
+
+typedef struct s_shell
+{
+	t_env	*env_list;
+	int		exit_status;
+	char	*last_input;
+}	t_shell;
+
 
 typedef struct s_builtin
 {
@@ -170,7 +172,7 @@ int			parse_pipe(t_command **cur, t_token **tmp, t_shell *shell);
 void		handle_multi_pipes(const char *line, int *i, t_token **tokens);
 void		handle_multi_redirections(const char *input, int *i,
 				t_token **tokens);
-char		*read_word(const char *line, int *i, t_shell *shell);
+char		*read_word(const char *line, int *i, t_shell *shell, t_token **tokens);
 int			init_pipes(int nb_pipes, int ***pipes);
 int			is_valid_number(const char *str);
 int			is_out_of_range(const char *str);
@@ -191,6 +193,8 @@ void		print_tokens(t_token *head);
 void		read_dquoted_part(const char *line, int *i, char *buffer,
 				int *buf_i, t_shell *shell);
 int			export_no_equal(const char *arg, t_shell *shell);
+size_t		ft_strslen(char **strs);
+void		ft_je_code_sans_chagpt(char *expanded, t_shell *shell, int *i);
 
 # define CLR_RESET "\033[0m"
 

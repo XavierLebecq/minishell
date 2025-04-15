@@ -66,9 +66,42 @@ static void read_squoted_part(const char *input, int *i, char *buffer, int *j)
 		(*i)++;
 }
 
-static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_shell *shell)
+size_t	ft_strslen(char **strs)
 {
-	int k = 0;
+	size_t	i;
+	size_t	k;
+
+	k = 0;
+	i = 0;
+	while (strs[i])
+	{
+		k += ft_strlen(strs[i]);
+		i++;
+	}
+	return (k);
+}
+
+void	ft_je_code_sans_chatgpt(char *expanded, t_token **tokens, int *i)
+{
+	char	**tableau;
+	int		j;
+
+	j = 0;
+	tableau = ft_split(expanded, ' ');
+	//(*i) += ft_strslen(tableau);
+	printf("(*i) = %d\n", *i);
+	while(tableau[j])
+	{
+		lexer_add(tokens, tableau[j], TOK_WORD);
+		printf("tableau[j] = %s\n", tableau[j]);
+		j++;
+	}
+	return ;
+}
+
+static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_shell *shell, t_token **tokens)
+{
+//	int k = 0;
 	int delta = 0;
 	char *expanded;
 	char *tmp_var;
@@ -115,7 +148,16 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 					delta = 1;
 			}
 
+
 			if (expanded)
+			{
+				ft_je_code_sans_chatgpt(expanded, tokens, i);
+				free(expanded);
+			}
+			printf("line = %s\n", line);
+
+
+/*			if (expanded)
 			{
 				k = 0;
 				while (expanded[k]) {
@@ -125,8 +167,11 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 						buffer[(*j)++] = expanded[k++];
 				}
 				free(expanded);
-			}
+			}*/
+			printf("delta = %d\n", delta);
+			printf("i2 = %d\n", *i);
 			(*i) += delta;
+			printf("i3 = %d\n", *i);
 		}
 		else
 		{
@@ -135,6 +180,7 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 		}
 	}
 }
+
 
 void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_shell *shell)
 {
@@ -200,7 +246,7 @@ void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_she
 	}
 }
 
-char	*read_word(const char *line, int *i, t_shell *shell)
+char	*read_word(const char *line, int *i, t_shell *shell, t_token **tokens)
 {
 	char	buffer[1024];
 	int		j;
@@ -220,7 +266,7 @@ char	*read_word(const char *line, int *i, t_shell *shell)
 		else if (line[*i] == '\"')
 			read_dquoted_part(line, i, buffer, &j, shell);
 		else
-			read_nquote_part(line, i, buffer, &j, shell);
+			read_nquote_part(line, i, buffer, &j, shell, tokens);
 	}
 	buffer[j] = '\0';
 	if (empty_buffer || ft_strlen(buffer))
