@@ -66,30 +66,13 @@ static void read_squoted_part(const char *input, int *i, char *buffer, int *j)
 		(*i)++;
 }
 
-size_t	ft_strslen(char **strs)
-{
-	size_t	i;
-	size_t	k;
-
-	k = 0;
-	i = 0;
-	while (strs[i])
-	{
-		k += ft_strlen(strs[i]);
-		i++;
-	}
-	return (k);
-}
-
-void	ft_je_code_sans_chatgpt(char *expanded, t_token **tokens, int *i)
+void	ft_je_code_sans_chatgpt(char *expanded, t_token **tokens)
 {
 	char	**tableau;
 	int		j;
 
 	j = 0;
 	tableau = ft_split(expanded, ' ');
-	//(*i) += ft_strslen(tableau);
-	printf("(*i) = %d\n", *i);
 	while(tableau[j])
 	{
 		lexer_add(tokens, tableau[j], TOK_WORD);
@@ -101,7 +84,6 @@ void	ft_je_code_sans_chatgpt(char *expanded, t_token **tokens, int *i)
 
 static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_shell *shell, t_token **tokens)
 {
-//	int k = 0;
 	int delta = 0;
 	char *expanded;
 	char *tmp_var;
@@ -147,31 +129,12 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 				else
 					delta = 1;
 			}
-
-
 			if (expanded)
 			{
-				ft_je_code_sans_chatgpt(expanded, tokens, i);
+				ft_je_code_sans_chatgpt(expanded, tokens);
 				free(expanded);
 			}
-			printf("line = %s\n", line);
-
-
-/*			if (expanded)
-			{
-				k = 0;
-				while (expanded[k]) {
-					if (expanded[k] == ' ' && (expanded[k + 1] == ' ' || expanded[k + 1] == '\0'))
-						k++;
-					else
-						buffer[(*j)++] = expanded[k++];
-				}
-				free(expanded);
-			}*/
-			printf("delta = %d\n", delta);
-			printf("i2 = %d\n", *i);
 			(*i) += delta;
-			printf("i3 = %d\n", *i);
 		}
 		else
 		{
@@ -180,7 +143,6 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 		}
 	}
 }
-
 
 void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_shell *shell)
 {
@@ -273,24 +235,6 @@ char	*read_word(const char *line, int *i, t_shell *shell, t_token **tokens)
 		return (ft_strdup(buffer));
 	return (NULL);
 }
-
-/*static void	read_dollar_quote_token(const char *line, int *i, t_token **tokens)
-{
-	char	quote;
-	int		start;
-	char	*token_value;
-
-	quote = line[*i + 1];
-	start = *i += 2;
-	*i += 2;
-	while (line[*i] && line[*i] != quote)
-		(*i)++;
-	if (line[*i] == quote)
-		(*i)++;
-	token_value = ft_substr(line, start, *i - start - 1);
-	lexer_add(tokens, token_value, TOK_WORD);
-	free(token_value);
-}*/
 
 int	handle_input(const char *input, int *i, t_token **tokens)
 {

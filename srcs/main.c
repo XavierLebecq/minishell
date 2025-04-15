@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/15 13:12:03 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/16 00:12:29 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ void	lexer(const char *input, int *i, t_token **tokens, t_shell *shell)
 		word = read_word(input, i, shell, tokens);
 		if (word)
 		{
+			printf("word = %s\n", word);
 			lexer_add(tokens, word, TOK_WORD);
 			free(word);
 		}

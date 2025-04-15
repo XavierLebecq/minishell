@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/15 13:12:56 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/16 00:13:14 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -194,7 +194,7 @@ void		read_dquoted_part(const char *line, int *i, char *buffer,
 				int *buf_i, t_shell *shell);
 int			export_no_equal(const char *arg, t_shell *shell);
 size_t		ft_strslen(char **strs);
-void		ft_je_code_sans_chagpt(char *expanded, t_shell *shell, int *i);
+void		ft_je_code_sans_chagpt(char *expanded, t_shell *shell);
 
 # define CLR_RESET "\033[0m"
 
