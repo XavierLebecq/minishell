@@ -84,6 +84,7 @@ void	ft_je_code_sans_chatgpt(char *expanded, t_token **tokens)
 
 static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_shell *shell, t_token **tokens)
 {
+	int k = 0;
 	int delta = 0;
 	char *expanded;
 	char *tmp_var;
@@ -129,9 +130,20 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 				else
 					delta = 1;
 			}
-			if (expanded)
+			if (expanded && line[*i - 1] != '\"')
 			{
 				ft_je_code_sans_chatgpt(expanded, tokens);
+				free(expanded);
+			}
+			else
+			{
+				k = 0;
+				while (expanded[k]) {
+					if (expanded[k] == ' ' && (expanded[k + 1] == ' ' || expanded[k + 1] == '\0'))
+						k++;
+					else
+						buffer[(*j)++] = expanded[k++];
+				}
 				free(expanded);
 			}
 			(*i) += delta;
