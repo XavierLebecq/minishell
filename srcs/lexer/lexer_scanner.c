@@ -1,6 +1,8 @@
 #include "libft.h"
 #include "minishell.h"
 
+#define TOKEN_BUFFER_SIZE 1024
+
 void	handle_multi_pipes(const char *line, int *i, t_token **tokens)
 {
 	int		start;
@@ -66,23 +68,66 @@ static void read_squoted_part(const char *input, int *i, char *buffer, int *j)
 		(*i)++;
 }
 
-void	ft_je_code_sans_chatgpt(char *expanded, t_token **tokens)
+void	ft_je_code_sans_chatgpt(char *expanded, char *buffer, int *j, t_token **tokens, int *empty_buffer)
 {
 	char	**tableau;
-	int		j;
+	char	*tmp;
+	int		x;
+	bool is_space_start;
+	bool is_space_end;
 
-	j = 0;
+	is_space_start = expanded[0] == ' ';
+	is_space_end = expanded[ft_strlen(expanded) - 1] == ' ';
 	tableau = ft_split(expanded, ' ');
-	while(tableau[j])
-	{
-		lexer_add(tokens, tableau[j], TOK_WORD);
-		printf("tableau[j] = %s\n", tableau[j]);
-		j++;
+	x = 0;
+
+	// Cas du premier argument:
+	// - si `is_space_start` == expaneded commence avec un espace => on push buffer comme token separer puis on push tableau[1] (si il existe) 
+	// - si pas de space => on strjoin(buffer, tableau[1]) et push le token
+	if (is_space_start){
+		if (ft_strlen(buffer) || *empty_buffer)
+		{
+			*empty_buffer = false;
+			lexer_add(tokens, buffer, TOK_WORD);
+			*j = 0;
+			ft_bzero(buffer, TOKEN_BUFFER_SIZE);
+		}
+		if (tableau[x])
+			lexer_add(tokens, tableau[x++], TOK_WORD);
+	} else if (tableau[x]) {
+		tmp = ft_strjoin(buffer, tableau[x]);
+		lexer_add(tokens, tmp, TOK_WORD);
+		free(tmp);
+		*j = 0;
+		ft_bzero(buffer, TOKEN_BUFFER_SIZE);
+		x++;
 	}
+	
+	// cas des argument au milieux (pas 1er ni last):
+	// on push le token verbatim => pas de cas special
+	while(tableau[x] && tableau[x + 1])
+	{
+		lexer_add(tokens, tableau[x], TOK_WORD);
+		printf("tableau[x] = %s\n", tableau[x]);
+		x++;
+	}
+	/// last argument:
+	/// if `is_space_end` => le token finissait par un ` `, donc on le push verbatim, le reste de la ligne/autre ne sera pas coller a lui
+	/// otherwise, on le mais dans buffer, et il agis comme du text normal
+	if (tableau[x] && is_space_end){
+		lexer_add(tokens, tableau[x], TOK_WORD);
+	} else if (tableau[x]) {
+		ft_strlcpy(buffer, tableau[x], TOKEN_BUFFER_SIZE);
+		*j = ft_strlen(buffer);
+	}
+	x = 0;
+	while(tableau[x])
+		free(tableau[x++]);
+	free(tableau);
 	return ;
 }
 
-static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_shell *shell, t_token **tokens)
+static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_shell *shell, t_token **tokens, int *empty_buffer)
 {
 	int k = 0;
 	int delta = 0;
@@ -130,22 +175,16 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 				else
 					delta = 1;
 			}
-			if (expanded && line[*i - 1] != '\"')
-			{
-				ft_je_code_sans_chatgpt(expanded, tokens);
-				free(expanded);
-			}
-			else
+			if (expanded && ft_strchr(expanded, ' ') == NULL)
 			{
 				k = 0;
-				while (expanded[k]) {
-					if (expanded[k] == ' ' && (expanded[k + 1] == ' ' || expanded[k + 1] == '\0'))
-						k++;
-					else
-						buffer[(*j)++] = expanded[k++];
-				}
-				free(expanded);
+				while (expanded[k])
+					buffer[(*j)++] = expanded[k++];
 			}
+			else if (expanded) {
+				ft_je_code_sans_chatgpt(expanded, buffer, j, tokens, empty_buffer);
+			}
+			free(expanded);
 			(*i) += delta;
 		}
 		else
@@ -222,13 +261,13 @@ void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_she
 
 char	*read_word(const char *line, int *i, t_shell *shell, t_token **tokens)
 {
-	char	buffer[1024];
+	char	buffer[TOKEN_BUFFER_SIZE];
 	int		j;
 	int		empty_buffer;
 
 	j = 0;
 	empty_buffer = 0;
-
+	ft_bzero(buffer, TOKEN_BUFFER_SIZE);
 	while (line[*i]
 		&& line[*i] != ' ' && line[*i] != '\t'
 		&& line[*i] != '|' && line[*i] != '>'
@@ -240,7 +279,7 @@ char	*read_word(const char *line, int *i, t_shell *shell, t_token **tokens)
 		else if (line[*i] == '\"')
 			read_dquoted_part(line, i, buffer, &j, shell);
 		else
-			read_nquote_part(line, i, buffer, &j, shell, tokens);
+			read_nquote_part(line, i, buffer, &j, shell, tokens, &empty_buffer);
 	}
 	buffer[j] = '\0';
 	if (empty_buffer || ft_strlen(buffer))
