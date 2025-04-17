@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/13 21:35:45 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/17 15:22:46 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,7 @@ int	execute_command(t_command *cmd, t_shell *shell, char *input)
 {
 	pid_t	pid;
 	int		status;
+	int		sig;
 
 	if (cmd->cmd_name && !ft_strcmp(cmd->cmd_name, "exit") && cmd->pipe == 0)
 	{
@@ -87,7 +88,7 @@ int	execute_command(t_command *cmd, t_shell *shell, char *input)
 		cmd->exit_status = WEXITSTATUS(status);
 	else if (WIFSIGNALED(status))
 	{
-		int sig = WTERMSIG(status);
+		sig = WTERMSIG(status);
 		cmd->exit_status = 128 + sig;
 		ft_putchar_fd('\n', STDERR_FILENO);
 	}

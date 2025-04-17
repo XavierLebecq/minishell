@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 06:43:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/13 21:42:44 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/17 15:24:04 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,8 @@ int	redirects_and_heredoc(t_command *cmd)
 	return (0);
 }
 
-void	child_procedure(t_command *cmd, t_shell *shell, t_command *cmd_list, char *input)
+void	child_procedure(t_command *cmd, t_shell *shell, t_command *cmd_list,
+			char *input)
 {
 	int	status;
 
@@ -83,7 +84,7 @@ int	init_pipes_and_fork(t_command *cmd_list, int **pipes, int nb_pipes,
 			signal(SIGQUIT, SIG_IGN);
 			handle_dup_pipes(pipes, nb_pipes, i);
 			child_procedure(current, shell, cmd_list, input);
-		} 
+		}
 		current = current->next;
 		i++;
 	}

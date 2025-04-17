@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 11:11:38 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/03 18:23:55 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/17 17:57:04 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,9 +88,6 @@ t_env	*env_list_new_node(const char *key, const char *value)
 		free(new_node);
 		return (NULL);
 	}
-	/*
-	** On ne fait ft_strdup() que si value != NULL
-	*/
 	if (value != NULL)
 	{
 		new_node->value = ft_strdup(value);
@@ -102,11 +99,10 @@ t_env	*env_list_new_node(const char *key, const char *value)
 		}
 	}
 	else
-		new_node->value = NULL;  // Important !
-
+		new_node->value = NULL;
 	new_node->exported = 0;
 	new_node->next = NULL;
-	new_node->aff_env = true;  // on l’initialise éventuellement ici
+	new_node->aff_env = true;
 	return (new_node);
 }
 

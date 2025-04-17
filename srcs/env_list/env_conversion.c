@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 16:47:33 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/08 10:28:19 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/17 17:39:20 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,7 @@ char	*create_env_entry(t_env *node)
 	size_t	len;
 
 	if (!node->value)
-	{
-		return(ft_strdup(node->key));
-	}
+		return (ft_strdup(node->key));
 	len = ft_strlen(node->key) + ft_strlen(node->value) + 2;
 	entry = malloc(sizeof(char) * len);
 	if (!entry)

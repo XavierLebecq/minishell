@@ -6,17 +6,11 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 19:12:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/04 02:42:32 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/17 15:24:27 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-/*
-** On retire la définition de 'handle_input' d’ici, pour éviter la double définition.
-** Il n'y a plus que 'handle_unexpected_symbols()' et d'autres petites fonctions
-** qu'on conserve.
-*/
 
 static void	unexpected_paren(const char *input, int *i, t_token **tokens,
 	char *buffer)
@@ -85,4 +79,3 @@ void	handle_unexpected_symbols(const char *input, int *i, t_token **tokens)
 	buffer[buf_i] = '\0';
 	lexer_add(tokens, buffer, TOK_ERROR);
 }
-

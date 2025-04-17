@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:07 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/07 10:23:28 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/17 17:37:56 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,11 +92,11 @@ void	ft_cd(t_command *cmd, t_shell *shell)
 	char	*path;
 	char	*oldpwd;
 
-	if (cmd->args[2])
+	if (cmd->args && cmd->args[1] && cmd->args[2])
 	{
 		ft_putstr_fd("minishell: cd: too many arguments\n", STDERR_FILENO);
 		cmd->exit_status = 1;
-		return;
+		return ;
 	}
 	path = get_target_path(cmd, shell);
 	if (!path)

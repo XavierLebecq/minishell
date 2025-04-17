@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   lexer_scanner.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/04/17 15:25:48 by xlebecq           #+#    #+#             */
+/*   Updated: 2025/04/17 17:36:30 by xlebecq          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 #include "minishell.h"
 
@@ -23,41 +35,24 @@ void	handle_multi_pipes(const char *line, int *i, t_token **tokens)
 	free(pipeval);
 }
 
-/**
- * @brief check if the string is a valid variable name
- *
- * @param str name of the expand to check
- * @return true if the string is a valid variable name overwise false
- */
-static bool	ft_is_valid_start_varname(const char *str) {
+static bool	ft_is_valid_start_varname(const char *str)
+{
 	size_t	i;
 
 	i = 0;
-	if (!ft_isalnum(str[i]) && str[i] != '_' && (str[i] != '?' && str[i] != '$'))
+	if (!ft_isalnum(str[i]) && str[i] != '_' && (str[i] != '?'
+			&& str[i] != '$'))
 		return (false);
 	i++;
 	return (true);
 }
 
-/**
- * @brief check if the char ended the expansion
- *
- * @param c char to check
- * @return true if the char ended the expansion overwise false
- */
-/*static bool	end_expand(char c){
-	if (c == '\0' || c == '|' || c == ';' || ft_isdigit(c) || c == ' ')
-		return (true);
-	return (false);
-}
-*/
-
-static void read_squoted_part(const char *input, int *i, char *buffer, int *j)
+static void	read_squoted_part(const char *input, int *i, char *buffer, int *j)
 {
 	(*i)++;
 	{
-		while(input[*i] && input[*i] != '\'')
-		{	
+		while (input[*i] && input[*i] != '\'')
+		{
 			buffer[*j] = input[*i];
 			(*i)++;
 			(*j)++;
@@ -68,23 +63,21 @@ static void read_squoted_part(const char *input, int *i, char *buffer, int *j)
 		(*i)++;
 }
 
-void	ft_je_code_sans_chatgpt(char *expanded, char *buffer, int *j, t_token **tokens, int *empty_buffer)
+static void	ft_je_code_sans_chatgpt(char *expanded, char *buffer, int *j,
+				t_token **tokens, int *empty_buffer)
 {
 	char	**tableau;
 	char	*tmp;
 	int		x;
-	bool is_space_start;
-	bool is_space_end;
+	bool	is_space_start;
+	bool	is_space_end;
 
 	is_space_start = expanded[0] == ' ';
 	is_space_end = expanded[ft_strlen(expanded) - 1] == ' ';
 	tableau = ft_split(expanded, ' ');
 	x = 0;
-
-	// Cas du premier argument:
-	// - si `is_space_start` == expaneded commence avec un espace => on push buffer comme token separer puis on push tableau[1] (si il existe) 
-	// - si pas de space => on strjoin(buffer, tableau[1]) et push le token
-	if (is_space_start){
+	if (is_space_start)
+	{
 		if (ft_strlen(buffer) || *empty_buffer)
 		{
 			*empty_buffer = false;
@@ -94,7 +87,9 @@ void	ft_je_code_sans_chatgpt(char *expanded, char *buffer, int *j, t_token **tok
 		}
 		if (tableau[x])
 			lexer_add(tokens, tableau[x++], TOK_WORD);
-	} else if (tableau[x]) {
+	}
+	else if (tableau[x])
+	{
 		tmp = ft_strjoin(buffer, tableau[x]);
 		lexer_add(tokens, tmp, TOK_WORD);
 		free(tmp);
@@ -102,38 +97,35 @@ void	ft_je_code_sans_chatgpt(char *expanded, char *buffer, int *j, t_token **tok
 		ft_bzero(buffer, TOKEN_BUFFER_SIZE);
 		x++;
 	}
-	
-	// cas des argument au milieux (pas 1er ni last):
-	// on push le token verbatim => pas de cas special
-	while(tableau[x] && tableau[x + 1])
+	while (tableau[x] && tableau[x + 1])
 	{
 		lexer_add(tokens, tableau[x], TOK_WORD);
-		printf("tableau[x] = %s\n", tableau[x]);
 		x++;
 	}
-	/// last argument:
-	/// if `is_space_end` => le token finissait par un ` `, donc on le push verbatim, le reste de la ligne/autre ne sera pas coller a lui
-	/// otherwise, on le mais dans buffer, et il agis comme du text normal
-	if (tableau[x] && is_space_end){
+	if (tableau[x] && is_space_end)
 		lexer_add(tokens, tableau[x], TOK_WORD);
-	} else if (tableau[x]) {
+	else if (tableau[x])
+	{
 		ft_strlcpy(buffer, tableau[x], TOKEN_BUFFER_SIZE);
 		*j = ft_strlen(buffer);
 	}
 	x = 0;
-	while(tableau[x])
+	while (tableau[x])
 		free(tableau[x++]);
 	free(tableau);
 	return ;
 }
 
-static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_shell *shell, t_token **tokens, int *empty_buffer)
+static void	read_nquote_part(const char *line, int *i, char *buffer, int *j,
+				t_shell *shell, t_token **tokens, int *empty_buffer)
 {
-	int k = 0;
-	int delta = 0;
-	char *expanded;
-	char *tmp_var;
+	int		k;
+	int		delta;
+	char	*expanded;
+	char	*tmp_var;
 
+	k = 0;
+	delta = 0;
 	while (line[*i] && line[*i] != ' ' && line[*i] != '"' && line[*i] != '\''
 		&& line[*i] != '\t' && line[*i] != '>' && line[*i] != '<')
 	{
@@ -142,9 +134,8 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 			if (line[*i + 1])
 				buffer[(*j)++] = line[*i + 1];
 			(*i) += 2;
-			continue;
+			continue ;
 		}
-
 		if (line[*i] == '$')
 		{
 			if (!ft_is_valid_start_varname(&line[*i + 1]))
@@ -152,16 +143,15 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 				if (line[*i + 1] != '"' && line[*i + 1] != '\'')
 					buffer[(*j)++] = '$';
 				(*i)++;
-				continue;
+				continue ;
 			}
 			if (!line[*i + 1])
 			{
 				buffer[(*j)++] = '$';
 				(*i)++;
-				continue;
+				continue ;
 			}
 			expanded = expand_one_dollar_var(shell, &line[*i]);
-
 			if (line[*i + 1] == '?')
 				delta = 2;
 			else
@@ -181,8 +171,10 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 				while (expanded[k])
 					buffer[(*j)++] = expanded[k++];
 			}
-			else if (expanded) {
-				ft_je_code_sans_chatgpt(expanded, buffer, j, tokens, empty_buffer);
+			else if (expanded)
+			{
+				ft_je_code_sans_chatgpt(expanded, buffer, j, tokens,
+					empty_buffer);
 			}
 			free(expanded);
 			(*i) += delta;
@@ -195,7 +187,8 @@ static void read_nquote_part(const char *line, int *i, char *buffer, int *j, t_s
 	}
 }
 
-void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_shell *shell)
+void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i,
+			t_shell *shell)
 {
 	char	quote;
 	char	*expanded;
@@ -222,7 +215,7 @@ void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i, t_she
 				{
 					buffer[(*buf_i)++] = '$';
 					(*i)++;
-					continue;
+					continue ;
 				}
 				expanded = expand_one_dollar_var(shell, &line[*i]);
 				if (line[*i + 1] == '?')

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 21:24:34 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/08 10:25:25 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/17 17:37:28 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,8 +49,6 @@ static int	is_key_value_assignment(const char *word)
 	return (0);
 }
 
-
-
 static void	update_or_add_local_var(t_env **env_list, const char *arg)
 {
 	char	*equal_sign;
@@ -61,7 +59,7 @@ static void	update_or_add_local_var(t_env **env_list, const char *arg)
 
 	equal_sign = ft_strchr(arg, '=');
 	if (!equal_sign)
-		return;
+		return ;
 	len = equal_sign - arg;
 	key = ft_substr(arg, 0, len);
 	value = ft_strdup(equal_sign + 1);

@@ -1,12 +1,12 @@
-//* ************************************************************************** */
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   expansions_dollars2.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+        */
+/*                                                +#+#+#+#+#+   +#+			  */
 /*   Created: 2025/03/21 00:13:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/11 15:40:09 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/17 15:24:56 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -139,99 +139,4 @@ char	*expand_dollars_in_string(t_shell *shell, const char *input)
 		handle_char(shell, input, &e);
 	e.result[e.j] = '\0';
 	return (e.result);
-}
-
-/*static char	*full_expand_arg(t_shell *shell, const char *arg)
-{
-	char	*tmp;
-	char	*final;
-
-	tmp = expand_dollars_in_string(shell, arg);
-	if (!tmp)
-		return (NULL);
-	final = expand_tilde(shell, tmp);
-	free(tmp);
-	return (final);
-}*/
-
-/*static void	expand_args(t_shell *shell, char **args)
-{
-	int		i;
-	char	*expanded;
-
-	if (!args)
-		return ;
-	i = 0;
-	while (args[i])
-	{
-		expanded = full_expand_arg(shell, args[i]);
-		if (expanded)
-		{
-			free(args[i]);
-			args[i] = expanded;
-		}
-		i++;
-	}
-}*/
-
-/*static void	expand_command_name(t_command *cmd, t_shell *shell)
-{
-	char	*tmp;
-
-	if (!cmd->cmd_name)
-		return ;
-	tmp = full_expand_arg(shell, cmd->cmd_name);
-	free(cmd->cmd_name);
-	cmd->cmd_name = tmp;
-}*/
-
-/*static void	remove_empty_args(t_command *cmd)
-{
-	char	**new_args;
-	int		i;
-	int		j;
-	int		count_non_empty;
-
-	if (!cmd->args)
-		return ;
-	count_non_empty = 0;
-	i = 0;
-	while (cmd->args[i])
-	{
-		if (cmd->args[i][0] != '\0')
-			count_non_empty++;
-		i++;
-	}
-	new_args = malloc(sizeof(char *) * (count_non_empty + 1));
-	if (!new_args)
-		return ;
-	new_args[count_non_empty] = NULL;
-	i = 0;
-	j = 0;
-	while (cmd->args[i])
-	{
-		if (cmd->args[i][0] != '\0')
-		{
-			new_args[j] = cmd->args[i];
-			j++;
-		}
-		else
-			free(cmd->args[i]);
-		i++;
-	}
-	free(cmd->args);
-	cmd->args = new_args;
-}*/
-
-void	expand_all_commands(t_command *cmds, t_shell *shell)
-{
-	t_command	*curr;
-
-	curr = cmds;
-	(void)shell;
-	while (curr)
-	{
-		//expand_command_name(curr, shell);
-		curr = curr->next;
-	}
 }
