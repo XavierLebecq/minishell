@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/17 15:07:05 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/17 21:08:58 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,10 @@
 # include <fcntl.h>
 # include <sys/wait.h>
 # include <sys/stat.h>
+# include <stdbool.h>
 # include <limits.h>
 # include "libft.h"
-# include <stdbool.h>
+
 
 extern volatile sig_atomic_t	g_signal;
 
@@ -133,7 +134,7 @@ void		ft_unset(t_command *cmd, t_shell *shell);
 void		ft_env(t_command *cmd, t_shell *shell);
 void		ft_cd(t_command *cmd, t_shell *shell);
 void		ft_export(t_command *cmd, t_shell *shell);
-void		simulate_command(char *input, t_shell *shell);
+void		process_input(char *input, t_shell *shell);
 char		*read_multiline_if_needed(char *inital_input);
 int			handle_input_file(const char *input_file);
 int			handle_output_file(const char *output_file, int append_mode);
@@ -157,7 +158,7 @@ int			parse_error_token(t_token *tmp, t_command *cmd_list,
 int			parse_pipe(t_command **cur, t_token **tmp, t_shell *shell);
 void		add_argument_or_cmd_name(t_command *cmd, const char *value,
 				t_shell *shell);
-void		apply_pipeline_and_status(t_command *cmds, t_shell *shell,
+void		execute(t_command *cmds, t_shell *shell,
 				char *input);
 char		*expand_dollars_in_string(t_shell *shell, const char *input);
 char		*expand_tilde(t_shell *shell, const char *arg);
@@ -171,7 +172,6 @@ char		*read_word(const char *line, int *i, t_shell *shell,
 				t_token **tokens);
 int			is_valid_number(const char *str);
 int			is_out_of_range(const char *str);
-int			try_execute_builtin_with_pipeline(t_command *cmd, t_shell *shell);
 int			close_all_fd(void);
 t_builtin	*get_builtins(void);
 int			is_empty_command(t_command *c);

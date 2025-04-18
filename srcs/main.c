@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/17 17:58:11 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/17 18:45:41 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	lexer(const char *input, int *i, t_token **tokens, t_shell *shell)
 	}
 }
 
-void	simulate_command(char *input, t_shell *shell)
+void	process_input(char *input, t_shell *shell)
 {
 	t_token		*tokens;
 	t_command	*cmds;
@@ -61,7 +61,7 @@ void	simulate_command(char *input, t_shell *shell)
 	if (!cmds)
 		return ;
 	print_command_list(cmds);
-	apply_pipeline_and_status(cmds, shell, input);
+	execute(cmds, shell, input);
 }
 
 int	handle_prompt_iteration(const char *user, t_shell *shell)
@@ -87,7 +87,7 @@ int	handle_prompt_iteration(const char *user, t_shell *shell)
 	add_history(input);
 	input = read_multiline_if_needed(input);
 	shell->last_input = input;
-	simulate_command(input, shell);
+	process_input(input, shell);
 	free(input);
 	shell->last_input = NULL;
 	return (1);

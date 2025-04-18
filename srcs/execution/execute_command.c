@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/17 15:22:46 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/17 20:50:51 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ int	execute_command(t_command *cmd, t_shell *shell, char *input)
 				cmd->append_mode) < 0)
 			cleanup_child_and_exit(1);
 		close_all_fd();
-		if (!try_execute_builtin_with_pipeline(cmd, shell))
+		if (!try_execute_builtin(cmd, shell))
 			execute_child_process(cmd, shell->env_list, input);
 		free_env_list(&shell->env_list);
 		status = cmd->exit_status;
