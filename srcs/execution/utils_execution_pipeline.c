@@ -6,37 +6,11 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 19:10:54 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/17 15:21:26 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/20 03:08:21 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-static const char	*ft_strsignal(int sig)
-{
-    const char	*signals[] =
-	{
-		"Unknown signal", "Hangup", "", "Quit", "Illegal instruction",
-		"Trace/breakpoint trap", "Aborted", "Bus error",
-		"Floating point exception", "Killed", "User defined signal 1",
-		"Segmentation fault", "User defined signal 2", "Broken pipe",
-		"Alarm clock", "Terminated", "Stack fault", "Child exited",
-		"Continued", "Stopped (signal)", "Stopped", "Stopped (tty input)",
-		"Stopped (tty output)", "Urgent I/O condition",
-		"CPU time limit exceeded", "File size limit exceeded",
-		"Virtual timer expired", "Profiling timer expired", "Window changed",
-		"I/O possible", "Power failure", "Bad system call",
-		"Unknown signal 32", "Unknown signal 33",
-    };
-    const char	*real_time_str = "Real-time signal";
-
-    if (sig >= 1 && sig <= 33)
-        return (signals[sig]);
-    else if (sig >= 34 && sig <= 64)
-        return (real_time_str);
-	else
-		return (signals[0]);
-}
 
 int	init_pipes(int nb_pipes, int ***pipes)
 {
@@ -58,31 +32,41 @@ int	init_pipes(int nb_pipes, int ***pipes)
 	return (0);
 }
 
-void	wait_all_children(int nb_cmds, t_command *cmd_list, t_shell *shell)
+void	wait_all_children(int nb_cmds, t_command *cmd_list, t_shell *shell, pid_t last_pid)
 {
-	int	i;
-	int	status;
-	int	sig;
+	int		i;
+	int		status;
+	pid_t	pid;
+	int		sig;
+	bool	sigint_occurred = false;
 
-	(void)cmd_list;
 	(void)shell;
 	i = 0;
 	status = 0;
-	signal(SIGINT, SIG_IGN);
-	signal(SIGQUIT, SIG_IGN);
-	while (i < nb_cmds && !WIFSIGNALED(status))
+	while (i < nb_cmds)
 	{
-		wait(&status);
+		pid = wait(&status);
 		if (WIFSIGNALED(status))
 		{
 			sig = WTERMSIG(status);
-			ft_putstr_fd((char *)ft_strsignal(sig), STDERR_FILENO);
-			if (WCOREDUMP(status))
-				ft_putstr_fd(" (core dumped)", STDERR_FILENO);
-			ft_putchar_fd('\n', STDERR_FILENO);
+			if (sig == SIGINT)
+				sigint_occurred = true;
+			if (pid == last_pid)
+				cmd_list->exit_status = 128 + sig;
+			if (sig == SIGQUIT && pid == last_pid)
+			{
+				ft_putstr_fd("Quit", STDERR_FILENO);
+				if (WCOREDUMP(status))
+					ft_putstr_fd(" (core dumped)", STDERR_FILENO);
+				ft_putchar_fd('\n', STDERR_FILENO);
+			}
 		}
+		else if (WIFEXITED(status) && pid == last_pid)
+			cmd_list->exit_status = WEXITSTATUS(status);
 		i++;
 	}
-	cmd_list->exit_status = 128 + WTERMSIG(status);
+	if (sigint_occurred)
+		ft_putchar_fd('\n', STDERR_FILENO);
 	setup_signals();
 }
+

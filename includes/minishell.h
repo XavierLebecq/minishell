@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/17 21:08:58 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/19 23:04:59 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -145,9 +145,9 @@ char		*find_executable(t_env *env_list, const char *cmd_name);
 void		close_all_pipes(int **pipes, int nb_pipes);
 int			close_all_pipes_and_free(int **pipes, int nb_pipes);
 int			init_pipes_and_fork(t_command *cmd_list, int **pipes,
-				int nb_pipes, t_shell *shell, char *input);
+				int nb_pipes, t_shell *shell, char *input, pid_t *last_pid);
 void		free_pipes_array(int **pipes, int nb_pipes);
-void		wait_all_children(int nb_cmds, t_command *cmds, t_shell *shell);
+void		wait_all_children(int nb_cmds, t_command *cmds, t_shell *shell, pid_t last_pid);
 int			get_command_count(t_command *cmd_list);
 void		ft_colon(t_command *cmd, t_shell *shell);
 void		ft_exclamation(t_command *cmd, t_shell *shell);

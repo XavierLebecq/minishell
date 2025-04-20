@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:07 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/17 17:37:56 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/20 02:48:52 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,16 @@ static char	*get_target_path(t_command *cmd, t_shell *shell)
 	char	*val;
 
 	if (!cmd->args[1])
+	{
+		val = get_env_value(shell->env_list, "HOME");
+		if (!val || !*val)
+		{
+			ft_putstr_fd("minishell: cd: HOME not set\n", STDERR_FILENO);
+			return (NULL);
+		}
+		return (val);
+	}
+	if (cmd->args[1][0] == '\0')
 	{
 		val = get_env_value(shell->env_list, "HOME");
 		if (!val || !*val)
@@ -64,17 +74,26 @@ static int	change_directory_and_display(t_command *cmd, const char *path)
 
 static void	update_env_var(t_env **env_list, const char *key, const char *value)
 {
+	t_env	*node;
 	if (!value)
 		return ;
 	remove_env_var(env_list, key);
+	
+	node = env_list_new_node(key, value);
+	if (!node)
+		return;
+	node->exported = 1;
 	env_list_add_back(env_list, env_list_new_node(key, value));
 }
 
-static void	update_pwd_and_oldpwd(t_shell *shell, char *oldpwd)
+static void	update_pwd_and_oldpwd(t_shell *shell, char *oldpwd, const char *path)
 {
 	char	*newpwd;
 
-	newpwd = getcwd(NULL, 0);
+	if (path && path[0] == '/')
+		newpwd = ft_strdup(path);
+	else
+		newpwd = getcwd(NULL, 0);
 	if (!newpwd)
 	{
 		perror("getcwd");
@@ -117,6 +136,6 @@ void	ft_cd(t_command *cmd, t_shell *shell)
 		cmd->exit_status = 1;
 		return ;
 	}
-	update_pwd_and_oldpwd(shell, oldpwd);
+	update_pwd_and_oldpwd(shell, oldpwd, path);
 	cmd->exit_status = 0;
 }

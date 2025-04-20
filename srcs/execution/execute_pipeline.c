@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 12:10:18 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/17 15:23:23 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/19 23:05:25 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,10 @@ static int	handle_single_command(t_command *cmd_list, t_shell *shell,
 static int	handle_multi_command(t_command *cmd_list, t_shell *shell,
 	int nb_cmds, char *input)
 {
-	int	nb_pipes;
-	int	**pipes;
-	int	ret;
+	int		nb_pipes;
+	int		**pipes;
+	int		ret;
+	pid_t	last_pid = 1;
 
 	nb_pipes = nb_cmds - 1;
 	ret = init_pipes(nb_pipes, &pipes);
@@ -33,7 +34,7 @@ static int	handle_multi_command(t_command *cmd_list, t_shell *shell,
 		free_pipes_array(pipes, nb_pipes);
 		return (-1);
 	}
-	ret = init_pipes_and_fork(cmd_list, pipes, nb_pipes, shell, input);
+	ret = init_pipes_and_fork(cmd_list, pipes, nb_pipes, shell, input, &last_pid);
 	if (ret == -1)
 	{
 		close_all_pipes(pipes, nb_pipes);
@@ -41,7 +42,7 @@ static int	handle_multi_command(t_command *cmd_list, t_shell *shell,
 		return (-1);
 	}
 	close_all_pipes(pipes, nb_pipes);
-	wait_all_children(nb_cmds, cmd_list, shell);
+	wait_all_children(nb_cmds, cmd_list, shell, last_pid);
 	free_pipes_array(pipes, nb_pipes);
 	return (0);
 }

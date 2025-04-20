@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/17 20:50:51 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/20 02:55:18 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	execute_command(t_command *cmd, t_shell *shell, char *input)
 	int		status;
 	int		sig;
 
-	if (cmd->cmd_name && !ft_strcmp(cmd->cmd_name, "exit") && cmd->pipe == 0)
+	if (cmd->cmd_name && !ft_strcmp(cmd->cmd_name, "exit") && cmd->next == NULL)
 	{
 		ft_exit(cmd, shell);
 		return (cmd->exit_status);
@@ -90,7 +90,15 @@ int	execute_command(t_command *cmd, t_shell *shell, char *input)
 	{
 		sig = WTERMSIG(status);
 		cmd->exit_status = 128 + sig;
-		ft_putchar_fd('\n', STDERR_FILENO);
+		if (sig == SIGQUIT)
+		{
+			ft_putstr_fd("Quit", STDERR_FILENO);
+			if (WCOREDUMP(status))
+				ft_putstr_fd(" (core dumped)", STDERR_FILENO);
+			ft_putchar_fd('\n', STDERR_FILENO);
+		}
+		else
+			ft_putchar_fd('\n', STDERR_FILENO);
 	}
 	setup_signals();
 	return (cmd->exit_status);

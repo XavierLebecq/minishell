@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 15:25:48 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/17 21:14:55 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/20 01:49:27 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -230,6 +230,7 @@ void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i,
 				{
 					while (expanded[k])
 						buffer[(*buf_i)++] = expanded[k++];
+					k = 0;
 					free(expanded);
 				}
 				(*i) += delta;

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 10:38:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/17 15:17:01 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/20 02:30:34 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,19 @@ void	execute_child_process(t_command *cmd, t_env *env_list, char *input)
 		handle_command_not_found(cmd, &env_list, input);
 	full_path = find_executable(env_list, cmd->cmd_name);
 	if (!full_path)
-		handle_command_not_found(cmd, &env_list, input);
+	{
+		char *path_env = get_env_value(env_list, "PATH");
+		ft_putstr_fd("minishell: ", STDERR_FILENO);
+		ft_putstr_fd(cmd->cmd_name, STDERR_FILENO);
+		if ((!path_env || !*path_env) || ft_strchr(cmd->cmd_name, '/'))
+			ft_putstr_fd(": No such file or directory\n", STDERR_FILENO);
+		else
+			ft_putstr_fd(": command not found\n", STDERR_FILENO);
+		free_env_list(&env_list);
+		free(input);
+		free_command_list(cmd);
+		exit(127);
+	}
 	env_array = convert_env_list_to_array(env_list);
 	if (check_if_directory(full_path, env_array))
 	{
