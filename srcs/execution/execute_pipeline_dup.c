@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 06:43:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/01 19:18:44 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/19 23:23:09 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,8 @@ int	redirects_and_heredoc(t_command *cmd)
 	return (0);
 }
 
-void	child_procedure(t_command *cmd, t_shell *shell, t_command *cmd_list)
+void	child_procedure(t_command *cmd, t_shell *shell, t_command *cmd_list,
+			char *input)
 {
 	int	status;
 
@@ -48,8 +49,8 @@ void	child_procedure(t_command *cmd, t_shell *shell, t_command *cmd_list)
 	if (redirects_and_heredoc(cmd) < 0)
 		exit(1);
 	close_all_fd();
-	if (!try_execute_builtin_with_pipeline(cmd, shell))
-		execute_child_process(cmd, shell->env_list);
+	if (!try_execute_builtin(cmd, shell))
+		execute_child_process(cmd, shell->env_list, input);
 	if (shell->last_input)
 	{
 		free(shell->last_input);
@@ -61,7 +62,7 @@ void	child_procedure(t_command *cmd, t_shell *shell, t_command *cmd_list)
 }
 
 int	init_pipes_and_fork(t_command *cmd_list, int **pipes, int nb_pipes,
-	t_shell *shell)
+	t_shell *shell, char *input, pid_t *last_pid)
 {
 	t_command	*current;
 	pid_t		pid;
@@ -69,6 +70,8 @@ int	init_pipes_and_fork(t_command *cmd_list, int **pipes, int nb_pipes,
 
 	current = cmd_list;
 	i = 0;
+	signal(SIGINT, SIG_IGN);
+	signal(SIGQUIT, SIG_IGN);
 	while (current)
 	{
 		pid = fork();
@@ -78,10 +81,13 @@ int	init_pipes_and_fork(t_command *cmd_list, int **pipes, int nb_pipes,
 			return (close_all_pipes_and_free(pipes, nb_pipes));
 		}
 		if (pid == 0)
-		{
+		{	
+			signal(SIGINT, SIG_DFL);
+			signal(SIGQUIT, SIG_DFL);
 			handle_dup_pipes(pipes, nb_pipes, i);
-			child_procedure(current, shell, cmd_list);
+			child_procedure(current, shell, cmd_list, input);
 		}
+		*last_pid = pid;
 		current = current->next;
 		i++;
 	}

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/02 13:11:14 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/20 02:55:18 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,24 +36,25 @@ static void	cleanup_child_and_exit(int exit_code)
 	exit(exit_code);
 }
 
-int	execute_command(t_command *cmd, t_shell *shell)
+int	execute_command(t_command *cmd, t_shell *shell, char *input)
 {
 	pid_t	pid;
 	int		status;
+	int		sig;
 
-	if (cmd->cmd_name && !ft_strcmp(cmd->cmd_name, "exit") && cmd->pipe == 0)
+	if (cmd->cmd_name && !ft_strcmp(cmd->cmd_name, "exit") && cmd->next == NULL)
 	{
 		ft_exit(cmd, shell);
 		return (cmd->exit_status);
 	}
 	if (cmd->cmd_name
-		&& is_builtin(cmd->cmd_name)         // Ne l'exécute pas encore
+		&& is_builtin(cmd->cmd_name)
 		&& cmd->pipe == 0
 		&& !cmd->input_file
 		&& !cmd->output_file
 		&& !cmd->heredoc_delim)
 	{
-		try_execute_builtin(cmd, shell);     // Exécute ici, dans le parent
+		try_execute_builtin(cmd, shell);
 		return (cmd->exit_status);
 	}
 	pid = fork();
@@ -73,14 +74,32 @@ int	execute_command(t_command *cmd, t_shell *shell)
 				cmd->append_mode) < 0)
 			cleanup_child_and_exit(1);
 		close_all_fd();
-		if (!try_execute_builtin_with_pipeline(cmd, shell))
-			execute_child_process(cmd, shell->env_list);
+		if (!try_execute_builtin(cmd, shell))
+			execute_child_process(cmd, shell->env_list, input);
 		free_env_list(&shell->env_list);
 		status = cmd->exit_status;
 		free_command_list(cmd);
 		exit(status);
 	}
+	signal(SIGINT, SIG_IGN);
+	signal(SIGQUIT, SIG_IGN);
 	waitpid(pid, &status, 0);
-	cmd->exit_status = WEXITSTATUS(status);
+	if (WIFEXITED(status))
+		cmd->exit_status = WEXITSTATUS(status);
+	else if (WIFSIGNALED(status))
+	{
+		sig = WTERMSIG(status);
+		cmd->exit_status = 128 + sig;
+		if (sig == SIGQUIT)
+		{
+			ft_putstr_fd("Quit", STDERR_FILENO);
+			if (WCOREDUMP(status))
+				ft_putstr_fd(" (core dumped)", STDERR_FILENO);
+			ft_putchar_fd('\n', STDERR_FILENO);
+		}
+		else
+			ft_putchar_fd('\n', STDERR_FILENO);
+	}
+	setup_signals();
 	return (cmd->exit_status);
 }

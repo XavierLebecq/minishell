@@ -6,13 +6,15 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/02 08:09:01 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/19 22:14:41 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	lexer(const char *input, int *i, t_token **tokens)
+volatile sig_atomic_t	g_signal = 0;
+
+void	lexer(const char *input, int *i, t_token **tokens, t_shell *shell)
 {
 	int		handled;
 	char	*word;
@@ -26,7 +28,7 @@ void	lexer(const char *input, int *i, t_token **tokens)
 	handled = handle_input(input, i, tokens);
 	if (handled == 0)
 	{
-		word = read_word(input, i);
+		word = read_word(input, i, shell, tokens);
 		if (word)
 		{
 			lexer_add(tokens, word, TOK_WORD);
@@ -35,7 +37,7 @@ void	lexer(const char *input, int *i, t_token **tokens)
 	}
 }
 
-void	simulate_command(const char *input, t_shell *shell)
+void	process_input(char *input, t_shell *shell)
 {
 	t_token		*tokens;
 	t_command	*cmds;
@@ -49,17 +51,17 @@ void	simulate_command(const char *input, t_shell *shell)
 			i++;
 		if (!input[i])
 			break ;
-		lexer(input, &i, &tokens);
+		lexer(input, &i, &tokens, shell);
 	}
 	if (!tokens)
 		return ;
-	print_tokens(tokens);
 	cmds = parser(tokens, shell);
+	print_tokens(tokens);
 	free_token_list(&tokens);
 	if (!cmds)
 		return ;
 	print_command_list(cmds);
-	apply_pipeline_and_status(cmds, shell);
+	execute(cmds, shell, input);
 }
 
 int	handle_prompt_iteration(const char *user, t_shell *shell)
@@ -77,10 +79,15 @@ int	handle_prompt_iteration(const char *user, t_shell *shell)
 		ft_putstr_fd("exit\n", STDOUT_FILENO);
 		return (0);
 	}
+	if (g_signal == 130)
+	{
+		shell->exit_status = 130;
+		g_signal = 0;
+	}
 	add_history(input);
 	input = read_multiline_if_needed(input);
 	shell->last_input = input;
-	simulate_command(input, shell);
+	process_input(input, shell);
 	free(input);
 	shell->last_input = NULL;
 	return (1);

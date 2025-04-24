@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 16:19:21 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 09:32:49 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/02 17:32:21 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ char	*get_key(char *env_str)
 	char	*key;
 	char	*equal_sign;
 
-	equal_sign = strchr(env_str, '=');
+	equal_sign = ft_strchr(env_str, '=');
 	if (!equal_sign)
 		return (NULL);
 	len = equal_sign - env_str;

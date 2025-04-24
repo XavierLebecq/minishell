@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 16:50:23 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 23:16:18 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/17 17:38:25 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,12 +32,20 @@ int	is_valid_number(const char *str)
 
 int	is_out_of_range(const char *str)
 {
-	int	len;
+	int		len;
+	bool	is_negative;
 
+	is_negative = false;
 	len = ft_strlen(str);
 	if (str[0] == '+' || str[0] == '-')
 		len--;
+	if (str[0] == '-')
+		is_negative = true;
 	if (len > 19)
+		return (1);
+	if (is_negative == false && ft_strcmp("9223372036854775807", str) < 0)
+		return (1);
+	if (is_negative == true && ft_strcmp("-9223372036854775808", str) < 0)
 		return (1);
 	return (0);
 }

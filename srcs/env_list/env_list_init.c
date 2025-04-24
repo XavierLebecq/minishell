@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 11:11:38 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/19 04:34:44 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/17 17:57:04 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ static t_env	*env_list_create_node_from_str(char *env_str)
 	new_node = env_list_new_node(key, value);
 	if (new_node)
 		new_node->exported = 1;
+	new_node->aff_env = true;
 	return (free(key), free(value), new_node);
 }
 
@@ -83,16 +84,25 @@ t_env	*env_list_new_node(const char *key, const char *value)
 		return (NULL);
 	new_node->key = ft_strdup(key);
 	if (!new_node->key)
-		return (free(new_node), NULL);
-	new_node->value = ft_strdup(value);
-	if (!new_node->value)
 	{
-		free(new_node->key);
 		free(new_node);
 		return (NULL);
 	}
+	if (value != NULL)
+	{
+		new_node->value = ft_strdup(value);
+		if (!new_node->value)
+		{
+			free(new_node->key);
+			free(new_node);
+			return (NULL);
+		}
+	}
+	else
+		new_node->value = NULL;
 	new_node->exported = 0;
 	new_node->next = NULL;
+	new_node->aff_env = true;
 	return (new_node);
 }
 

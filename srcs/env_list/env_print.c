@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/22 10:58:44 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/01/23 19:53:01 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/10 06:50:23 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ void	print_declare_x(const char *key, const char *value)
 	ft_putstr_fd("\n", STDOUT_FILENO);
 }
 
-void	ft_print_env_entry(const char *env)
+static void	ft_print_env_entry(const char *env)
 {
 	char	*key;
 	char	*value;

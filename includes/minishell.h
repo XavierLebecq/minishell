@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/01 17:52:51 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/19 23:04:59 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,12 @@
 # include <fcntl.h>
 # include <sys/wait.h>
 # include <sys/stat.h>
+# include <stdbool.h>
 # include <limits.h>
 # include "libft.h"
+
+
+extern volatile sig_atomic_t	g_signal;
 
 typedef struct s_env
 {
@@ -31,6 +35,7 @@ typedef struct s_env
 	char			*value;
 	int				exported;
 	struct s_env	*next;
+	bool			aff_env;
 }	t_env;
 
 typedef struct s_command
@@ -46,13 +51,6 @@ typedef struct s_command
 	struct s_command	*next;
 	unsigned char		exit_status;
 }	t_command;
-
-typedef struct s_shell
-{
-	t_env	*env_list;
-	int		exit_status;
-	char	*last_input;
-}	t_shell;
 
 typedef enum e_tok_type
 {
@@ -73,6 +71,13 @@ typedef struct s_token
 	struct s_token	*next;
 }	t_token;
 
+typedef struct s_shell
+{
+	t_env	*env_list;
+	int		exit_status;
+	char	*last_input;
+}	t_shell;
+
 typedef struct s_builtin
 {
 	char	*name;
@@ -84,6 +89,7 @@ typedef struct s_expando
 	char	*result;
 	int		i;
 	int		j;
+	size_t	capacity;
 }	t_expando;
 
 void		handle_sigint(int sig);
@@ -94,10 +100,8 @@ int			handle_input(const char *input, int *i, t_token **tokens);
 void		handle_unexpected_symbols(const char *input, int *i,
 				t_token **tokens);
 int			handle_prompt_iteration(const char *user, t_shell *shell);
-void		lexer(const char *input, int *i, t_token **tokens);
+void		lexer(const char *input, int *i, t_token **tokens, t_shell *shell);
 t_command	*parser(t_token *tokens, t_shell *s);
-void		handle_unexpected_symbols(const char *input, int *i,
-				t_token **tokens);
 int			ft_strcmp(const char *s1, const char *s2);
 t_env		*env_list_init(char **envp);
 void		free_env_list(t_env **env);
@@ -107,7 +111,7 @@ char		*ft_strncpy(char *dest, const char *src, size_t n);
 void		free_partial_env_array(char **env_array, int count);
 t_command	*init_command(void);
 void		free_token_list(t_token **lst);
-int			execute_pipeline(t_command *cmd_list, t_shell *shell);
+int			execute_pipeline(t_command *cmd_list, t_shell *shell, char *input);
 void		free_command_list(t_command *lst);
 void		lexer_add(t_token **list, const char *str, t_tok_type type);
 long long	ft_atoll(const char *str);
@@ -130,20 +134,20 @@ void		ft_unset(t_command *cmd, t_shell *shell);
 void		ft_env(t_command *cmd, t_shell *shell);
 void		ft_cd(t_command *cmd, t_shell *shell);
 void		ft_export(t_command *cmd, t_shell *shell);
-void		simulate_command(const char *input, t_shell *shell);
+void		process_input(char *input, t_shell *shell);
 char		*read_multiline_if_needed(char *inital_input);
 int			handle_input_file(const char *input_file);
 int			handle_output_file(const char *output_file, int append_mode);
 int			try_execute_builtin(t_command *cmd, t_shell *shell);
 int			handle_heredoc(const char *delim);
-void		execute_child_process(t_command *cmd, t_env *env_list);
+void		execute_child_process(t_command *cmd, t_env *env_list, char *input);
 char		*find_executable(t_env *env_list, const char *cmd_name);
 void		close_all_pipes(int **pipes, int nb_pipes);
 int			close_all_pipes_and_free(int **pipes, int nb_pipes);
 int			init_pipes_and_fork(t_command *cmd_list, int **pipes,
-				int nb_pipes, t_shell *shell);
+				int nb_pipes, t_shell *shell, char *input, pid_t *last_pid);
 void		free_pipes_array(int **pipes, int nb_pipes);
-void		wait_all_children(int nb_cmds);
+void		wait_all_children(int nb_cmds, t_command *cmds, t_shell *shell, pid_t last_pid);
 int			get_command_count(t_command *cmd_list);
 void		ft_colon(t_command *cmd, t_shell *shell);
 void		ft_exclamation(t_command *cmd, t_shell *shell);
@@ -154,40 +158,42 @@ int			parse_error_token(t_token *tmp, t_command *cmd_list,
 int			parse_pipe(t_command **cur, t_token **tmp, t_shell *shell);
 void		add_argument_or_cmd_name(t_command *cmd, const char *value,
 				t_shell *shell);
-void		apply_pipeline_and_status(t_command *cmds, t_shell *shell);
-void		expand_all_commands(t_command *cmds, t_shell *shell);
+void		execute(t_command *cmds, t_shell *shell,
+				char *input);
 char		*expand_dollars_in_string(t_shell *shell, const char *input);
 char		*expand_tilde(t_shell *shell, const char *arg);
 char		*expand_question(t_shell *shell);
 char		*expand_one_dollar_var(t_shell *shell, const char *start);
 char		*get_var_key(const char *str_after_dollar);
-int			parse_pipe(t_command **cur, t_token **tmp, t_shell *shell);
 void		handle_multi_pipes(const char *line, int *i, t_token **tokens);
 void		handle_multi_redirections(const char *input, int *i,
 				t_token **tokens);
-char		*read_word(const char *line, int *i);
-void		read_quoted_part(const char *line, int *i, char *buffer,
-				int *buf_i);
-int			init_pipes(int nb_pipes, int ***pipes);
+char		*read_word(const char *line, int *i, t_shell *shell,
+				t_token **tokens);
 int			is_valid_number(const char *str);
 int			is_out_of_range(const char *str);
-int			try_execute_builtin_with_pipeline(t_command *cmd, t_shell *shell);
 int			close_all_fd(void);
 t_builtin	*get_builtins(void);
-void		handle_child_redirects(t_command *cmd);
 int			is_empty_command(t_command *c);
-int			init_pipes_and_fork(t_command *cmd_list, int **pipes, int nb_pipes,
-				t_shell *shell);
 int			init_pipes(int nb_pipes, int ***pipes);
-void		close_all_pipes(int **pipes, int nb_pipes);
-void		free_pipes_array(int **pipes, int nb_pipes);
-void		wait_all_children(int nb_cmds);
-int			get_command_count(t_command *cmd_list);
-int			execute_command(t_command *cmd, t_shell *shell);
-
-void		free_token_list(t_token **lst);
-
+int			execute_command(t_command *cmd, t_shell *shell, char *input);
 void		print_command_list(t_command *cmds);
 void		print_tokens(t_token *head);
+void		read_dquoted_part(const char *line, int *i, char *buffer,
+				int *buf_i, t_shell *shell);
+int			export_no_equal(const char *arg, t_shell *shell);
+
+# define CLR_RESET "\033[0m"
+
+# define CLR_BLACK "\033[0;30m"
+# define CLR_RED "\033[0;31m"
+# define CLR_GREEN "\033[0;32m"
+# define CLR_YELLOW "\033[0;33m"
+# define CLR_BLUE "\033[0;34m"
+# define CLR_MAGENTA "\033[0;35m"
+# define CLR_CYAN "\033[0;36m"
+# define CLR_WHITE "\033[0;37m"
+# define CLR_GOLD "\033[38;5;220m"
+# define CLR_GREY "\033[38;5;240m"
 
 #endif

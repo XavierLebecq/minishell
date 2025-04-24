@@ -6,13 +6,14 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/04/02 10:47:04 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/04/24 21:01:10 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/04/11 15:36:27 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = minishell
 CC = clang
-CFLAGS = -Wall -Wextra -Werror -MMD
+CFLAGS = -Wall -Wextra -Werror -MMD -Wunused-function -g
 RM = rm -f
 
 HEADER_DIR = ./includes/
@@ -52,7 +53,6 @@ SRC_LEXER = \
 	lexer/lexer_scanner.c \
 	lexer/lexer_scanner_extra.c \
 	lexer/lexer_utils.c \
-	lexer/expansions_args.c \
 	lexer/expansions_helpers.c \
 	lexer/expansions_dollars.c \
 	lexer/expansions_dollars2.c \
@@ -76,8 +76,7 @@ SRC_BUILTINS = \
 	builtins/export.c \
 	builtins/export_utils.c \
 	builtins/builtins.c \
-	builtins/builtins_exec.c \
-	builtins/builtins_exec_utils.c
+	builtins/builtins_exec.c
 
 SRC_EXEC = \
 	execution/execute_command.c \
@@ -87,7 +86,6 @@ SRC_EXEC = \
 	execution/utils_pipeline.c \
 	execution/utils_execution_pipeline.c \
 	execution/find_executable.c \
-	execution/exec_single_no_pipe.c \
 	execution/multiline_input.c \
 	execution/execute_pipeline_dup.c
 
@@ -147,6 +145,16 @@ asan: $(LIBFT) $(NAME)
 
 norm:
 	norminette $(SRCS_DIR) $(HEADER_DIR) $(LIBFT_DIR)
+
+clangd:
+	@echo -en			\
+	"CompileFlags:\n"	\
+	"  Add:\n"			\
+	"    - \"-Wall -Wextra -Werror\"\n"	\
+	"    - \"-I"$(shell pwd)"/includes\"\n"	\
+	"    - \"-I"$(shell pwd)"/libft\"\n"	\
+	"    - \"-xc\"\n"	\
+	> .clangd
 
 -include $(OBJS:.o=.d)
 

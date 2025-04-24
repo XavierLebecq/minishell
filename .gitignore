@@ -1,0 +1,7 @@
+*.o
+*.d
+*.a
+.clangd
+.objs/
+.direnv/
+minishell

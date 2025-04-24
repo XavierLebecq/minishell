@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 19:12:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/31 17:41:29 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/17 15:24:27 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,27 +55,6 @@ static void	unexpected_ampersand_semicolon(const char *line, int *i,
 	}
 	buffer[buf_i] = '\0';
 	lexer_add(tokens, buffer, TOK_ERROR);
-}
-
-int	handle_input(const char *input, int *i, t_token **tokens)
-{
-	if (input[*i] == '&' || input[*i] == ';'
-		|| input[*i] == '(' || input[*i] == ')')
-	{
-		handle_unexpected_symbols(input, i, tokens);
-		return (1);
-	}
-	if (input[*i] == '|')
-	{
-		handle_multi_pipes(input, i, tokens);
-		return (1);
-	}
-	if (input[*i] == '<' || input[*i] == '>')
-	{
-		handle_multi_redirections(input, i, tokens);
-		return (1);
-	}
-	return (0);
 }
 
 void	handle_unexpected_symbols(const char *input, int *i, t_token **tokens)

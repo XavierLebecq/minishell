@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 02:20:43 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/25 21:54:56 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/19 22:12:16 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,10 +55,8 @@ static char	*append_multiline_input_loop(char *full_input)
 
 	prompt = NULL;
 	line = NULL;
-	if (ft_strrchr(full_input, '\"') && !quotes_are_closed(full_input))
-		prompt = ft_strdup("dquote> ");
-	else
-		prompt = ft_strdup("quote> ");
+	if (!quotes_are_closed(full_input))
+		prompt = ft_strdup("> ");
 	line = readline(prompt);
 	free(prompt);
 	return (line);
