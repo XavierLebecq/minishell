@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 11:04:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/24 16:39:11 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/28 01:19:21 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,12 +95,11 @@ int	handle_output_file(const char *output_file, int append_mode)
 
 	if (!output_file)
 		return (0);
-	flags = O_WRONLY;
-	flags = flags | O_CREAT;
+	flags = O_WRONLY | O_CREAT;
 	if (append_mode)
-		flags = flags | O_APPEND;
+		flags |= O_APPEND;
 	else
-		flags = flags | O_TRUNC;
+		flags |= O_TRUNC;
 	output_fd = open(output_file, flags, 0644);
 	if (output_fd < 0)
 	{

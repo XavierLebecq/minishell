@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 22:32:12 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/01 18:12:38 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/28 01:12:11 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,40 @@ int	parse_redir_error(const char *token_value)
 	return (0);
 }
 
+static int	create_file_if_needed(const char *filename, int append)
+{
+	int	fd;
+	int	flags;
+
+	flags = O_WRONLY | O_CREAT;
+	if (append)
+		flags |= O_APPEND;
+	else
+		flags |= O_TRUNC;
+	fd = open(filename, flags, 0644);
+	if (fd < 0)
+	{
+		ft_putstr_fd("minishell: ", STDERR_FILENO);
+		perror(filename);
+		return (-1);
+	}
+	close(fd);
+	return (0);
+}
+
 static int	parse_redir_assign(t_command *cmd, t_token *tmp, t_token *next)
 {
 	if (tmp->type == TOK_REDIR_OUT)
+	{
+		if (create_file_if_needed(next->value, 0) == -1)
+			return (0);
 		cmd->output_file = ft_strdup(next->value);
+		cmd->append_mode = 0;
+	}
 	else if (tmp->type == TOK_APPEND)
 	{
+		if (create_file_if_needed(next->value, 0) == -1)
+			return (0);
 		cmd->output_file = ft_strdup(next->value);
 		cmd->append_mode = 1;
 	}
