@@ -41,7 +41,10 @@ int	execute_command(t_command *cmd, t_shell *shell, char *input)
 	pid_t	pid;
 	int		status;
 	int		sig;
+	t_redir redir;
 
+	redir.stdin = -1;
+	redir.stdout = -1;
 	if (cmd->cmd_name && !ft_strcmp(cmd->cmd_name, "exit") && cmd->next == NULL)
 	{
 		ft_exit(cmd, shell);
@@ -66,13 +69,18 @@ int	execute_command(t_command *cmd, t_shell *shell, char *input)
 	}
 	if (pid == 0)
 	{
-		if (cmd->heredoc_delim && handle_heredoc(cmd->heredoc_delim) < 0)
+		if (cmd->heredoc_delim && handle_heredoc(cmd->heredoc_delim, &redir) < 0)
 			cleanup_child_and_exit(1);
-		if (cmd->input_file && handle_input_file(cmd->input_file) < 0)
+		if (cmd->input_file && handle_input_file(cmd->input_file, &redir) < 0)
 			cleanup_child_and_exit(1);
 		if (cmd->output_file && handle_output_file(cmd->output_file,
-				cmd->append_mode) < 0)
-			cleanup_child_and_exit(1);
+				cmd->append_mode, &redir) < 0)
+			cleanup_child_and_exit(1);			
+		if (redir.stdin != -1)
+			dup2(redir.stdin, STDIN_FILENO);
+		if (redir.stdout != -1)
+			dup2(redir.stdout, STDOUT_FILENO);
+		
 		close_all_fd();
 		if (!try_execute_builtin(cmd, shell))
 			execute_child_process(cmd, shell->env_list, input);

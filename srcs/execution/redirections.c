@@ -44,7 +44,7 @@ static void	read_heredoc_input(int *fds, const char *delim)
 	}
 }
 
-int	handle_heredoc(const char *delim)
+int	handle_heredoc(const char *delim, t_redir* fd)
 {
 	int	fds[2];
 	int	ret;
@@ -56,17 +56,13 @@ int	handle_heredoc(const char *delim)
 		return (-1);
 	read_heredoc_input(fds, delim);
 	close(fds[1]);
-	if (dup2(fds[0], STDIN_FILENO) < 0)
-	{
-		close(fds[0]);
-		perror("dup2 heredoc");
-		return (-1);
-	}
-	close(fds[0]);
+	if (fd->stdin != -1)
+		close(fd->stdin);
+	fd->stdin = fds[0];
 	return (0);
 }
 
-int	handle_input_file(const char *input_file)
+int	handle_input_file(const char *input_file, t_redir* fd)
 {
 	int	input_fd;
 
@@ -78,17 +74,13 @@ int	handle_input_file(const char *input_file)
 		perror("open input_file");
 		return (-1);
 	}
-	if (dup2(input_fd, STDIN_FILENO) < 0)
-	{
-		perror("dup2 input_file");
-		close(input_fd);
-		return (-1);
-	}
-	close(input_fd);
+	if (fd->stdin != -1)
+		close(fd->stdin);
+	fd->stdin = input_fd;
 	return (0);
 }
 
-int	handle_output_file(const char *output_file, int append_mode)
+int	handle_output_file(const char *output_file, int append_mode, t_redir* fd)
 {
 	int	output_fd;
 	int	flags;
@@ -106,12 +98,8 @@ int	handle_output_file(const char *output_file, int append_mode)
 		perror("open output_file");
 		return (-1);
 	}
-	if (dup2(output_fd, STDOUT_FILENO) < 0)
-	{
-		perror("dup2 output_file");
-		close(output_fd);
-		return (-1);
-	}
-	close(output_fd);
+	if (fd->stdout != -1)
+		close(fd->stdout);
+	fd->stdout = output_fd;
 	return (0);
 }

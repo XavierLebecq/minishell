@@ -64,16 +64,19 @@ void	execute_child_process(t_command *cmd, t_env *env_list, char *input)
 	char		**env_array;
 	char		*full_path;
 	struct stat	st;
+	t_redir		redir;
 
+	redir.stdin = -1;
+	redir.stdout = -1;
 	if (!cmd->cmd_name)
 	{
 		if (cmd->input_file || cmd->output_file || cmd->heredoc_delim)
 		{
-			if (cmd->heredoc_delim && handle_heredoc(cmd->heredoc_delim) < 0)
+			if (cmd->heredoc_delim && handle_heredoc(cmd->heredoc_delim, &redir) < 0)
 				exit(1);
-			if (cmd->input_file && handle_input_file(cmd->input_file) < 0)
+			if (cmd->input_file && handle_input_file(cmd->input_file, &redir) < 0)
 				exit(1);
-			if (cmd->output_file && handle_output_file(cmd->output_file, cmd->append_mode) < 0)
+			if (cmd->output_file && handle_output_file(cmd->output_file, cmd->append_mode, &redir) < 0)
 				exit(1);
 		}
 		exit(0);

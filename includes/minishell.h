@@ -92,6 +92,11 @@ typedef struct s_expando
 	size_t	capacity;
 }	t_expando;
 
+typedef struct s_redir {
+	int stdin;
+	int stdout;
+} t_redir;
+
 void		handle_sigint(int sig);
 void		handle_sigquit(int sig);
 void		setup_signals(void);
@@ -136,10 +141,10 @@ void		ft_cd(t_command *cmd, t_shell *shell);
 void		ft_export(t_command *cmd, t_shell *shell);
 void		process_input(char *input, t_shell *shell);
 char		*read_multiline_if_needed(char *inital_input);
-int			handle_input_file(const char *input_file);
-int			handle_output_file(const char *output_file, int append_mode);
+int			handle_input_file(const char *input_file, t_redir *fd);
+int			handle_output_file(const char *output_file, int append_mode, t_redir *fd);
 int			try_execute_builtin(t_command *cmd, t_shell *shell);
-int			handle_heredoc(const char *delim);
+int			handle_heredoc(const char *delim, t_redir *fd);
 void		execute_child_process(t_command *cmd, t_env *env_list, char *input);
 char		*find_executable(t_env *env_list, const char *cmd_name);
 void		close_all_pipes(int **pipes, int nb_pipes);
