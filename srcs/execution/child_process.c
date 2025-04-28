@@ -65,21 +65,30 @@ void	execute_child_process(t_command *cmd, t_env *env_list, char *input)
 	char		*full_path;
 	struct stat	st;
 	t_redir		redir;
+	int exit_code;
 
 	redir.stdin = -1;
 	redir.stdout = -1;
 	if (!cmd->cmd_name)
 	{
+		exit_code = 0;
 		if (cmd->input_file || cmd->output_file || cmd->heredoc_delim)
 		{
 			if (cmd->heredoc_delim && handle_heredoc(cmd->heredoc_delim, &redir) < 0)
-				exit(1);
+				exit_code = 1;
 			if (cmd->input_file && handle_input_file(cmd->input_file, &redir) < 0)
-				exit(1);
+				exit_code = 1;
 			if (cmd->output_file && handle_output_file(cmd->output_file, cmd->append_mode, &redir) < 0)
-				exit(1);
+				exit_code = 1;
 		}
-		exit(0);
+		if (redir.stdin != -1)
+			close(redir.stdin);
+		if (redir.stdout != -1)
+			close(redir.stdout);
+		free_env_list(&env_list);
+		free(input);
+		free_command_list(cmd);
+		exit(exit_code);
 	}
 	if (cmd->cmd_name && ft_strcmp(cmd->cmd_name, "..") == 0)
 		handle_command_not_found(cmd, &env_list, input);
