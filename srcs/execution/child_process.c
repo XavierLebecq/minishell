@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 10:38:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/20 02:30:34 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/28 04:02:44 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,20 @@ void	execute_child_process(t_command *cmd, t_env *env_list, char *input)
 	char		*full_path;
 	struct stat	st;
 
-	if (ft_strcmp(cmd->cmd_name, "..") == 0)
+	if (!cmd->cmd_name)
+	{
+		if (cmd->input_file || cmd->output_file || cmd->heredoc_delim)
+		{
+			if (cmd->heredoc_delim && handle_heredoc(cmd->heredoc_delim) < 0)
+				exit(1);
+			if (cmd->input_file && handle_input_file(cmd->input_file) < 0)
+				exit(1);
+			if (cmd->output_file && handle_output_file(cmd->output_file, cmd->append_mode) < 0)
+				exit(1);
+		}
+		exit(0);
+	}
+	if (cmd->cmd_name && ft_strcmp(cmd->cmd_name, "..") == 0)
 		handle_command_not_found(cmd, &env_list, input);
 	full_path = find_executable(env_list, cmd->cmd_name);
 	if (!full_path)
@@ -73,7 +86,7 @@ void	execute_child_process(t_command *cmd, t_env *env_list, char *input)
 		char *path_env = get_env_value(env_list, "PATH");
 		ft_putstr_fd("minishell: ", STDERR_FILENO);
 		ft_putstr_fd(cmd->cmd_name, STDERR_FILENO);
-		if ((!path_env || !*path_env) || ft_strchr(cmd->cmd_name, '/'))
+		if ((!path_env || !*path_env) || (cmd->cmd_name && ft_strchr(cmd->cmd_name, '/')))
 			ft_putstr_fd(": No such file or directory\n", STDERR_FILENO);
 		else
 			ft_putstr_fd(": command not found\n", STDERR_FILENO);
