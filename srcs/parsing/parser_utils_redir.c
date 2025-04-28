@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 22:32:12 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/28 01:12:11 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/28 01:59:42 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ static int	parse_redir_assign(t_command *cmd, t_token *tmp, t_token *next)
 	}
 	else if (tmp->type == TOK_APPEND)
 	{
-		if (create_file_if_needed(next->value, 0) == -1)
+		if (create_file_if_needed(next->value, 1) == -1)
 			return (0);
 		cmd->output_file = ft_strdup(next->value);
 		cmd->append_mode = 1;
