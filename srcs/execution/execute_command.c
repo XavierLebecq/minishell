@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/20 02:55:18 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/29 03:51:18 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ int	execute_command(t_command *cmd, t_shell *shell, char *input)
 		cmd->exit_status = 128 + sig;
 		if (sig == SIGQUIT)
 		{
-			ft_putstr_fd("Quit", STDERR_FILENO);
+			ft_putstr_fd("^\\Quit", STDERR_FILENO);
 			if (WCOREDUMP(status))
 				ft_putstr_fd(" (core dumped)", STDERR_FILENO);
 			ft_putchar_fd('\n', STDERR_FILENO);

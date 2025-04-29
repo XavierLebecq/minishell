@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 15:25:48 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/29 01:34:25 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/29 02:36:47 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -259,6 +259,8 @@ char	*read_word(const char *line, int *i, t_shell *shell, t_token **tokens)
 	char	buffer[TOKEN_BUFFER_SIZE];
 	int		j;
 	int		empty_buffer;
+	char	*word;
+	char	*tmp;
 
 	j = 0;
 	empty_buffer = 0;
@@ -278,7 +280,18 @@ char	*read_word(const char *line, int *i, t_shell *shell, t_token **tokens)
 	}
 	buffer[j] = '\0';
 	if (empty_buffer || ft_strlen(buffer))
-		return (ft_strdup(buffer));
+	{
+		word = ft_strdup(buffer);
+		if (!word)
+			return (NULL);
+		if (word[0] == '~')
+		{
+			tmp = expand_tilde(shell, word);
+			free(word);
+			return (tmp);
+		}
+		return (word);
+	}
 	return (NULL);
 }
 

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 19:10:54 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/20 03:08:21 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/29 03:53:45 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ void	wait_all_children(int nb_cmds, t_command *cmd_list, t_shell *shell, pid_t l
 				cmd_list->exit_status = 128 + sig;
 			if (sig == SIGQUIT && pid == last_pid)
 			{
-				ft_putstr_fd("Quit", STDERR_FILENO);
+				ft_putstr_fd("^\\Quit", STDERR_FILENO);
 				if (WCOREDUMP(status))
 					ft_putstr_fd(" (core dumped)", STDERR_FILENO);
 				ft_putchar_fd('\n', STDERR_FILENO);
