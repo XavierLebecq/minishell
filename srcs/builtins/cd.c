@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:07 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/26 04:19:58 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/29 21:13:35 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,9 +95,12 @@ static void	update_env_var(t_env **env_list, const char *key, const char *value)
 	remove_env_var(env_list, key);
 	node = env_list_new_node(key, value);
 	if (!node)
+	{
+		printf("TEST\n");
 		return;
+	}
 	node->exported = 1;
-	env_list_add_back(env_list, env_list_new_node(key, value));
+	env_list_add_back(env_list, node);
 }
 
 static void	update_pwd_and_oldpwd(t_shell *shell, char *oldpwd, const char *path)
