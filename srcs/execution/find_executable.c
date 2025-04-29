@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 13:06:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/20 01:58:45 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/30 01:27:38 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,6 @@ static char	**get_paths_env(t_env *env_list)
 	path_env = get_env_value(env_list, "PATH");
 	if (!path_env)
 		return (NULL);
-		//return (ft_split("/usr/bin:/bin", ':'));
 	return (ft_split(path_env, ':'));
 }
 

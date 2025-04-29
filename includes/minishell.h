@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/19 23:04:59 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/30 01:16:11 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,6 @@
 # include <stdbool.h>
 # include <limits.h>
 # include "libft.h"
-
 
 extern volatile sig_atomic_t	g_signal;
 
@@ -92,10 +91,11 @@ typedef struct s_expando
 	size_t	capacity;
 }	t_expando;
 
-typedef struct s_redir {
-	int stdin;
-	int stdout;
-} t_redir;
+typedef struct s_redir
+{
+	int	stdin;
+	int	stdout;
+}	t_redir;
 
 void		handle_sigint(int sig);
 void		handle_sigquit(int sig);
@@ -142,7 +142,8 @@ void		ft_export(t_command *cmd, t_shell *shell);
 void		process_input(char *input, t_shell *shell);
 char		*read_multiline_if_needed(char *inital_input);
 int			handle_input_file(const char *input_file, t_redir *fd);
-int			handle_output_file(const char *output_file, int append_mode, t_redir *fd);
+int			handle_output_file(const char *output_file, int append_mode,
+				t_redir *fd);
 int			try_execute_builtin(t_command *cmd, t_shell *shell);
 int			handle_heredoc(const char *delim, t_redir *fd);
 void		execute_child_process(t_command *cmd, t_env *env_list, char *input);
@@ -152,7 +153,8 @@ int			close_all_pipes_and_free(int **pipes, int nb_pipes);
 int			init_pipes_and_fork(t_command *cmd_list, int **pipes,
 				int nb_pipes, t_shell *shell, char *input, pid_t *last_pid);
 void		free_pipes_array(int **pipes, int nb_pipes);
-void		wait_all_children(int nb_cmds, t_command *cmds, t_shell *shell, pid_t last_pid);
+void		wait_all_children(int nb_cmds, t_command *cmds, t_shell *shell,
+				pid_t last_pid);
 int			get_command_count(t_command *cmd_list);
 void		ft_colon(t_command *cmd, t_shell *shell);
 void		ft_exclamation(t_command *cmd, t_shell *shell);

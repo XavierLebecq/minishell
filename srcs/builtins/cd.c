@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:07 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/29 21:13:35 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/30 01:33:58 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static char	*combine_logical_path(const char *oldpwd, const char *path)
 	return (res);
 }
 
-static char *check_home(t_shell *shell)
+static char	*check_home(t_shell *shell)
 {
 	char	*val;
 
@@ -64,7 +64,7 @@ static char	*get_target_path(t_command *cmd, t_shell *shell)
 static int	change_directory_and_display(t_command *cmd, const char *path)
 {
 	char	*tmp;
-	
+
 	tmp = NULL;
 	if (chdir(path) != 0)
 	{
@@ -97,13 +97,14 @@ static void	update_env_var(t_env **env_list, const char *key, const char *value)
 	if (!node)
 	{
 		printf("TEST\n");
-		return;
+		return ;
 	}
 	node->exported = 1;
 	env_list_add_back(env_list, node);
 }
 
-static void	update_pwd_and_oldpwd(t_shell *shell, char *oldpwd, const char *path)
+static void	update_pwd_and_oldpwd(t_shell *shell, char *oldpwd,
+		const char *path)
 {
 	char	*newpwd;
 	char	*temp;
@@ -113,7 +114,9 @@ static void	update_pwd_and_oldpwd(t_shell *shell, char *oldpwd, const char *path
 	newpwd = getcwd(NULL, 0);
 	if (!newpwd)
 	{
-		ft_putstr_fd("cd: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory\n", STDERR_FILENO);
+		ft_putstr_fd("cd: error retrieving current directory: getcwd: cannot \
+			access parent directories: No such file or directory\n",
+			STDERR_FILENO);
 		temp = get_env_value(shell->env_list, "PWD");
 		if (!temp)
 			temp = "";

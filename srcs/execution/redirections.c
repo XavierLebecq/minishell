@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 11:04:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/28 01:19:21 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/30 01:23:57 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ static void	read_heredoc_input(int *fds, const char *delim)
 	}
 }
 
-int	handle_heredoc(const char *delim, t_redir* fd)
+int	handle_heredoc(const char *delim, t_redir *fd)
 {
 	int	fds[2];
 	int	ret;
@@ -62,7 +62,7 @@ int	handle_heredoc(const char *delim, t_redir* fd)
 	return (0);
 }
 
-int	handle_input_file(const char *input_file, t_redir* fd)
+int	handle_input_file(const char *input_file, t_redir *fd)
 {
 	int	input_fd;
 
@@ -80,7 +80,7 @@ int	handle_input_file(const char *input_file, t_redir* fd)
 	return (0);
 }
 
-int	handle_output_file(const char *output_file, int append_mode, t_redir* fd)
+int	handle_output_file(const char *output_file, int append_mode, t_redir *fd)
 {
 	int	output_fd;
 	int	flags;

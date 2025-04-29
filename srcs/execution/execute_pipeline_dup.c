@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 06:43:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/19 23:23:09 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/30 01:29:13 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	handle_dup_pipes(int **pipes, int nb_pipes, int i)
 	free_pipes_array(pipes, nb_pipes);
 }
 
-int	redirects_and_heredoc(t_command *cmd, t_redir* fd)
+int	redirects_and_heredoc(t_command *cmd, t_redir *fd)
 {
 	if (cmd->heredoc_delim && handle_heredoc(cmd->heredoc_delim, fd) < 0)
 		return (-1);
@@ -46,7 +46,6 @@ void	child_procedure(t_command *cmd, t_shell *shell, t_command *cmd_list,
 	int	status;
 
 	status = cmd->exit_status;
-
 	close_all_fd();
 	if (!try_execute_builtin(cmd, shell))
 		execute_child_process(cmd, shell->env_list, input);
@@ -73,7 +72,7 @@ int	init_pipes_and_fork(t_command *cmd_list, int **pipes, int nb_pipes,
 	signal(SIGINT, SIG_IGN);
 	signal(SIGQUIT, SIG_IGN);
 	while (current)
-	{	
+	{
 		redir.stdin = -1;
 		redir.stdout = -1;
 		if (redirects_and_heredoc(current, &redir) < 0)
@@ -83,8 +82,8 @@ int	init_pipes_and_fork(t_command *cmd_list, int **pipes, int nb_pipes,
 			if (redir.stdout != -1)
 				close(redir.stdout);
 			current = current->next;
-			continue;
-		};
+			continue ;
+		}
 		pid = fork();
 		if (pid < 0)
 		{
@@ -92,12 +91,11 @@ int	init_pipes_and_fork(t_command *cmd_list, int **pipes, int nb_pipes,
 			return (close_all_pipes_and_free(pipes, nb_pipes));
 		}
 		if (pid == 0)
-		{	
+		{
 			if (redir.stdin != -1)
 				dup2(redir.stdin, STDIN_FILENO);
 			if (redir.stdout != -1)
-				dup2(redir.stdout, STDOUT_FILENO);
-			
+				dup2(redir.stdout, STDOUT_FILENO);			
 			if (redir.stdin != -1)
 				close(redir.stdin);
 			if (redir.stdout != -1)

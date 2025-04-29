@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 19:10:54 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/29 03:53:45 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/30 01:37:08 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,14 +32,16 @@ int	init_pipes(int nb_pipes, int ***pipes)
 	return (0);
 }
 
-void	wait_all_children(int nb_cmds, t_command *cmd_list, t_shell *shell, pid_t last_pid)
+void	wait_all_children(int nb_cmds, t_command *cmd_list, t_shell *shell,
+	pid_t last_pid)
 {
 	int		i;
 	int		status;
 	pid_t	pid;
 	int		sig;
-	bool	sigint_occurred = false;
+	bool	sigint_occurred;
 
+	sigint_occurred = false;
 	(void)shell;
 	i = 0;
 	status = 0;
@@ -69,4 +71,3 @@ void	wait_all_children(int nb_cmds, t_command *cmd_list, t_shell *shell, pid_t l
 		ft_putchar_fd('\n', STDERR_FILENO);
 	setup_signals();
 }
-
