@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 15:25:48 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/29 02:36:47 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/29 11:23:01 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,6 +124,22 @@ static void	read_nquote_part(const char *line, int *i, char *buffer, int *j,
 	while (line[*i] && line[*i] != ' ' && line[*i] != '"' && line[*i] != '\''
 		&& line[*i] != '\t' && line[*i] != '>' && line[*i] != '<')
 	{
+		if (line[*i] == '(' || line[*i] == ')')
+		{
+			if (*j > 0)
+			{
+				buffer[*j] = '\0';
+				lexer_add(tokens, buffer, TOK_WORD);
+				*j = 0;
+				ft_bzero(buffer, TOKEN_BUFFER_SIZE);
+			}
+			{
+				char tmp[2] = { line[*i], '\0' };
+				lexer_add(tokens, tmp, TOK_ERROR);
+			}
+			(*i)++;
+			break;
+		}
 		if (line[*i] == '\\')
 		{
 			if (line[*i + 1] != '\0')
