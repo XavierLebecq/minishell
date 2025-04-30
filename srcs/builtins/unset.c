@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:27 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/30 01:36:20 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/30 01:38:39 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	ft_unset(t_command *cmd, t_shell *shell)
 		if (!cmd->args[i][0])
 		{
 			i++;
-			continue;
+			continue ;
 		}
 		else
 			remove_env_var(&shell->env_list, cmd->args[i]);
