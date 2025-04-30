@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 11:11:38 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/17 17:57:04 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/30 08:55:04 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,37 @@ static t_env	*env_list_create_node_from_str(char *env_str)
 	return (free(key), free(value), new_node);
 }
 
+static void	adjust_shlvl(t_env *env_list)
+{
+	t_env	*node;
+	int		level;
+	char	*new_val;
+	t_env	*new_node;
+
+	node = get_env_node(env_list, "SHLVL");
+	if (!node)
+	{
+		new_node = env_list_new_node("SHLVL", "1");
+		new_node->exported = 1;
+		env_list_add_back(&env_list, new_node);
+		return ;
+	}
+	if (!node->value)
+	{
+		node->value = ft_strdup("1");
+		return ;
+	}
+	level = ft_atoi(node->value);
+	level++;
+	if (level < 0)
+		level = 0;
+	else if (level > 999)
+		level = 1;
+	new_val = ft_itoa(level);
+	free(node->value);
+	node->value = new_val;
+}
+
 t_env	*env_list_init(char **envp)
 {
 	t_env	*env_list;
@@ -72,6 +103,7 @@ t_env	*env_list_init(char **envp)
 	}
 	if (!env_list)
 		init_minimal_env_posix(&env_list);
+	adjust_shlvl(env_list);
 	return (env_list);
 }
 
