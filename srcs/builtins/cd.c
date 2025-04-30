@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:07 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/30 01:33:58 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/30 20:26:23 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,16 @@ static char	*get_target_path(t_command *cmd, t_shell *shell)
 			return (NULL);
 		}
 		return (val);
+	}
+	if (cmd->args[1][0] == '~')
+	{
+		val = expand_tilde(shell, cmd->args[1]);
+		if (!val || !*val || !ft_strcmp(val, cmd->args[1]))
+		{
+			ft_putstr_fd("minishell: cd: HOME not set\n", STDERR_FILENO);
+			free(val);
+			return (NULL);
+		}
 	}
 	return (cmd->args[1]);
 }

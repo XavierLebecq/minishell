@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 11:11:38 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/30 08:55:04 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/30 20:14:38 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,22 @@
 static void	init_minimal_env_posix(t_env **env_list)
 {
 	char	cwd[PATH_MAX];
+	t_env	*node;
 
 	if (!env_list)
 		return ;
-	if (!getcwd(cwd, sizeof(cwd)))
-		env_list_add_back(env_list, env_list_new_node("PWD", cwd));
-	env_list_add_back(env_list, env_list_new_node("SHLVL", "1"));
-	env_list_add_back(env_list, env_list_new_node("_", "usr/bin/env"));
+	if (getcwd(cwd, sizeof(cwd)))
+	{
+		node = env_list_new_node("PWD", cwd);
+		node->exported = 1;
+		env_list_add_back(env_list, node);
+	}
+	node = env_list_new_node("SHLVL", "1");
+	node->exported = 1;
+	env_list_add_back(env_list, node);
+	node = env_list_new_node("PATH", "/user/local/bin:/usr/bin:/bin");
+	node->exported = 1;
+	env_list_add_back(env_list, node);
 }
 
 static t_env	*env_list_create_node_from_str(char *env_str)

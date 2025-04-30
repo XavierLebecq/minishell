@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 22:32:12 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/30 01:36:42 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/04/30 23:48:06 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,13 +55,20 @@ static int	parse_redir_assign(t_command *cmd, t_token *tmp, t_token *next)
 	{
 		if (create_file_if_needed(next->value, 1) == -1)
 			return (0);
+		free(cmd->output_file);
 		cmd->output_file = ft_strdup(next->value);
 		cmd->append_mode = 1;
 	}
 	else if (tmp->type == TOK_REDIR_IN)
+	{
+		free(cmd->input_file);
 		cmd->input_file = ft_strdup(next->value);
+	}
 	else if (tmp->type == TOK_HEREDOC)
+	{
+		free(cmd->heredoc_delim);
 		cmd->heredoc_delim = ft_strdup(next->value);
+	}
 	return (1);
 }
 
