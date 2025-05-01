@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 15:25:48 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/30 01:34:25 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/01 04:53:02 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -295,7 +295,7 @@ char	*read_word(const char *line, int *i, t_shell *shell, t_token **tokens)
 			read_nquote_part(line, i, buffer, &j, shell, tokens, &empty_buffer);
 	}
 	buffer[j] = '\0';
-	if (empty_buffer || ft_strlen(buffer))
+	if (empty_buffer || ft_strlen(buffer) >= 0)
 	{
 		word = ft_strdup(buffer);
 		if (!word)

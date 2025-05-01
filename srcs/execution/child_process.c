@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 10:38:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/30 01:20:31 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/01 05:16:17 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ void	execute_child_process(t_command *cmd, t_env *env_list, char *input)
 		if (cmd->input_file || cmd->output_file || cmd->heredoc_delim)
 		{
 			if (cmd->heredoc_delim && handle_heredoc(cmd->heredoc_delim,
-					&redir) < 0)
+					&redir, cmd) < 0)
 				exit_code = 1;
 			if (cmd->input_file && handle_input_file(cmd->input_file,
 					&redir) < 0)

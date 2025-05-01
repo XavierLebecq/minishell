@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 06:43:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/30 01:29:13 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/01 05:15:50 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	handle_dup_pipes(int **pipes, int nb_pipes, int i)
 
 int	redirects_and_heredoc(t_command *cmd, t_redir *fd)
 {
-	if (cmd->heredoc_delim && handle_heredoc(cmd->heredoc_delim, fd) < 0)
+	if (cmd->heredoc_delim && handle_heredoc(cmd->heredoc_delim, fd, cmd) < 0)
 		return (-1);
 	if (cmd->input_file && handle_input_file(cmd->input_file, fd) < 0)
 		return (-1);

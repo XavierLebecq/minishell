@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 11:04:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/30 01:23:57 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/01 05:19:09 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,10 @@ static int	prepare_heredoc(int *fds)
 	return (0);
 }
 
-static void	read_heredoc_input(int *fds, const char *delim)
+static void	read_heredoc_input(int *fds, const char *delim, t_command *cmd_list)
 {
 	char	*line;
-
+	(void)fds;
 	while (1)
 	{
 		line = readline("> ");
@@ -39,12 +39,13 @@ static void	read_heredoc_input(int *fds, const char *delim)
 			free(line);
 			break ;
 		}
-		ft_putendl_fd(line, fds[1]);
+		if (cmd_list->cmd_name)
+			ft_putendl_fd(line, fds[1]);
 		free(line);
 	}
 }
 
-int	handle_heredoc(const char *delim, t_redir *fd)
+int	handle_heredoc(const char *delim, t_redir *fd, t_command *cmd_list)
 {
 	int	fds[2];
 	int	ret;
@@ -54,7 +55,7 @@ int	handle_heredoc(const char *delim, t_redir *fd)
 	ret = prepare_heredoc(fds);
 	if (ret < 0)
 		return (-1);
-	read_heredoc_input(fds, delim);
+	read_heredoc_input(fds, delim, cmd_list);
 	close(fds[1]);
 	if (fd->stdin != -1)
 		close(fd->stdin);

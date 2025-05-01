@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/30 01:23:14 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/01 05:15:57 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ int	execute_command(t_command *cmd, t_shell *shell, char *input)
 	if (pid == 0)
 	{
 		if (cmd->heredoc_delim && \
-				handle_heredoc(cmd->heredoc_delim, &redir) < 0)
+				handle_heredoc(cmd->heredoc_delim, &redir, cmd) < 0)
 			cleanup_child_and_exit(1);
 		if (cmd->input_file && handle_input_file(cmd->input_file, &redir) < 0)
 			cleanup_child_and_exit(1);
