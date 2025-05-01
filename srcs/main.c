@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 18:05:02 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/01 23:02:51 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,21 +14,21 @@
 
 volatile sig_atomic_t	g_signal = 0;
 
-void	lexer(const char *input, int *i, t_shell *shell)
+void	lexer(t_shell *shell)
 {
 	int		handled;
 	char	*word;
 
-	if (input[*i] == '#')
+	if (shell->input[shell->i] == '#')
 	{
-		while (input[*i] && input[*i] != '\n')
-			(*i)++;
+		while (shell->input[shell->i] && shell->input[shell->i] != '\n')
+			shell->i++;
 		return ;
 	}
-	handled = handle_input(input, i, shell);
+	handled = handle_input(shell->input, &shell->i, shell);
 	if (handled == 0)
 	{
-		word = read_word(input, i, shell);
+		word = read_word(shell);
 		if (word)
 		{
 			lexer_add(shell, word, TOK_WORD);
@@ -37,43 +37,39 @@ void	lexer(const char *input, int *i, t_shell *shell)
 	}
 }
 
-void	process_input(char *input, t_shell *shell)
+void	process_input(t_shell *shell)
 {
-	t_command	*cmds;
-	int			i;
-
 	shell->tokens = NULL;
-	i = 0;
-	while (input[i])
+	shell->i = 0;
+	while (shell->input[shell->i])
 	{
-		while (input[i] == ' ' || input[i] == '\t')
-			i++;
-		if (!input[i])
+		while (shell->input[shell->i] == ' ' || shell->input[shell->i] == '\t')
+			shell->i++;
+		if (!shell->input[shell->i])
 			break ;
-		lexer(input, &i, shell);
+		lexer(shell);
 	}
 	if (!shell->tokens)
 		return ;
-	cmds = parser(shell);
+	shell->commands = parser(shell);
+	if (!shell->commands)
+		return ;
 	print_tokens(shell);
 	free_token_list(shell);
-	if (!cmds)
-		return ;
-	print_command_list(cmds);
-	execute(cmds, shell, input);
+	print_command_list(shell->commands);
+	execute(shell->commands, shell, shell->input);
 }
 
 int	handle_prompt_iteration(const char *user, t_shell *shell)
 {
 	char		*prompt;
-	char		*input;
 
 	prompt = ft_strjoin(user, "@minishell> ");
 	if (!prompt)
 		return (1);
-	input = readline(prompt);
+	shell->input = readline(prompt);
 	free(prompt);
-	if (!input)
+	if (!shell->input)
 	{
 		ft_putstr_fd("exit\n", STDOUT_FILENO);
 		return (0);
@@ -83,12 +79,11 @@ int	handle_prompt_iteration(const char *user, t_shell *shell)
 		shell->exit_status = 130;
 		g_signal = 0;
 	}
-	add_history(input);
-	input = read_multiline_if_needed(input);
-	shell->last_input = input;
-	process_input(input, shell);
-	free(input);
-	shell->last_input = NULL;
+	add_history(shell->input);
+	shell->input = read_multiline_if_needed(shell->input);
+	process_input(shell);
+	free(shell->input);
+	shell->input = NULL;
 	return (1);
 }
 

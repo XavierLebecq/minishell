@@ -6,11 +6,23 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 00:28:56 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 17:57:48 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/01 21:57:15 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+bool	ft_is_valid_start_varname(const char *str)
+{
+	size_t	i;
+
+	i = 0;
+	if (!ft_isalnum(str[i]) && str[i] != '_' && (str[i] != '?'
+			&& str[i] != '$'))
+		return (false);
+	i++;
+	return (true);
+}
 
 static t_token	*create_token(char *value, t_tok_type type)
 {

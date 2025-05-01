@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 06:43:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 05:15:50 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/01 21:15:10 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,10 +49,10 @@ void	child_procedure(t_command *cmd, t_shell *shell, t_command *cmd_list,
 	close_all_fd();
 	if (!try_execute_builtin(cmd, shell))
 		execute_child_process(cmd, shell->env_list, input);
-	if (shell->last_input)
+	if (shell->input)
 	{
-		free(shell->last_input);
-		shell->last_input = NULL;
+		free(shell->input);
+		shell->input = NULL;
 	}
 	free_env_list(&shell->env_list);
 	free_command_list(cmd_list);

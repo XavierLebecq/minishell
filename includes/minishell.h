@@ -6,12 +6,14 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 18:05:51 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/01 23:03:19 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
+
+#define TOKEN_BUFFER_SIZE 1024
 
 # include <signal.h>
 # include <stdio.h>
@@ -72,10 +74,12 @@ typedef struct s_token
 
 typedef struct s_shell
 {
-	t_token *tokens;
-	t_env	*env_list;
-	int		exit_status;
-	char	*last_input;
+	int			i;
+	t_token		*tokens;
+	t_command	*commands;
+	t_env		*env_list;
+	int			exit_status;
+	char		*input;
 }	t_shell;
 
 typedef struct s_builtin
@@ -98,15 +102,17 @@ typedef struct s_redir
 	int	stdout;
 }	t_redir;
 
+
+bool		ft_is_valid_start_varname(const char *str);
 void		handle_sigint(int sig);
 void		handle_sigquit(int sig);
 void		setup_signals(void);
-
+void		read_nquote_part(int *i, char *buffer, int *j,
+				t_shell *shell, int *empty_buffer);
+void		read_squoted_part(const char *input, int *i, char *buffer, int *j);
 int			handle_input(const char *input, int *i, t_shell *shell);
-void		handle_unexpected_symbols(const char *input, int *i,
-				t_shell *shell);
 int			handle_prompt_iteration(const char *user, t_shell *shell);
-void		lexer(const char *input, int *i, t_shell *shell);
+void		lexer(t_shell *shell);
 t_command	*parser(t_shell *shell);
 int			ft_strcmp(const char *s1, const char *s2);
 t_env		*env_list_init(char **envp);
@@ -140,7 +146,7 @@ void		ft_unset(t_command *cmd, t_shell *shell);
 void		ft_env(t_command *cmd, t_shell *shell);
 void		ft_cd(t_command *cmd, t_shell *shell);
 void		ft_export(t_command *cmd, t_shell *shell);
-void		process_input(char *input, t_shell *shell);
+void		process_input(t_shell *shell);
 char		*read_multiline_if_needed(char *inital_input);
 int			handle_input_file(const char *input_file, t_redir *fd);
 int			handle_output_file(const char *output_file, int append_mode,
@@ -176,7 +182,7 @@ char		*get_var_key(const char *str_after_dollar);
 void		handle_multi_pipes(const char *line, int *i, t_shell *shell);
 void		handle_multi_redirections(const char *input, int *i,
 				t_shell *shell);
-char		*read_word(const char *line, int *i, t_shell *shell);
+char		*read_word(t_shell *shell);
 int			is_valid_number(const char *str);
 int			is_out_of_range(const char *str);
 int			close_all_fd(void);

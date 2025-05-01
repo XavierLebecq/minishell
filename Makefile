@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/04/11 15:36:27 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/05/01 21:47:56 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -56,6 +56,7 @@ SRC_LEXER = \
 	lexer/expansions_dollars.c \
 	lexer/expansions_dollars2.c \
 	lexer/expansions_tilde.c \
+	lexer/read_word.c
 
 SRC_PARSING = \
 	parsing/parser.c \
