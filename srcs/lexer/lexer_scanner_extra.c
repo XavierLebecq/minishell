@@ -6,46 +6,46 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/23 06:03:53 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/31 15:14:12 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/01 18:43:28 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static void	handle_redir_loop(const char *input, int *i, t_token **tokens)
+static void	handle_redir_loop(const char *input, int *i, t_shell *shell)
 {
 	while (input[*i] == '>' || input[*i] == '<')
 	{
 		if (input[*i] == '>' && input[*i + 1] == '>')
 		{
-			lexer_add(tokens, ">>", TOK_APPEND);
+			lexer_add(shell, ">>", TOK_APPEND);
 			(*i) += 2;
 		}
 		else if (input[*i] == '>')
 		{
-			lexer_add(tokens, ">", TOK_REDIR_OUT);
+			lexer_add(shell, ">", TOK_REDIR_OUT);
 			(*i)++;
 		}
 		else if (input[*i] == '<' && input[*i + 1] == '<')
 		{
-			lexer_add(tokens, "<<", TOK_HEREDOC);
+			lexer_add(shell, "<<", TOK_HEREDOC);
 			(*i) += 2;
 		}
 		else
 		{
-			lexer_add(tokens, "<", TOK_REDIR_IN);
+			lexer_add(shell, "<", TOK_REDIR_IN);
 			(*i)++;
 		}
 	}
 }
 
-void	handle_multi_redirections(const char *input, int *i, t_token **tokens)
+void	handle_multi_redirections(const char *input, int *i, t_shell *shell)
 {
 	if (input[*i] == '<' && input[*i + 1] == '>')
 	{
-		lexer_add(tokens, "<>", TOK_ERROR);
+		lexer_add(shell, "<>", TOK_ERROR);
 		(*i) += 2;
 		return ;
 	}
-	handle_redir_loop(input, i, tokens);
+	handle_redir_loop(input, i, shell);
 }

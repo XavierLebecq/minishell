@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 15:25:48 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 04:53:02 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/01 18:41:31 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 #define TOKEN_BUFFER_SIZE 1024
 
-void	handle_multi_pipes(const char *line, int *i, t_token **tokens)
+void	handle_multi_pipes(const char *line, int *i, t_shell *shell)
 {
 	int		start;
 	int		count;
@@ -25,9 +25,9 @@ void	handle_multi_pipes(const char *line, int *i, t_token **tokens)
 		(*i)++;
 	count = *i - start;
 	if (count == 1)
-		lexer_add(tokens, "|", TOK_PIPE);
+		lexer_add(shell, "|", TOK_PIPE);
 	else
-		lexer_add(tokens, "||", TOK_PIPE);
+		lexer_add(shell, "||", TOK_PIPE);
 }
 
 static bool	ft_is_valid_start_varname(const char *str)
@@ -59,7 +59,7 @@ static void	read_squoted_part(const char *input, int *i, char *buffer, int *j)
 }
 
 static void	ft_je_code_sans_chatgpt(char *expanded, char *buffer, int *j,
-				t_token **tokens, int *empty_buffer)
+				t_shell *shell, int *empty_buffer)
 {
 	char	**tableau;
 	char	*tmp;
@@ -76,17 +76,17 @@ static void	ft_je_code_sans_chatgpt(char *expanded, char *buffer, int *j,
 		if (ft_strlen(buffer) || *empty_buffer)
 		{
 			*empty_buffer = false;
-			lexer_add(tokens, buffer, TOK_WORD);
+			lexer_add(shell, buffer, TOK_WORD);
 			*j = 0;
 			ft_bzero(buffer, TOKEN_BUFFER_SIZE);
 		}
 		if (tableau[x])
-			lexer_add(tokens, tableau[x++], TOK_WORD);
+			lexer_add(shell, tableau[x++], TOK_WORD);
 	}
 	else if (tableau[x])
 	{
 		tmp = ft_strjoin(buffer, tableau[x]);
-		lexer_add(tokens, tmp, TOK_WORD);
+		lexer_add(shell, tmp, TOK_WORD);
 		free(tmp);
 		*j = 0;
 		ft_bzero(buffer, TOKEN_BUFFER_SIZE);
@@ -94,11 +94,11 @@ static void	ft_je_code_sans_chatgpt(char *expanded, char *buffer, int *j,
 	}
 	while (tableau[x] && tableau[x + 1])
 	{
-		lexer_add(tokens, tableau[x], TOK_WORD);
+		lexer_add(shell, tableau[x], TOK_WORD);
 		x++;
 	}
 	if (tableau[x] && is_space_end)
-		lexer_add(tokens, tableau[x], TOK_WORD);
+		lexer_add(shell, tableau[x], TOK_WORD);
 	else if (tableau[x])
 	{
 		ft_strlcpy(buffer, tableau[x], TOKEN_BUFFER_SIZE);
@@ -112,7 +112,7 @@ static void	ft_je_code_sans_chatgpt(char *expanded, char *buffer, int *j,
 }
 
 static void	read_nquote_part(const char *line, int *i, char *buffer, int *j,
-				t_shell *shell, t_token **tokens, int *empty_buffer)
+				t_shell *shell, int *empty_buffer)
 {
 	int		k;
 	int		delta;
@@ -129,13 +129,13 @@ static void	read_nquote_part(const char *line, int *i, char *buffer, int *j,
 			if (*j > 0)
 			{
 				buffer[*j] = '\0';
-				lexer_add(tokens, buffer, TOK_WORD);
+				lexer_add(shell, buffer, TOK_WORD);
 				*j = 0;
 				ft_bzero(buffer, TOKEN_BUFFER_SIZE);
 			}
 			{
 				char	tmp[2] = { line[*i], '\0' };
-				lexer_add(tokens, tmp, TOK_ERROR);
+				lexer_add(shell, tmp, TOK_ERROR);
 			}
 			(*i)++;
 			break ;
@@ -190,7 +190,7 @@ static void	read_nquote_part(const char *line, int *i, char *buffer, int *j,
 			}
 			else if (expanded)
 			{
-				ft_je_code_sans_chatgpt(expanded, buffer, j, tokens,
+				ft_je_code_sans_chatgpt(expanded, buffer, j, shell,
 					empty_buffer);
 			}
 			free(expanded);
@@ -270,7 +270,7 @@ void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i,
 	}
 }
 
-char	*read_word(const char *line, int *i, t_shell *shell, t_token **tokens)
+char	*read_word(const char *line, int *i, t_shell *shell)
 {
 	char	buffer[TOKEN_BUFFER_SIZE];
 	int		j;
@@ -292,7 +292,7 @@ char	*read_word(const char *line, int *i, t_shell *shell, t_token **tokens)
 		else if (line[*i] == '\"')
 			read_dquoted_part(line, i, buffer, &j, shell);
 		else
-			read_nquote_part(line, i, buffer, &j, shell, tokens, &empty_buffer);
+			read_nquote_part(line, i, buffer, &j, shell, &empty_buffer);
 	}
 	buffer[j] = '\0';
 	if (empty_buffer || ft_strlen(buffer) >= 0)
@@ -311,22 +311,22 @@ char	*read_word(const char *line, int *i, t_shell *shell, t_token **tokens)
 	return (NULL);
 }
 
-int	handle_input(const char *input, int *i, t_token **tokens)
+int	handle_input(const char *input, int *i, t_shell *shell)
 {
 	if (input[*i] == '&' || input[*i] == ';'
 		|| input[*i] == '(' || input[*i] == ')')
 	{
-		handle_unexpected_symbols(input, i, tokens);
+		handle_unexpected_symbols(input, i, shell);
 		return (1);
 	}
 	if (input[*i] == '|')
 	{
-		handle_multi_pipes(input, i, tokens);
+		handle_multi_pipes(input, i, shell);
 		return (1);
 	}
 	if (input[*i] == '<' || input[*i] == '>')
 	{
-		handle_multi_redirections(input, i, tokens);
+		handle_multi_redirections(input, i, shell);
 		return (1);
 	}
 	return (0);

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 06:29:31 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/01 18:05:02 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 volatile sig_atomic_t	g_signal = 0;
 
-void	lexer(const char *input, int *i, t_token **tokens, t_shell *shell)
+void	lexer(const char *input, int *i, t_shell *shell)
 {
 	int		handled;
 	char	*word;
@@ -25,13 +25,13 @@ void	lexer(const char *input, int *i, t_token **tokens, t_shell *shell)
 			(*i)++;
 		return ;
 	}
-	handled = handle_input(input, i, tokens);
+	handled = handle_input(input, i, shell);
 	if (handled == 0)
 	{
-		word = read_word(input, i, shell, tokens);
+		word = read_word(input, i, shell);
 		if (word)
 		{
-			lexer_add(tokens, word, TOK_WORD);
+			lexer_add(shell, word, TOK_WORD);
 			free(word);
 		}
 	}
@@ -39,11 +39,10 @@ void	lexer(const char *input, int *i, t_token **tokens, t_shell *shell)
 
 void	process_input(char *input, t_shell *shell)
 {
-	t_token		*tokens;
 	t_command	*cmds;
 	int			i;
 
-	tokens = NULL;
+	shell->tokens = NULL;
 	i = 0;
 	while (input[i])
 	{
@@ -51,13 +50,13 @@ void	process_input(char *input, t_shell *shell)
 			i++;
 		if (!input[i])
 			break ;
-		lexer(input, &i, &tokens, shell);
+		lexer(input, &i, shell);
 	}
-	if (!tokens)
+	if (!shell->tokens)
 		return ;
-	cmds = parser(tokens, shell);
-	print_tokens(tokens);
-	free_token_list(&tokens);
+	cmds = parser(shell);
+	print_tokens(shell);
+	free_token_list(shell);
 	if (!cmds)
 		return ;
 	print_command_list(cmds);

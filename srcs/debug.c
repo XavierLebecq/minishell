@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 09:32:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/11 11:28:31 by rparodi          ###   ########.fr       */
+/*   Updated: 2025/05/01 18:46:02 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,12 +54,12 @@ void	print_command_list(t_command *cmd)
 	}
 }
 
-void	print_tokens(t_token *head)
+void	print_tokens(t_shell *shell)
 {
 	int		i;
 	t_token	*cur;
 
-	cur = head;
+	cur = shell->tokens;
 	i = 0;
 	printf("%s====== Liste des t_token ======%s\n", CLR_BLUE, CLR_RESET);
 	while (cur)

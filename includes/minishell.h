@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 05:17:10 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/01 18:05:51 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,7 @@ typedef struct s_token
 
 typedef struct s_shell
 {
+	t_token *tokens;
 	t_env	*env_list;
 	int		exit_status;
 	char	*last_input;
@@ -101,12 +102,12 @@ void		handle_sigint(int sig);
 void		handle_sigquit(int sig);
 void		setup_signals(void);
 
-int			handle_input(const char *input, int *i, t_token **tokens);
+int			handle_input(const char *input, int *i, t_shell *shell);
 void		handle_unexpected_symbols(const char *input, int *i,
-				t_token **tokens);
+				t_shell *shell);
 int			handle_prompt_iteration(const char *user, t_shell *shell);
-void		lexer(const char *input, int *i, t_token **tokens, t_shell *shell);
-t_command	*parser(t_token *tokens, t_shell *s);
+void		lexer(const char *input, int *i, t_shell *shell);
+t_command	*parser(t_shell *shell);
 int			ft_strcmp(const char *s1, const char *s2);
 t_env		*env_list_init(char **envp);
 void		free_env_list(t_env **env);
@@ -115,10 +116,10 @@ t_env		*env_list_new_node(const char *key, const char *value);
 char		*ft_strncpy(char *dest, const char *src, size_t n);
 void		free_partial_env_array(char **env_array, int count);
 t_command	*init_command(void);
-void		free_token_list(t_token **lst);
+void		free_token_list(t_shell *shell);
 int			execute_pipeline(t_command *cmd_list, t_shell *shell, char *input);
 void		free_command_list(t_command *lst);
-void		lexer_add(t_token **list, const char *str, t_tok_type type);
+void		lexer_add(t_shell *shell, const char *str, t_tok_type type);
 long long	ft_atoll(const char *str);
 int			is_valid_identifier(const char *str);
 int			remove_env_var(t_env **env_list, const char *key);
@@ -172,11 +173,10 @@ char		*expand_tilde(t_shell *shell, const char *arg);
 char		*expand_question(t_shell *shell);
 char		*expand_one_dollar_var(t_shell *shell, const char *start);
 char		*get_var_key(const char *str_after_dollar);
-void		handle_multi_pipes(const char *line, int *i, t_token **tokens);
+void		handle_multi_pipes(const char *line, int *i, t_shell *shell);
 void		handle_multi_redirections(const char *input, int *i,
-				t_token **tokens);
-char		*read_word(const char *line, int *i, t_shell *shell,
-				t_token **tokens);
+				t_shell *shell);
+char		*read_word(const char *line, int *i, t_shell *shell);
 int			is_valid_number(const char *str);
 int			is_out_of_range(const char *str);
 int			close_all_fd(void);
@@ -185,7 +185,7 @@ int			is_empty_command(t_command *c);
 int			init_pipes(int nb_pipes, int ***pipes);
 int			execute_command(t_command *cmd, t_shell *shell, char *input);
 void		print_command_list(t_command *cmds);
-void		print_tokens(t_token *head);
+void		print_tokens(t_shell *shell);
 void		read_dquoted_part(const char *line, int *i, char *buffer,
 				int *buf_i, t_shell *shell);
 int			export_no_equal(const char *arg, t_shell *shell);
