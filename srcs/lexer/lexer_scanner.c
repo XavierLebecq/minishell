@@ -6,26 +6,26 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 15:25:48 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 22:44:14 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/01 23:47:29 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	read_squoted_part(const char *input, int *i, char *buffer, int *j)
+void	read_squoted_part(t_shell *shell, char *buffer, int *j)
 {
-	(*i)++;
+	shell->i++;
 	{
-		while (input[*i] && input[*i] != '\'')
+		while (shell->input[shell->i] && shell->input[shell->i] != '\'')
 		{
-			buffer[*j] = input[*i];
-			(*i)++;
+			buffer[*j] = shell->input[shell->i];
+			shell->i++;
 			(*j)++;
 		}
 	}
 	buffer[*j] = '\0';
-	if (input[*i] == '\'')
-		(*i)++;
+	if (shell->input[shell->i] == '\'')
+		shell->i++;
 }
 
 static void	ft_je_code_sans_chatgpt(char *expanded, char *buffer, int *j,
@@ -81,8 +81,8 @@ static void	ft_je_code_sans_chatgpt(char *expanded, char *buffer, int *j,
 	return ;
 }
 
-void	read_nquote_part(int *i, char *buffer, int *j,
-				t_shell *shell, int *empty_buffer)
+void	read_nquote_part(char *buffer, int *j, t_shell *shell,
+			int *empty_buffer)
 {
 	int			k;
 	int			delta;
@@ -92,11 +92,12 @@ void	read_nquote_part(int *i, char *buffer, int *j,
 
 	k = 0;
 	delta = 0;
-	while (shell->input[*i] && shell->input[*i] != ' ' && shell->input[*i] \
-		!= '"' && shell->input[*i] != '\'' && shell->input[*i] != '\t' && \
-		shell->input[*i] != '>' && shell->input[*i] != '<')
+	while (shell->input[shell->i] && shell->input[shell->i] != ' ' && \
+		shell->input[shell->i] != '"' && shell->input[shell->i] != '\'' && \
+		shell->input[shell->i] != '\t' && shell->input[shell->i] != '>' && \
+		shell->input[shell->i] != '<')
 	{
-		if (shell->input[*i] == '(' || shell->input[*i] == ')')
+		if (shell->input[shell->i] == '(' || shell->input[shell->i] == ')')
 		{
 			if (*j > 0)
 			{
@@ -105,46 +106,47 @@ void	read_nquote_part(int *i, char *buffer, int *j,
 				*j = 0;
 				ft_bzero(buffer, TOKEN_BUFFER_SIZE);
 			}
-			tmp[0] = shell->input[*i];
+			tmp[0] = shell->input[shell->i];
 			tmp[1] = '\0';
 			lexer_add(shell, tmp, TOK_ERROR);
-			(*i)++;
+			shell->i++;
 			break ;
 		}
-		if (shell->input[*i] == '\\')
+		if (shell->input[shell->i] == '\\')
 		{
-			if (shell->input[*i + 1] != '\0')
+			if (shell->input[shell->i + 1] != '\0')
 			{
-				buffer[(*j)++] = shell->input[*i + 1];
-				(*i) += 2;
+				buffer[(*j)++] = shell->input[shell->i + 1];
+				shell->i += 2;
 			}
 			else
 			{
-				(*i)++;
+				shell->i++;
 			}
 			continue ;
 		}
-		if (shell->input[*i] == '$')
+		if (shell->input[shell->i] == '$')
 		{
-			if (!ft_is_valid_start_varname(&shell->input[*i + 1]))
+			if (!ft_is_valid_start_varname(&shell->input[shell->i + 1]))
 			{
-				if (shell->input[*i + 1] != '"' && shell->input[*i + 1] != '\'')
+				if (shell->input[shell->i + 1] != '"' && \
+						shell->input[shell->i + 1] != '\'')
 					buffer[(*j)++] = '$';
-				(*i)++;
+				(shell->i)++;
 				continue ;
 			}
-			if (!shell->input[*i + 1])
+			if (!shell->input[shell->i + 1])
 			{
 				buffer[(*j)++] = '$';
-				(*i)++;
+				(shell->i)++;
 				continue ;
 			}
-			expanded = expand_one_dollar_var(shell, &shell->input[*i]);
-			if (shell->input[*i + 1] == '?')
+			expanded = expand_one_dollar_var(shell, &shell->input[shell->i]);
+			if (shell->input[shell->i + 1] == '?')
 				delta = 2;
 			else
 			{
-				tmp_var = get_var_key(&shell->input[*i + 1]);
+				tmp_var = get_var_key(&shell->input[shell->i + 1]);
 				if (tmp_var)
 				{
 					delta = 1 + ft_strlen(tmp_var);
@@ -165,18 +167,17 @@ void	read_nquote_part(int *i, char *buffer, int *j,
 					empty_buffer);
 			}
 			free(expanded);
-			(*i) += delta;
+			shell->i += delta;
 		}
 		else
 		{
-			buffer[(*j)++] = shell->input[*i];
-			(*i)++;
+			buffer[(*j)++] = shell->input[shell->i];
+			(shell->i)++;
 		}
 	}
 }
 
-void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i,
-			t_shell *shell)
+void	read_dquoted_part(char *buffer, int *buf_i, t_shell *shell)
 {
 	char	quote;
 	char	*expanded;
@@ -185,32 +186,33 @@ void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i,
 	char	*tmp_var;
 
 	k = 0;
-	quote = line[*i];
-	(*i)++;
+	quote = shell->input[shell->i];
+	shell->i++;
 	delta = 1;
 	{
-		while (line[*i] && line[*i] != quote)
+		while (shell->input[shell->i] && shell->input[shell->i] != quote)
 		{
-			if (line[*i] == '\\')
+			if (shell->input[shell->i] == '\\')
 			{
-				buffer[(*buf_i)] = line[*i + 1];
+				buffer[(*buf_i)] = shell->input[shell->i + 1];
 				(*buf_i)++;
-				(*i) += 2;
+				shell->i += 2;
 			}
-			if (line[*i] == '$')
+			if (shell->input[shell->i] == '$')
 			{
-				if (!ft_is_valid_start_varname(&line[*i + 1]))
+				if (!ft_is_valid_start_varname(&shell->input[shell->i + 1]))
 				{
 					buffer[(*buf_i)++] = '$';
-					(*i)++;
+					shell->i++;
 					continue ;
 				}
-				expanded = expand_one_dollar_var(shell, &line[*i]);
-				if (line[*i + 1] == '?')
+				expanded = expand_one_dollar_var(shell,
+						&shell->input[shell->i]);
+				if (shell->input[shell->i + 1] == '?')
 					delta = 2;
 				else
 				{
-					tmp_var = get_var_key(&line[*i + 1]);
+					tmp_var = get_var_key(&shell->input[shell->i + 1]);
 					if (tmp_var)
 					{
 						delta = 1 + ft_strlen(tmp_var);
@@ -226,17 +228,17 @@ void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i,
 					k = 0;
 					free(expanded);
 				}
-				(*i) += delta;
+				shell->i += delta;
 			}
 			else
 			{
-				buffer[*buf_i] = line[*i];
+				buffer[*buf_i] = shell->input[shell->i];
 				(*buf_i)++;
-				(*i)++;
+				shell->i++;
 			}
 		}
 		buffer[*buf_i] = '\0';
-		if (line[*i] == quote)
-			(*i)++;
+		if (shell->input[shell->i] == quote)
+			shell->i++;
 	}
 }

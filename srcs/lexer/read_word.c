@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 21:46:56 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 23:05:51 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/01 23:36:53 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,11 +30,11 @@ char	*read_word(t_shell *shell)
 	{
 		empty_buffer |= (shell->input[shell->i] == '\'' || shell->input[shell->i] == '\"');
 		if (shell->input[shell->i] == '\'')
-			read_squoted_part(shell->input, &shell->i, buffer, &j);
+			read_squoted_part(shell, buffer, &j);
 		else if (shell->input[shell->i] == '\"')
-			read_dquoted_part(shell->input, &shell->i, buffer, &j, shell);
+			read_dquoted_part(buffer, &j, shell);
 		else
-			read_nquote_part(&shell->i, buffer, &j, shell, &empty_buffer);
+			read_nquote_part(buffer, &j, shell, &empty_buffer);
 	}
 	buffer[j] = '\0';
 	if (empty_buffer || ft_strlen(buffer) >= 0)

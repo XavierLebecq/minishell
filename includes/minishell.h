@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 23:03:19 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/01 23:36:34 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,9 +107,9 @@ bool		ft_is_valid_start_varname(const char *str);
 void		handle_sigint(int sig);
 void		handle_sigquit(int sig);
 void		setup_signals(void);
-void		read_nquote_part(int *i, char *buffer, int *j,
-				t_shell *shell, int *empty_buffer);
-void		read_squoted_part(const char *input, int *i, char *buffer, int *j);
+void		read_nquote_part(char *buffer, int *j, t_shell *shell,
+				int *empty_buffer);
+void		read_squoted_part(t_shell *shell, char *buffer, int *j);
 int			handle_input(const char *input, int *i, t_shell *shell);
 int			handle_prompt_iteration(const char *user, t_shell *shell);
 void		lexer(t_shell *shell);
@@ -192,8 +192,7 @@ int			init_pipes(int nb_pipes, int ***pipes);
 int			execute_command(t_command *cmd, t_shell *shell, char *input);
 void		print_command_list(t_command *cmds);
 void		print_tokens(t_shell *shell);
-void		read_dquoted_part(const char *line, int *i, char *buffer,
-				int *buf_i, t_shell *shell);
+void		read_dquoted_part(char *buffer, int *buf_i, t_shell *shell);
 int			export_no_equal(const char *arg, t_shell *shell);
 
 # define CLR_RESET "\033[0m"
