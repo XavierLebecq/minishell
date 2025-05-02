@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   execute_pipeline_dup.c                             :+:      :+:    :+:   */
+/*   _dup.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 06:43:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 21:15:10 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/02 04:29:26 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,15 +40,14 @@ int	redirects_and_heredoc(t_command *cmd, t_redir *fd)
 	return (0);
 }
 
-void	child_procedure(t_command *cmd, t_shell *shell, t_command *cmd_list,
-			char *input)
+void	child_procedure(t_command *cmd, t_shell *shell, t_command *cmd_list)
 {
 	int	status;
 
 	status = cmd->exit_status;
 	close_all_fd();
 	if (!try_execute_builtin(cmd, shell))
-		execute_child_process(cmd, shell->env_list, input);
+		execute_child_process(cmd, shell->env_list, shell);
 	if (shell->input)
 	{
 		free(shell->input);
@@ -59,15 +58,15 @@ void	child_procedure(t_command *cmd, t_shell *shell, t_command *cmd_list,
 	exit(status);
 }
 
-int	init_pipes_and_fork(t_command *cmd_list, int **pipes, int nb_pipes,
-	t_shell *shell, char *input, pid_t *last_pid)
+int	init_pipes_and_fork(int **pipes, int nb_pipes,
+	t_shell *shell, pid_t *last_pid)
 {
 	t_command	*current;
 	pid_t		pid;
 	int			i;
 	t_redir		redir;
 
-	current = cmd_list;
+	current = shell->commands;
 	i = 0;
 	signal(SIGINT, SIG_IGN);
 	signal(SIGQUIT, SIG_IGN);
@@ -95,7 +94,7 @@ int	init_pipes_and_fork(t_command *cmd_list, int **pipes, int nb_pipes,
 			if (redir.stdin != -1)
 				dup2(redir.stdin, STDIN_FILENO);
 			if (redir.stdout != -1)
-				dup2(redir.stdout, STDOUT_FILENO);			
+				dup2(redir.stdout, STDOUT_FILENO);
 			if (redir.stdin != -1)
 				close(redir.stdin);
 			if (redir.stdout != -1)
@@ -103,7 +102,7 @@ int	init_pipes_and_fork(t_command *cmd_list, int **pipes, int nb_pipes,
 			signal(SIGINT, SIG_DFL);
 			signal(SIGQUIT, SIG_DFL);
 			handle_dup_pipes(pipes, nb_pipes, i);
-			child_procedure(current, shell, cmd_list, input);
+			child_procedure(current, shell, shell->commands);
 		}
 		*last_pid = pid;
 		current = current->next;

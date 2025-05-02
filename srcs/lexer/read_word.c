@@ -6,37 +6,43 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 21:46:56 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 23:36:53 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/02 05:30:26 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-char	*read_word(t_shell *shell)
+static int	fill_buffer(t_shell *shell, char *buffer, int *empty_buffer)
 {
-	char	buffer[TOKEN_BUFFER_SIZE];
-	int		j;
-	int		empty_buffer;
-	char	*word;
-	char	*tmp;
-
-	j = 0;
-	empty_buffer = 0;
-	ft_bzero(buffer, TOKEN_BUFFER_SIZE);
 	while (shell->input[shell->i]
 		&& shell->input[shell->i] != ' ' && shell->input[shell->i] != '\t'
 		&& shell->input[shell->i] != '|' && shell->input[shell->i] != '>'
 		&& shell->input[shell->i] != '<')
 	{
-		empty_buffer |= (shell->input[shell->i] == '\'' || shell->input[shell->i] == '\"');
+		*empty_buffer |= (shell->input[shell->i] == '\'' || \
+			shell->input[shell->i] == '\"');
 		if (shell->input[shell->i] == '\'')
-			read_squoted_part(shell, buffer, &j);
+			read_squoted_part(shell, buffer);
 		else if (shell->input[shell->i] == '\"')
-			read_dquoted_part(buffer, &j, shell);
+			read_dquoted_part(buffer, shell);
 		else
-			read_nquote_part(buffer, &j, shell, &empty_buffer);
+			read_nquote_part(buffer, shell, empty_buffer);
 	}
-	buffer[j] = '\0';
+	buffer[shell->j] = '\0';
+	return (1);
+}
+
+char	*read_word(t_shell *shell)
+{
+	char	buffer[TOKEN_BUFFER_SIZE];
+	int		empty_buffer;
+	char	*word;
+	char	*tmp;
+
+	shell->j = 0;
+	empty_buffer = 0;
+	ft_bzero(buffer, TOKEN_BUFFER_SIZE);
+	fill_buffer(shell, buffer, &empty_buffer);
 	if (empty_buffer || ft_strlen(buffer) >= 0)
 	{
 		word = ft_strdup(buffer);

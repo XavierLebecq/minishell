@@ -6,14 +6,12 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 23:36:34 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/02 05:01:02 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
-
-#define TOKEN_BUFFER_SIZE 1024
 
 # include <signal.h>
 # include <stdio.h>
@@ -75,6 +73,7 @@ typedef struct s_token
 typedef struct s_shell
 {
 	int			i;
+	int			j;
 	t_token		*tokens;
 	t_command	*commands;
 	t_env		*env_list;
@@ -102,14 +101,13 @@ typedef struct s_redir
 	int	stdout;
 }	t_redir;
 
-
 bool		ft_is_valid_start_varname(const char *str);
 void		handle_sigint(int sig);
 void		handle_sigquit(int sig);
 void		setup_signals(void);
-void		read_nquote_part(char *buffer, int *j, t_shell *shell,
+void		read_nquote_part(char *buffer, t_shell *shell,
 				int *empty_buffer);
-void		read_squoted_part(t_shell *shell, char *buffer, int *j);
+void		read_squoted_part(t_shell *shell, char *buffer);
 int			handle_input(const char *input, int *i, t_shell *shell);
 int			handle_prompt_iteration(const char *user, t_shell *shell);
 void		lexer(t_shell *shell);
@@ -123,7 +121,7 @@ char		*ft_strncpy(char *dest, const char *src, size_t n);
 void		free_partial_env_array(char **env_array, int count);
 t_command	*init_command(void);
 void		free_token_list(t_shell *shell);
-int			execute_pipeline(t_command *cmd_list, t_shell *shell, char *input);
+int			execute_pipeline(t_shell *shell);
 void		free_command_list(t_command *lst);
 void		lexer_add(t_shell *shell, const char *str, t_tok_type type);
 long long	ft_atoll(const char *str);
@@ -153,12 +151,13 @@ int			handle_output_file(const char *output_file, int append_mode,
 				t_redir *fd);
 int			try_execute_builtin(t_command *cmd, t_shell *shell);
 int			handle_heredoc(const char *delim, t_redir *fd, t_command *cmd_list);
-void		execute_child_process(t_command *cmd, t_env *env_list, char *input);
+void		execute_child_process(t_command *cmd, t_env *env_list,
+				t_shell *shell);
 char		*find_executable(t_env *env_list, const char *cmd_name);
 void		close_all_pipes(int **pipes, int nb_pipes);
 int			close_all_pipes_and_free(int **pipes, int nb_pipes);
-int			init_pipes_and_fork(t_command *cmd_list, int **pipes,
-				int nb_pipes, t_shell *shell, char *input, pid_t *last_pid);
+int			init_pipes_and_fork(int **pipes,
+				int nb_pipes, t_shell *shell, pid_t *last_pid);
 void		free_pipes_array(int **pipes, int nb_pipes);
 void		wait_all_children(int nb_cmds, t_command *cmds, t_shell *shell,
 				pid_t last_pid);
@@ -172,8 +171,7 @@ int			parse_error_token(t_token *tmp, t_command *cmd_list,
 int			parse_pipe(t_command **cur, t_token **tmp, t_shell *shell);
 void		add_argument_or_cmd_name(t_command *cmd, const char *value,
 				t_shell *shell);
-void		execute(t_command *cmds, t_shell *shell,
-				char *input);
+void		execute(t_shell *shell);
 char		*expand_dollars_in_string(t_shell *shell, const char *input);
 char		*expand_tilde(t_shell *shell, const char *arg);
 char		*expand_question(t_shell *shell);
@@ -189,14 +187,14 @@ int			close_all_fd(void);
 t_builtin	*get_builtins(void);
 int			is_empty_command(t_command *c);
 int			init_pipes(int nb_pipes, int ***pipes);
-int			execute_command(t_command *cmd, t_shell *shell, char *input);
+int			execute_command(t_shell *shell);
 void		print_command_list(t_command *cmds);
 void		print_tokens(t_shell *shell);
-void		read_dquoted_part(char *buffer, int *buf_i, t_shell *shell);
+void		read_dquoted_part(char *buffer, t_shell *shell);
 int			export_no_equal(const char *arg, t_shell *shell);
 
+# define TOKEN_BUFFER_SIZE 1024
 # define CLR_RESET "\033[0m"
-
 # define CLR_BLACK "\033[0;30m"
 # define CLR_RED "\033[0;31m"
 # define CLR_GREEN "\033[0;32m"

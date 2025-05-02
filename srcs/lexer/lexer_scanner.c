@@ -6,30 +6,30 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 15:25:48 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 23:47:29 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/02 08:07:01 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	read_squoted_part(t_shell *shell, char *buffer, int *j)
+void	read_squoted_part(t_shell *shell, char *buffer)
 {
 	shell->i++;
 	{
 		while (shell->input[shell->i] && shell->input[shell->i] != '\'')
 		{
-			buffer[*j] = shell->input[shell->i];
+			buffer[shell->j] = shell->input[shell->i];
 			shell->i++;
-			(*j)++;
+			shell->j++;
 		}
 	}
-	buffer[*j] = '\0';
+	buffer[shell->j] = '\0';
 	if (shell->input[shell->i] == '\'')
 		shell->i++;
 }
 
-static void	ft_je_code_sans_chatgpt(char *expanded, char *buffer, int *j,
-				t_shell *shell, int *empty_buffer)
+static void	ft_je_code_sans_chatgpt(char *expanded, char *buffer,
+	t_shell *shell, int *empty_buffer)
 {
 	char	**tableau;
 	char	*tmp;
@@ -47,7 +47,7 @@ static void	ft_je_code_sans_chatgpt(char *expanded, char *buffer, int *j,
 		{
 			*empty_buffer = false;
 			lexer_add(shell, buffer, TOK_WORD);
-			*j = 0;
+			shell->j = 0;
 			ft_bzero(buffer, TOKEN_BUFFER_SIZE);
 		}
 		if (tableau[x])
@@ -58,7 +58,7 @@ static void	ft_je_code_sans_chatgpt(char *expanded, char *buffer, int *j,
 		tmp = ft_strjoin(buffer, tableau[x]);
 		lexer_add(shell, tmp, TOK_WORD);
 		free(tmp);
-		*j = 0;
+		shell->j = 0;
 		ft_bzero(buffer, TOKEN_BUFFER_SIZE);
 		x++;
 	}
@@ -72,7 +72,7 @@ static void	ft_je_code_sans_chatgpt(char *expanded, char *buffer, int *j,
 	else if (tableau[x])
 	{
 		ft_strlcpy(buffer, tableau[x], TOKEN_BUFFER_SIZE);
-		*j = ft_strlen(buffer);
+		shell->j = ft_strlen(buffer);
 	}
 	x = 0;
 	while (tableau[x])
@@ -81,7 +81,7 @@ static void	ft_je_code_sans_chatgpt(char *expanded, char *buffer, int *j,
 	return ;
 }
 
-void	read_nquote_part(char *buffer, int *j, t_shell *shell,
+void	read_nquote_part(char *buffer, t_shell *shell,
 			int *empty_buffer)
 {
 	int			k;
@@ -99,11 +99,11 @@ void	read_nquote_part(char *buffer, int *j, t_shell *shell,
 	{
 		if (shell->input[shell->i] == '(' || shell->input[shell->i] == ')')
 		{
-			if (*j > 0)
+			if (shell->j > 0)
 			{
-				buffer[*j] = '\0';
+				buffer[shell->j] = '\0';
 				lexer_add(shell, buffer, TOK_WORD);
-				*j = 0;
+				shell->j = 0;
 				ft_bzero(buffer, TOKEN_BUFFER_SIZE);
 			}
 			tmp[0] = shell->input[shell->i];
@@ -116,7 +116,7 @@ void	read_nquote_part(char *buffer, int *j, t_shell *shell,
 		{
 			if (shell->input[shell->i + 1] != '\0')
 			{
-				buffer[(*j)++] = shell->input[shell->i + 1];
+				buffer[shell->j++] = shell->input[shell->i + 1];
 				shell->i += 2;
 			}
 			else
@@ -131,13 +131,13 @@ void	read_nquote_part(char *buffer, int *j, t_shell *shell,
 			{
 				if (shell->input[shell->i + 1] != '"' && \
 						shell->input[shell->i + 1] != '\'')
-					buffer[(*j)++] = '$';
+					buffer[shell->j++] = '$';
 				(shell->i)++;
 				continue ;
 			}
 			if (!shell->input[shell->i + 1])
 			{
-				buffer[(*j)++] = '$';
+				buffer[shell->j++] = '$';
 				(shell->i)++;
 				continue ;
 			}
@@ -159,11 +159,11 @@ void	read_nquote_part(char *buffer, int *j, t_shell *shell,
 			{
 				k = 0;
 				while (expanded[k])
-					buffer[(*j)++] = expanded[k++];
+					buffer[shell->j++] = expanded[k++];
 			}
 			else if (expanded)
 			{
-				ft_je_code_sans_chatgpt(expanded, buffer, j, shell,
+				ft_je_code_sans_chatgpt(expanded, buffer, shell,
 					empty_buffer);
 			}
 			free(expanded);
@@ -171,74 +171,8 @@ void	read_nquote_part(char *buffer, int *j, t_shell *shell,
 		}
 		else
 		{
-			buffer[(*j)++] = shell->input[shell->i];
+			buffer[shell->j++] = shell->input[shell->i];
 			(shell->i)++;
 		}
-	}
-}
-
-void	read_dquoted_part(char *buffer, int *buf_i, t_shell *shell)
-{
-	char	quote;
-	char	*expanded;
-	int		delta;
-	int		k;
-	char	*tmp_var;
-
-	k = 0;
-	quote = shell->input[shell->i];
-	shell->i++;
-	delta = 1;
-	{
-		while (shell->input[shell->i] && shell->input[shell->i] != quote)
-		{
-			if (shell->input[shell->i] == '\\')
-			{
-				buffer[(*buf_i)] = shell->input[shell->i + 1];
-				(*buf_i)++;
-				shell->i += 2;
-			}
-			if (shell->input[shell->i] == '$')
-			{
-				if (!ft_is_valid_start_varname(&shell->input[shell->i + 1]))
-				{
-					buffer[(*buf_i)++] = '$';
-					shell->i++;
-					continue ;
-				}
-				expanded = expand_one_dollar_var(shell,
-						&shell->input[shell->i]);
-				if (shell->input[shell->i + 1] == '?')
-					delta = 2;
-				else
-				{
-					tmp_var = get_var_key(&shell->input[shell->i + 1]);
-					if (tmp_var)
-					{
-						delta = 1 + ft_strlen(tmp_var);
-						free(tmp_var);
-					}
-					else
-						delta = 1;
-				}
-				if (expanded)
-				{
-					while (expanded[k])
-						buffer[(*buf_i)++] = expanded[k++];
-					k = 0;
-					free(expanded);
-				}
-				shell->i += delta;
-			}
-			else
-			{
-				buffer[*buf_i] = shell->input[shell->i];
-				(*buf_i)++;
-				shell->i++;
-			}
-		}
-		buffer[*buf_i] = '\0';
-		if (shell->input[shell->i] == quote)
-			shell->i++;
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 11:04:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 05:19:09 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/02 04:05:21 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static int	prepare_heredoc(int *fds)
 static void	read_heredoc_input(int *fds, const char *delim, t_command *cmd_list)
 {
 	char	*line;
-	(void)fds;
+
 	while (1)
 	{
 		line = readline("> ");

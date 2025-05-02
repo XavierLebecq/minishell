@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 23:02:51 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/02 05:01:16 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ void	process_input(t_shell *shell)
 	print_tokens(shell);
 	free_token_list(shell);
 	print_command_list(shell->commands);
-	execute(shell->commands, shell, shell->input);
+	execute(shell);
 }
 
 int	handle_prompt_iteration(const char *user, t_shell *shell)

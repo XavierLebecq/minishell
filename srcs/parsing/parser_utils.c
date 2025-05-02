@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 02:55:34 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/17 18:24:12 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/02 05:00:45 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,12 +55,12 @@ int	parse_error_token(t_token *tmp, t_command *cmd_list, t_shell *shell)
 	return (0);
 }
 
-void	execute(t_command *cmds, t_shell *shell, char *input)
+void	execute(t_shell *shell)
 {
-	execute_pipeline(cmds, shell, input);
-	if (cmds)
-		shell->exit_status = cmds->exit_status;
+	execute_pipeline(shell);
+	if (shell->commands)
+		shell->exit_status = shell->commands->exit_status;
 	else
 		shell->exit_status = 1;
-	free_command_list(cmds);
+	free_command_list(shell->commands);
 }

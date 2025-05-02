@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 10:38:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 05:16:17 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/02 04:46:35 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,13 +30,13 @@ static int	check_if_directory(char *full_path, char **env_array)
 }
 
 static void	handle_command_not_found(t_command *cmd, t_env **env_list,
-	char *input)
+	t_shell *shell)
 {
 	ft_putstr_fd("minishell: ", STDERR_FILENO);
 	ft_putstr_fd(cmd->cmd_name, STDERR_FILENO);
 	ft_putstr_fd(": command not found\n", STDERR_FILENO);
 	free_env_list(env_list);
-	free(input);
+	free(shell->input);
 	free_command_list(cmd);
 	exit(127);
 }
@@ -59,7 +59,7 @@ static void	do_execve(char *full_path, t_command *cmd,
 	exit(126);
 }
 
-void	execute_child_process(t_command *cmd, t_env *env_list, char *input)
+void	execute_child_process(t_command *cmd, t_env *env_list, t_shell *shell)
 {
 	char		**env_array;
 	char		*full_path;
@@ -90,12 +90,12 @@ void	execute_child_process(t_command *cmd, t_env *env_list, char *input)
 		if (redir.stdout != -1)
 			close(redir.stdout);
 		free_env_list(&env_list);
-		free(input);
+		free(shell->input);
 		free_command_list(cmd);
 		exit(exit_code);
 	}
 	if (cmd->cmd_name && ft_strcmp(cmd->cmd_name, "..") == 0)
-		handle_command_not_found(cmd, &env_list, input);
+		handle_command_not_found(cmd, &env_list, shell);
 	full_path = find_executable(env_list, cmd->cmd_name);
 	if (!full_path)
 	{
@@ -108,7 +108,7 @@ void	execute_child_process(t_command *cmd, t_env *env_list, char *input)
 		else
 			ft_putstr_fd(": command not found\n", STDERR_FILENO);
 		free_env_list(&env_list);
-		free(input);
+		free(shell->input);
 		free_command_list(cmd);
 		exit(127);
 	}
