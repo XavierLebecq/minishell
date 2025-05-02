@@ -176,3 +176,60 @@ void	read_nquote_part(char *buffer, t_shell *shell,
 		}
 	}
 }
+
+void	read_dquoted_part(char *buffer, t_shell *shell)
+{
+	char	quote;
+	char	*expanded;
+	int		delta;
+	int		k;
+	char	*tmp_var;
+
+	k = 0;
+	quote = shell->input[shell->i++];
+	delta = 1;
+	while (shell->input[shell->i] && shell->input[shell->i] != quote)
+	{
+		if (shell->input[shell->i] == '\\')
+		{
+			buffer[shell->j++] = shell->input[shell->i + 1];
+			shell->i += 2;
+		}
+		if (shell->input[shell->i] == '$')
+		{
+			if (!ft_is_valid_start_varname(&shell->input[shell->i + 1]))
+			{
+				buffer[shell->j++] = '$';
+				shell->i++;
+				continue ;
+			}
+			expanded = expand_one_dollar_var(shell, &shell->input[shell->i]);
+			if (shell->input[shell->i + 1] == '?')
+				delta = 2;
+			else
+			{
+				tmp_var = get_var_key(&shell->input[shell->i + 1]);
+				if (tmp_var)
+				{
+					delta = 1 + ft_strlen(tmp_var);
+					free(tmp_var);
+				}
+				else
+					delta = 1;
+			}
+			if (expanded)
+			{
+				while (expanded[k])
+					buffer[shell->j++] = expanded[k++];
+				k = 0;
+				free(expanded);
+			}
+			shell->i += delta;
+		}
+		else
+			buffer[shell->j++] = shell->input[shell->i++];
+	}
+	buffer[shell->j] = '\0';
+	if (shell->input[shell->i] == quote)
+		shell->i++;
+}
