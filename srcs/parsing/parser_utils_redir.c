@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 22:32:12 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/30 23:48:06 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/05 15:32:38 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	parse_redir_error(const char *token_value)
 	return (0);
 }
 
-static int	create_file_if_needed(const char *filename, int append)
+int	create_file_if_needed(const char *filename, int append)
 {
 	int	fd;
 	int	flags;
@@ -39,37 +39,6 @@ static int	create_file_if_needed(const char *filename, int append)
 	}
 	close(fd);
 	return (0);
-}
-
-static int	parse_redir_assign(t_command *cmd, t_token *tmp, t_token *next)
-{
-	if (tmp->type == TOK_REDIR_OUT)
-	{
-		if (create_file_if_needed(next->value, 0) == -1)
-			return (0);
-		free(cmd->output_file);
-		cmd->output_file = ft_strdup(next->value);
-		cmd->append_mode = 0;
-	}
-	else if (tmp->type == TOK_APPEND)
-	{
-		if (create_file_if_needed(next->value, 1) == -1)
-			return (0);
-		free(cmd->output_file);
-		cmd->output_file = ft_strdup(next->value);
-		cmd->append_mode = 1;
-	}
-	else if (tmp->type == TOK_REDIR_IN)
-	{
-		free(cmd->input_file);
-		cmd->input_file = ft_strdup(next->value);
-	}
-	else if (tmp->type == TOK_HEREDOC)
-	{
-		free(cmd->heredoc_delim);
-		cmd->heredoc_delim = ft_strdup(next->value);
-	}
-	return (1);
 }
 
 int	parse_redirection(t_command *cmd, t_token **tmp, t_shell *shell,

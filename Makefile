@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/05/01 21:47:56 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/05/05 16:06:20 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -45,7 +45,9 @@ SRC_ENV = \
 	env_list/env_conversion.c \
 	env_list/env_list_manip.c \
 	env_list/env_sort.c \
-	env_list/env_print.c
+	env_list/env_print.c \
+	env_list/env_shlvl.c \
+	env_list/env_list_new_node.c
 
 SRC_LEXER = \
 	lexer/lexer.c \
@@ -61,9 +63,12 @@ SRC_LEXER = \
 SRC_PARSING = \
 	parsing/parser.c \
 	parsing/parser_utils2.c \
+	parsing/parser_utils3.c \
 	parsing/parser_utils_redir.c \
 	parsing/parser_utils_pipe.c \
-	parsing/parser_utils.c 
+	parsing/parser_utils.c \
+	parsing/parse_redir_assign.c \
+	parsing/handle_dollar.c
 
 SRC_BUILTINS = \
 	builtins/pwd.c \
@@ -76,7 +81,9 @@ SRC_BUILTINS = \
 	builtins/export.c \
 	builtins/export_utils.c \
 	builtins/builtins.c \
-	builtins/builtins_exec.c
+	builtins/builtins_exec.c \
+	builtins/cd_utils.c \
+	builtins/cd_utils2.c
 
 SRC_EXEC = \
 	execution/execute_command.c \

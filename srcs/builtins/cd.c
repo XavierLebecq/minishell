@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:07 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/30 20:26:23 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/05 14:47:09 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,51 +27,7 @@ static char	*combine_logical_path(const char *oldpwd, const char *path)
 	return (res);
 }
 
-static char	*check_home(t_shell *shell)
-{
-	char	*val;
-
-	val = NULL;
-	val = get_env_value(shell->env_list, "HOME");
-	if (!val || !*val)
-	{
-		ft_putstr_fd("minishell: cd: HOME not set\n", STDERR_FILENO);
-		return (NULL);
-	}
-	return (val);
-}
-
-static char	*get_target_path(t_command *cmd, t_shell *shell)
-{
-	char	*val;
-
-	val = NULL;
-	if (!cmd->args[1] || cmd->args[1][0] == '\0')
-		return (check_home(shell));
-	if (!ft_strcmp(cmd->args[1], "-"))
-	{
-		val = get_env_value(shell->env_list, "OLDPWD");
-		if (!val || !*val)
-		{
-			ft_putstr_fd("minishell: cd: OLDPWD not set\n", STDERR_FILENO);
-			return (NULL);
-		}
-		return (val);
-	}
-	if (cmd->args[1][0] == '~')
-	{
-		val = expand_tilde(shell, cmd->args[1]);
-		if (!val || !*val || !ft_strcmp(val, cmd->args[1]))
-		{
-			ft_putstr_fd("minishell: cd: HOME not set\n", STDERR_FILENO);
-			free(val);
-			return (NULL);
-		}
-	}
-	return (cmd->args[1]);
-}
-
-static int	change_directory_and_display(t_command *cmd, const char *path)
+int	change_directory_and_display(t_command *cmd, const char *path)
 {
 	char	*tmp;
 
@@ -148,33 +104,17 @@ void	ft_cd(t_command *cmd, t_shell *shell)
 	char	*path;
 	char	*oldpwd;
 
-	path = NULL;
-	oldpwd = NULL;
-	if (cmd->args && cmd->args[1] && cmd->args[2])
-	{
-		ft_putstr_fd("minishell: cd: too many arguments\n", STDERR_FILENO);
-		cmd->exit_status = 1;
+	if (cd_too_many_args(cmd))
 		return ;
-	}
 	path = get_target_path(cmd, shell);
 	if (!path)
 	{
 		cmd->exit_status = 1;
 		return ;
 	}
-	oldpwd = getcwd(NULL, 0);
-	if (!oldpwd)
-	{
-		oldpwd = ft_strdup(get_env_value(shell->env_list, "PWD"));
-		if (!oldpwd)
-			oldpwd = ft_strdup("");
-	}
-	if (!change_directory_and_display(cmd, path))
-	{
-		free(oldpwd);
-		cmd->exit_status = 1;
+	oldpwd = cd_get_oldpwd(shell);
+	if (!cd_execute(cmd, path, oldpwd))
 		return ;
-	}
 	update_pwd_and_oldpwd(shell, oldpwd, path);
 	cmd->exit_status = 0;
 }

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/02 05:01:02 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/05 16:09:26 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -192,6 +192,17 @@ void		print_command_list(t_command *cmds);
 void		print_tokens(t_shell *shell);
 void		read_dquoted_part(char *buffer, t_shell *shell);
 int			export_no_equal(const char *arg, t_shell *shell);
+void		adjust_shlvl(t_env *env_list);
+char		*get_target_path(t_command *cmd, t_shell *shell);
+int			cd_too_many_args(t_command *cmd);
+char		*cd_get_oldpwd(t_shell *shell);
+int			cd_execute(t_command *cmd, const char *path, char *oldpwd);
+int			change_directory_and_display(t_command *cmd, const char *path);
+int			check_first_char(const char *word);
+int			parse_redir_assign(t_command *cmd, t_token *tmp, t_token *next);
+int			create_file_if_needed(const char *filename, int append);
+void		handle_dollar(t_shell *shell, const char *input, t_expando *e);
+void		expand_append(t_expando *e, const char *str);
 
 # define TOKEN_BUFFER_SIZE 1024
 # define CLR_RESET "\033[0m"

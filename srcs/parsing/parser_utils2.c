@@ -6,25 +6,11 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 21:24:34 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/29 02:17:13 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/05 14:54:29 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-static int	check_first_char(const char *word)
-{
-	int	i;
-
-	i = 0;
-	if (!word)
-		return (0);
-	if (!word[i])
-		return (0);
-	if (!ft_isalpha(word[i]) && word[i] != '_')
-		return (0);
-	return (1);
-}
 
 static int	is_key_value_assignment(const char *word)
 {

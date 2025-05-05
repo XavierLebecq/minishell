@@ -6,13 +6,13 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+			  */
 /*   Created: 2025/03/21 00:13:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/17 15:24:56 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/05 16:08:57 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static void	expand_append(t_expando *e, const char *str)
+void	expand_append(t_expando *e, const char *str)
 {
 	size_t	len_str;
 	size_t	new_capacity;
@@ -37,42 +37,6 @@ static void	expand_append(t_expando *e, const char *str)
 	ft_memcpy(e->result + e->j, str, len_str);
 	e->j += len_str;
 	e->result[e->j] = '\0';
-}
-
-static void	handle_dollar(t_shell *shell, const char *input, t_expando *e)
-{
-	char	*expanded;
-	int		k;
-	char	*tmp_var;
-
-	if (input[e->i + 1]
-		&& !ft_isalnum(input[e->i + 1])
-		&& input[e->i + 1] != '_'
-		&& input[e->i + 1] != '?')
-	{
-		expand_append(e, "$");
-		e->i++;
-		return ;
-	}
-	expanded = expand_one_dollar_var(shell, &input[e->i]);
-	if (expanded)
-	{
-		expand_append(e, expanded);
-		free(expanded);
-	}
-	k = 1;
-	if (input[e->i + 1] == '?')
-		k = 2;
-	else
-	{
-		tmp_var = get_var_key(&input[e->i + 1]);
-		if (tmp_var)
-		{
-			k = 1 + (int)ft_strlen(tmp_var);
-			free(tmp_var);
-		}
-	}
-	e->i += k;
 }
 
 static void	handle_dollar_quote(const char *input, t_expando *e)
