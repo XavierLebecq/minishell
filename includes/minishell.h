@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/05 22:08:41 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/06 08:50:45 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,6 +106,7 @@ typedef struct s_pipe_data
 	int		nb_pipes;
 	int		**pipes;
 	pid_t	last_pid;
+	int		index;
 }	t_pipe_data;
 
 typedef struct s_waitinfo
@@ -165,8 +166,7 @@ int			handle_output_file(const char *output_file, int append_mode,
 				t_redir *fd);
 int			try_execute_builtin(t_command *cmd, t_shell *shell);
 int			handle_heredoc(const char *delim, t_redir *fd, t_command *cmd_list);
-void		execute_child_process(t_command *cmd, t_env *env_list,
-				t_shell *shell);
+void		execute_child_process(t_shell *shell);
 char		*find_executable(t_env *env_list, const char *cmd_name);
 void		close_all_pipes(int **pipes, int nb_pipes);
 int			close_all_pipes_and_free(int **pipes, int nb_pipes);

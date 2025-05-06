@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/05 20:59:29 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/06 07:44:56 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ static void	child_routine(t_shell *shell, t_redir *redir)
 		dup2(redir->stdout, STDOUT_FILENO);
 	close_all_fd();
 	if (!try_execute_builtin(shell->commands, shell))
-		execute_child_process(shell->commands, shell->env_list, shell);
+		execute_child_process(shell);
 	free_env_list(&shell->env_list);
 	status = shell->commands->exit_status;
 	free_command_list(shell->commands);

@@ -1,0 +1,9 @@
+Makefile
+README.md
+docs
+includes
+libft
+minishell
+srcs
+test1.txt
+tests
