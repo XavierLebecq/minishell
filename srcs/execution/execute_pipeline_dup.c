@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   _dup.c                             :+:      :+:    :+:   */
+/*   execute_pipeline_dup.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 06:43:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/02 04:29:26 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/05 18:45:50 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,8 +58,7 @@ void	child_procedure(t_command *cmd, t_shell *shell, t_command *cmd_list)
 	exit(status);
 }
 
-int	init_pipes_and_fork(int **pipes, int nb_pipes,
-	t_shell *shell, pid_t *last_pid)
+int	init_pipes_and_fork(t_pipe_data *pinfo, t_shell *shell)
 {
 	t_command	*current;
 	pid_t		pid;
@@ -87,7 +86,7 @@ int	init_pipes_and_fork(int **pipes, int nb_pipes,
 		if (pid < 0)
 		{
 			perror("fork");
-			return (close_all_pipes_and_free(pipes, nb_pipes));
+			return (close_all_pipes_and_free(pinfo->pipes, pinfo->nb_pipes));
 		}
 		if (pid == 0)
 		{
@@ -101,10 +100,10 @@ int	init_pipes_and_fork(int **pipes, int nb_pipes,
 				close(redir.stdout);
 			signal(SIGINT, SIG_DFL);
 			signal(SIGQUIT, SIG_DFL);
-			handle_dup_pipes(pipes, nb_pipes, i);
+			handle_dup_pipes(pinfo->pipes, pinfo->nb_pipes, i);
 			child_procedure(current, shell, shell->commands);
 		}
-		*last_pid = pid;
+		pinfo->last_pid = pid;
 		current = current->next;
 		i++;
 	}

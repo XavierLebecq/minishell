@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 19:10:54 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/30 01:38:31 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/05 22:09:52 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,42 +32,43 @@ int	init_pipes(int nb_pipes, int ***pipes)
 	return (0);
 }
 
-void	wait_all_children(int nb_cmds, t_command *cmd_list, t_shell *shell,
-	pid_t last_pid)
+static void	handle_status(t_waitinfo *winfo, pid_t last_pid, t_shell *shell)
 {
-	int		i;
-	int		status;
-	pid_t	pid;
-	int		sig;
-	bool	sigint_occurred;
+	int	sig;
 
-	sigint_occurred = false;
-	(void)shell;
+	if (WIFSIGNALED(winfo->status))
+	{
+		sig = WTERMSIG(winfo->status);
+		if (sig == SIGINT)
+			winfo->sigint_occurred = true;
+		if (winfo->pid == last_pid)
+			shell->commands->exit_status = 128 + sig;
+		if (sig == SIGQUIT && winfo->pid == last_pid)
+		{
+			ft_putstr_fd("^\\Quit", STDERR_FILENO);
+			if (WCOREDUMP(winfo->status))
+				ft_putstr_fd(" (core dumped)", STDERR_FILENO);
+			ft_putchar_fd('\n', STDERR_FILENO);
+		}
+	}
+	else if (WIFEXITED(winfo->status) && winfo->pid == last_pid)
+		shell->commands->exit_status = WEXITSTATUS(winfo->status);
+}
+
+void	wait_all_children(int nb_cmds, t_shell *shell, pid_t last_pid)
+{
+	t_waitinfo	winfo;
+	int			i;
+
+	ft_bzero(&winfo, sizeof(t_waitinfo));
 	i = 0;
-	status = 0;
 	while (i < nb_cmds)
 	{
-		pid = wait(&status);
-		if (WIFSIGNALED(status))
-		{
-			sig = WTERMSIG(status);
-			if (sig == SIGINT)
-				sigint_occurred = true;
-			if (pid == last_pid)
-				cmd_list->exit_status = 128 + sig;
-			if (sig == SIGQUIT && pid == last_pid)
-			{
-				ft_putstr_fd("^\\Quit", STDERR_FILENO);
-				if (WCOREDUMP(status))
-					ft_putstr_fd(" (core dumped)", STDERR_FILENO);
-				ft_putchar_fd('\n', STDERR_FILENO);
-			}
-		}
-		else if (WIFEXITED(status) && pid == last_pid)
-			cmd_list->exit_status = WEXITSTATUS(status);
+		winfo.pid = wait(&winfo.status);
+		handle_status(&winfo, last_pid, shell);
 		i++;
 	}
-	if (sigint_occurred)
+	if (winfo.sigint_occurred)
 		ft_putchar_fd('\n', STDERR_FILENO);
 	setup_signals();
 }

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/05 16:09:26 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/05 22:08:41 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,6 +101,20 @@ typedef struct s_redir
 	int	stdout;
 }	t_redir;
 
+typedef struct s_pipe_data
+{
+	int		nb_pipes;
+	int		**pipes;
+	pid_t	last_pid;
+}	t_pipe_data;
+
+typedef struct s_waitinfo
+{
+	pid_t	pid;
+	int		status;
+	bool	sigint_occurred;
+}	t_waitinfo;
+
 bool		ft_is_valid_start_varname(const char *str);
 void		handle_sigint(int sig);
 void		handle_sigquit(int sig);
@@ -156,11 +170,9 @@ void		execute_child_process(t_command *cmd, t_env *env_list,
 char		*find_executable(t_env *env_list, const char *cmd_name);
 void		close_all_pipes(int **pipes, int nb_pipes);
 int			close_all_pipes_and_free(int **pipes, int nb_pipes);
-int			init_pipes_and_fork(int **pipes,
-				int nb_pipes, t_shell *shell, pid_t *last_pid);
+int			init_pipes_and_fork(t_pipe_data *pinfo, t_shell *shell);
 void		free_pipes_array(int **pipes, int nb_pipes);
-void		wait_all_children(int nb_cmds, t_command *cmds, t_shell *shell,
-				pid_t last_pid);
+void		wait_all_children(int nb_cmds, t_shell *shell, pid_t last_pid);
 int			get_command_count(t_command *cmd_list);
 void		ft_colon(t_command *cmd, t_shell *shell);
 void		ft_exclamation(t_command *cmd, t_shell *shell);
@@ -203,6 +215,7 @@ int			parse_redir_assign(t_command *cmd, t_token *tmp, t_token *next);
 int			create_file_if_needed(const char *filename, int append);
 void		handle_dollar(t_shell *shell, const char *input, t_expando *e);
 void		expand_append(t_expando *e, const char *str);
+void		cleanup_child_and_exit(int exit_code);
 
 # define TOKEN_BUFFER_SIZE 1024
 # define CLR_RESET "\033[0m"

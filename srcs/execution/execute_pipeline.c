@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 12:10:18 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/02 04:59:26 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/05 21:36:31 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,29 +20,27 @@ static int	handle_single_command(t_shell *shell)
 
 static int	handle_multi_command(t_shell *shell, int nb_cmds)
 {
-	int		nb_pipes;
-	int		**pipes;
-	int		ret;
-	pid_t	last_pid;
+	t_pipe_data	p;
+	int			ret;
 
-	last_pid = 1;
-	nb_pipes = nb_cmds - 1;
-	ret = init_pipes(nb_pipes, &pipes);
+	p.last_pid = 1;
+	p.nb_pipes = nb_cmds - 1;
+	ret = init_pipes(p.nb_pipes, &p.pipes);
 	if (ret == -1)
 	{
-		free_pipes_array(pipes, nb_pipes);
+		free_pipes_array(p.pipes, p.nb_pipes);
 		return (-1);
 	}
-	ret = init_pipes_and_fork(pipes, nb_pipes, shell, &last_pid);
+	ret = init_pipes_and_fork(&p, shell);
 	if (ret == -1)
 	{
-		close_all_pipes(pipes, nb_pipes);
-		free_pipes_array(pipes, nb_pipes);
+		close_all_pipes(p.pipes, p.nb_pipes);
+		free_pipes_array(p.pipes, p.nb_pipes);
 		return (-1);
 	}
-	close_all_pipes(pipes, nb_pipes);
-	wait_all_children(nb_cmds, shell->commands, shell, last_pid);
-	free_pipes_array(pipes, nb_pipes);
+	close_all_pipes(p.pipes, p.nb_pipes);
+	wait_all_children(nb_cmds, shell, p.last_pid);
+	free_pipes_array(p.pipes, p.nb_pipes);
 	return (0);
 }
 
