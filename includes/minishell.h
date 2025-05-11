@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/11 03:27:10 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/11 05:10:03 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,6 +107,12 @@ typedef struct s_pipe
 	int	nb_pipes;
 	int	index;
 }	t_pipe;
+
+typedef struct s_wait_flags
+{
+	pid_t	last_pid;
+	bool	*sigint_occurred;
+}	t_wait_flags;
 
 bool		ft_is_valid_start_varname(const char *str);
 void		handle_sigint(int sig);
