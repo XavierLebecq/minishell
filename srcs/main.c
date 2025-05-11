@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/02 05:01:16 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/10 23:55:36 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,11 @@ void	process_input(t_shell *shell)
 		return ;
 	shell->commands = parser(shell);
 	if (!shell->commands)
+	{
+		free_token_list(shell);
+		shell->tokens = NULL;
 		return ;
+	}
 	print_tokens(shell);
 	free_token_list(shell);
 	print_command_list(shell->commands);
