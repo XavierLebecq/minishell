@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 15:25:48 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/02 08:07:01 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/11 09:03:55 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,16 +82,14 @@ static void	ft_je_code_sans_chatgpt(char *expanded, char *buffer,
 }
 
 void	read_nquote_part(char *buffer, t_shell *shell,
-			int *empty_buffer)
+			int *empty_buffer, t_expand *expand)
 {
-	int			k;
-	int			delta;
-	char		*expanded;
-	char		*tmp_var;
 	char		tmp[2];
 
-	k = 0;
-	delta = 0;
+	expand->k = 0;
+	expand->delta = 0;
+	expand->expanded = NULL;
+	expand->tmp_var = NULL;
 	while (shell->input[shell->i] && shell->input[shell->i] != ' ' && \
 		shell->input[shell->i] != '"' && shell->input[shell->i] != '\'' && \
 		shell->input[shell->i] != '\t' && shell->input[shell->i] != '>' && \
@@ -120,9 +118,7 @@ void	read_nquote_part(char *buffer, t_shell *shell,
 				shell->i += 2;
 			}
 			else
-			{
 				shell->i++;
-			}
 			continue ;
 		}
 		if (shell->input[shell->i] == '$')
@@ -141,33 +137,34 @@ void	read_nquote_part(char *buffer, t_shell *shell,
 				(shell->i)++;
 				continue ;
 			}
-			expanded = expand_one_dollar_var(shell, &shell->input[shell->i]);
+			expand->expanded = expand_one_dollar_var(shell,
+				&shell->input[shell->i]);
 			if (shell->input[shell->i + 1] == '?')
-				delta = 2;
+				expand->delta = 2;
 			else
 			{
-				tmp_var = get_var_key(&shell->input[shell->i + 1]);
-				if (tmp_var)
+				expand->tmp_var = get_var_key(&shell->input[shell->i + 1]);
+				if (expand->tmp_var)
 				{
-					delta = 1 + ft_strlen(tmp_var);
-					free(tmp_var);
+					expand->delta = 1 + ft_strlen(expand->tmp_var);
+					free(expand->tmp_var);
 				}
 				else
-					delta = 1;
+					expand->delta = 1;
 			}
-			if (expanded && ft_strchr(expanded, ' ') == NULL)
+			if (expand->expanded && ft_strchr(expand->expanded, ' ') == NULL)
 			{
-				k = 0;
-				while (expanded[k])
-					buffer[shell->j++] = expanded[k++];
+				expand->k = 0;
+				while (expand->expanded[expand->k])
+					buffer[shell->j++] = expand->expanded[expand->k++];
 			}
-			else if (expanded)
+			else if (expand->expanded)
 			{
-				ft_je_code_sans_chatgpt(expanded, buffer, shell,
+				ft_je_code_sans_chatgpt(expand->expanded, buffer, shell,
 					empty_buffer);
 			}
-			free(expanded);
-			shell->i += delta;
+			free(expand->expanded);
+			shell->i += expand->delta;
 		}
 		else
 		{
@@ -177,18 +174,14 @@ void	read_nquote_part(char *buffer, t_shell *shell,
 	}
 }
 
-void	read_dquoted_part(char *buffer, t_shell *shell)
+void	read_dquoted_part(char *buffer, t_shell *shell, t_expand *expand)
 {
-	char	quote;
-	char	*expanded;
-	int		delta;
-	int		k;
-	char	*tmp_var;
-
-	k = 0;
-	quote = shell->input[shell->i++];
-	delta = 1;
-	while (shell->input[shell->i] && shell->input[shell->i] != quote)
+	expand->quote = shell->input[shell->i++];
+	expand->delta = 1;
+	expand->k = 0;
+	expand->expanded = NULL;
+	expand->tmp_var = NULL;
+	while (shell->input[shell->i] && shell->input[shell->i] != expand->quote)
 	{
 		if (shell->input[shell->i] == '\\')
 		{
@@ -203,33 +196,34 @@ void	read_dquoted_part(char *buffer, t_shell *shell)
 				shell->i++;
 				continue ;
 			}
-			expanded = expand_one_dollar_var(shell, &shell->input[shell->i]);
+			expand->expanded = expand_one_dollar_var(shell, \
+				&shell->input[shell->i]);
 			if (shell->input[shell->i + 1] == '?')
-				delta = 2;
+				expand->delta = 2;
 			else
 			{
-				tmp_var = get_var_key(&shell->input[shell->i + 1]);
-				if (tmp_var)
+				expand->tmp_var = get_var_key(&shell->input[shell->i + 1]);
+				if (expand->tmp_var)
 				{
-					delta = 1 + ft_strlen(tmp_var);
-					free(tmp_var);
+					expand->delta = 1 + ft_strlen(expand->tmp_var);
+					free(expand->tmp_var);
 				}
 				else
-					delta = 1;
+					expand->delta = 1;
 			}
-			if (expanded)
+			if (expand->expanded)
 			{
-				while (expanded[k])
-					buffer[shell->j++] = expanded[k++];
-				k = 0;
-				free(expanded);
+				while (expand->expanded[expand->k])
+					buffer[shell->j++] = expand->expanded[expand->k++];
+				expand->k = 0;
+				free(expand->expanded);
 			}
-			shell->i += delta;
+			shell->i += expand->delta;
 		}
 		else
 			buffer[shell->j++] = shell->input[shell->i++];
 	}
 	buffer[shell->j] = '\0';
-	if (shell->input[shell->i] == quote)
+	if (shell->input[shell->i] == expand->quote)
 		shell->i++;
 }

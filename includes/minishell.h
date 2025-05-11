@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/11 05:10:03 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/11 07:35:32 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,12 +114,21 @@ typedef struct s_wait_flags
 	bool	*sigint_occurred;
 }	t_wait_flags;
 
+typedef struct s_expand
+{
+	char	quote;
+	char	*expanded;
+	int		delta;
+	int		k;
+	char	*tmp_var;
+}	t_expand;
+
 bool		ft_is_valid_start_varname(const char *str);
 void		handle_sigint(int sig);
 void		handle_sigquit(int sig);
 void		setup_signals(void);
 void		read_nquote_part(char *buffer, t_shell *shell,
-				int *empty_buffer);
+				int *empty_buffer, t_expand *expand);
 void		read_squoted_part(t_shell *shell, char *buffer);
 int			handle_input(const char *input, int *i, t_shell *shell);
 int			handle_prompt_iteration(const char *user, t_shell *shell);
@@ -203,7 +212,8 @@ int			init_pipes(int nb_pipes, int ***pipes);
 int			execute_command(t_shell *shell);
 void		print_command_list(t_command *cmds);
 void		print_tokens(t_shell *shell);
-void		read_dquoted_part(char *buffer, t_shell *shell);
+void		read_dquoted_part(char *buffer, t_shell *shell,
+				t_expand *expand);
 int			export_no_equal(const char *arg, t_shell *shell);
 void		adjust_shlvl(t_env *env_list);
 char		*get_target_path(t_command *cmd, t_shell *shell);
