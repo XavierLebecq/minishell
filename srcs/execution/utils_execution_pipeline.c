@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 19:10:54 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/11 05:04:45 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/12 19:34:44 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,12 +45,13 @@ static void	handle_signal_status(int status, pid_t pid, t_command *cmd, \
 		cmd->exit_status = 128 + sig;
 		if (sig == SIGQUIT)
 		{
-			ft_putstr_fd("^\\Quit", STDERR_FILENO);
+			ft_putstr_fd("Quit", STDERR_FILENO);
 			if (WCOREDUMP(status))
 				ft_putstr_fd(" (core dumped)", STDERR_FILENO);
 			ft_putchar_fd('\n', STDERR_FILENO);
 		}
 	}
+
 }
 
 void	wait_all_children(int nb_cmds, t_command *cmd_list, t_shell *shell,

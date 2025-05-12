@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 21:46:56 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/11 07:34:40 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/12 18:52:18 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ char	*read_word(t_shell *shell)
 	empty_buffer = 0;
 	ft_bzero(buffer, TOKEN_BUFFER_SIZE);
 	fill_buffer(shell, buffer, &empty_buffer, &expand);
-	if (empty_buffer || ft_strlen(buffer) >= 0)
+	if (empty_buffer || ft_strlen(buffer) > 0)
 	{
 		word = ft_strdup(buffer);
 		if (!word)
