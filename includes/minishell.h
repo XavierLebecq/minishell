@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/11 07:35:32 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/12 05:20:29 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,6 +122,12 @@ typedef struct s_expand
 	int		k;
 	char	*tmp_var;
 }	t_expand;
+
+typedef struct s_expand_helper
+{
+	char	**tableau;
+	int		x;
+}	t_expand_helper;
 
 bool		ft_is_valid_start_varname(const char *str);
 void		handle_sigint(int sig);
