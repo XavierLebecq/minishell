@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 10:38:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/11 05:53:26 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/13 02:32:58 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,7 +102,7 @@ static void	handle_no_executable_found(t_command *cmd, t_env **env_list, \
 		ft_putstr_fd(": command not found\n", STDERR_FILENO);
 	free_env_list(env_list);
 	free(shell->input);
-	free_command_list(cmd);
+	free_command_list(shell->commands);
 	exit(127);
 }
 
