@@ -51,7 +51,6 @@ static void	handle_signal_status(int status, pid_t pid, t_command *cmd, \
 			ft_putchar_fd('\n', STDERR_FILENO);
 		}
 	}
-
 }
 
 void	wait_all_children(int nb_cmds, t_command *cmd_list, t_shell *shell,

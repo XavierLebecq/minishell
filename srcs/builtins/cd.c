@@ -77,9 +77,9 @@ static void	update_pwd_and_oldpwd(t_shell *shell, char *oldpwd,
 	newpwd = getcwd(NULL, 0);
 	if (!newpwd)
 	{
-		ft_putstr_fd("cd: error retrieving current directory: getcwd: cannot \
-			access parent directories: No such file or directory\n",
-			STDERR_FILENO);
+		ft_putstr_fd("cd: error retrieving current directory: getcwd: "
+			"cannot access parent directories: No such file or "
+			"directory\n", STDERR_FILENO);
 		temp = get_env_value(shell->env_list, "PWD");
 		if (!temp)
 			temp = "";

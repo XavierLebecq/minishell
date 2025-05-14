@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 15:25:48 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/12 05:21:18 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/14 01:16:16 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -192,7 +192,7 @@ void	read_nquote_part(char *buffer, t_shell *shell,
 	expand->delta = 0;
 	expand->expanded = NULL;
 	expand->tmp_var = NULL;
-	while (shell->input[shell->i] && !ft_strchr(" \t><'\"",
+	while (shell->input[shell->i] && !ft_strchr(" |\t><'\"",
 			shell->input[shell->i]))
 	{
 		if (handle_parens(shell, buffer))
