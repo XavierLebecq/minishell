@@ -6,11 +6,44 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 19:10:54 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/12 19:34:44 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/14 20:50:20 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	is_builtin(char *name)
+{
+	t_builtin	*builtins;
+	int			i;
+
+	if (!name)
+		return (0);
+	builtins = get_builtins();
+	i = 0;
+	while (builtins[i].name)
+	{
+		if (ft_strcmp(name, builtins[i].name) == 0)
+			return (1);
+		i++;
+	}
+	return (0);
+}
+
+void	cleanup_child_and_exit(int exit_code, t_shell *shell)
+{
+	if (shell->env_list)
+		free_env_list(&shell->env_list);
+	if (shell->commands)
+		free_command_list(shell->commands);
+	if (shell->input)
+	{
+		free(shell->input);
+		shell->input = NULL;
+	}
+	close_all_fd();
+	exit(exit_code);
+}
 
 int	init_pipes(int nb_pipes, int ***pipes)
 {

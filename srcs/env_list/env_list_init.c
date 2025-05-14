@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 11:11:38 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/05 15:06:55 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/14 19:37:53 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,23 @@ static t_env	*env_list_create_node_from_str(char *env_str)
 	return (free(key), free(value), new_node);
 }
 
+void	env_list_add_back(t_env	**lst, t_env *new_node)
+{
+	t_env	*tmp;
+
+	if (!lst || !new_node)
+		return ;
+	if (*lst == NULL)
+	{
+		*lst = new_node;
+		return ;
+	}
+	tmp = *lst;
+	while (tmp->next)
+		tmp = tmp->next;
+	tmp->next = new_node;
+}
+
 t_env	*env_list_init(char **envp)
 {
 	t_env	*env_list;
@@ -83,21 +100,4 @@ t_env	*env_list_init(char **envp)
 		init_minimal_env_posix(&env_list);
 	adjust_shlvl(env_list);
 	return (env_list);
-}
-
-void	env_list_add_back(t_env	**lst, t_env *new_node)
-{
-	t_env	*tmp;
-
-	if (!lst || !new_node)
-		return ;
-	if (*lst == NULL)
-	{
-		*lst = new_node;
-		return ;
-	}
-	tmp = *lst;
-	while (tmp->next)
-		tmp = tmp->next;
-	tmp->next = new_node;
 }

@@ -6,39 +6,11 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 06:43:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/13 23:57:10 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/14 20:56:39 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-void	handle_dup_pipes(int **pipes, int nb_pipes, int i)
-{
-	if (i > 0)
-	{
-		if (dup2(pipes[i - 1][0], STDIN_FILENO) < 0)
-			perror("dup2 in");
-	}
-	if (i < nb_pipes)
-	{
-		if (dup2(pipes[i][1], STDOUT_FILENO) < 0)
-			perror("dup2 out");
-	}
-	close_all_pipes(pipes, nb_pipes);
-	free_pipes_array(pipes, nb_pipes);
-}
-
-int	redirects_and_heredoc(t_command *cmd, t_redir *fd)
-{
-	if (cmd->heredoc_delim && handle_heredoc(cmd->heredoc_delim, fd, cmd) < 0)
-		return (-1);
-	if (cmd->input_file && handle_input_file(cmd->input_file, fd) < 0)
-		return (-1);
-	if (cmd->output_file
-		&& handle_output_file(cmd->output_file, cmd->append_mode, fd) < 0)
-		return (-1);
-	return (0);
-}
 
 void	child_procedure(t_command *cmd, t_shell *shell, t_command *cmd_list)
 {
@@ -56,21 +28,6 @@ void	child_procedure(t_command *cmd, t_shell *shell, t_command *cmd_list)
 	free_env_list(&shell->env_list);
 	free_command_list(cmd_list);
 	exit(status);
-}
-
-static int	setup_redirections(t_command *cmd, t_redir *redir)
-{
-	redir->stdin = -1;
-	redir->stdout = -1;
-	if (redirects_and_heredoc(cmd, redir) < 0)
-	{
-		if (redir->stdin != -1)
-			close(redir->stdin);
-		if (redir->stdout != -1)
-			close(redir->stdout);
-		return (-1);
-	}
-	return (0);
 }
 
 static void	run_child_process(t_command *cmd, t_shell *shell, t_redir *redir, \

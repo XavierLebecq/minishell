@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/12 05:20:29 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/14 21:18:24 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -232,6 +232,24 @@ int			parse_redir_assign(t_command *cmd, t_token *tmp, t_token *next);
 int			create_file_if_needed(const char *filename, int append);
 void		handle_dollar(t_shell *shell, const char *input, t_expando *e);
 void		expand_append(t_expando *e, const char *str);
+void		handle_nquote_dollar(char *buffer, t_shell *shell, t_expand *expand,
+				int *empty_buffer);
+void		handle_leading_space(char *buffer, t_shell *shell,
+				t_expand_helper *exp, int *empty_buffer);
+void		handle_no_leading_space(char *buffer, t_shell *shell,
+				t_expand_helper *exp);
+void		handle_middle_and_end(char *buffer, t_shell *shell,
+				t_expand_helper *exp, bool is_space_end);
+void		cleanup_child_and_exit(int exit_code, t_shell *shell);
+int			is_builtin(char *name);
+void		handle_dup_pipes(int **pipes, int nb_pipes, int i);
+int			setup_redirections(t_command *cmd, t_redir *redir);
+void		do_execve(char *full_path, t_command *cmd,
+				char **env_array, t_env **env_list);
+void		handle_stat_fail(char *path, t_command *cmd, t_env **env_list, \
+				char **env_array);
+void		handle_no_permission(char *path, t_command *cmd, t_env **env_list, \
+				char **env_array);
 
 # define TOKEN_BUFFER_SIZE 1024
 # define CLR_RESET "\033[0m"

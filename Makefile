@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/05/05 16:06:20 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/05/14 21:18:52 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -36,7 +36,7 @@ SRC_UTILS = \
 	utils/utils.c \
 	utils/utils_free.c \
 	utils/close_fd.c \
-	debug.c \
+	.debug.c \
 	signals.c
 
 SRC_ENV = \
@@ -58,7 +58,10 @@ SRC_LEXER = \
 	lexer/expansions_dollars.c \
 	lexer/expansions_dollars2.c \
 	lexer/expansions_tilde.c \
-	lexer/read_word.c
+	lexer/read_word.c \
+	lexer/read_nquote_part.c \
+	lexer/handle_nquote_dollar.c \
+	lexer/handle_nquote.c
 
 SRC_PARSING = \
 	parsing/parser.c \
@@ -94,7 +97,9 @@ SRC_EXEC = \
 	execution/utils_execution_pipeline.c \
 	execution/find_executable.c \
 	execution/multiline_input.c \
-	execution/execute_pipeline_dup.c
+	execution/execute_pipeline_dup.c \
+	execution/utils_redirections.c \
+	execution/child_process2.c
 
 SRC_FILES = \
 	$(MAIN_FILE) \

@@ -6,44 +6,11 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/14 02:37:26 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/14 20:50:10 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-int	is_builtin(char *name)
-{
-	t_builtin	*builtins;
-	int			i;
-
-	if (!name)
-		return (0);
-	builtins = get_builtins();
-	i = 0;
-	while (builtins[i].name)
-	{
-		if (ft_strcmp(name, builtins[i].name) == 0)
-			return (1);
-		i++;
-	}
-	return (0);
-}
-
-static void	cleanup_child_and_exit(int exit_code, t_shell *shell)
-{
-	if (shell->env_list)
-		free_env_list(&shell->env_list);
-	if (shell->commands)
-		free_command_list(shell->commands);
-	if (shell->input)
-	{
-		free(shell->input);
-		shell->input = NULL;
-	}
-	close_all_fd();
-	exit(exit_code);
-}
 
 static void	execute_in_child(t_shell *shell, t_redir *redir)
 {

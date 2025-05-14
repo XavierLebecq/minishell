@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 10:38:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/13 23:51:39 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/14 21:45:46 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,25 @@ static int	check_if_directory(char *full_path, char **env_array)
 	return (0);
 }
 
+static void	handle_no_executable_found(t_command *cmd, t_env **env_list, \
+				char *cmd_name, t_shell *shell)
+{
+	char	*path_env;
+
+	path_env = get_env_value(*env_list, "PATH");
+	ft_putstr_fd("minishell: ", STDERR_FILENO);
+	ft_putstr_fd(cmd_name, STDERR_FILENO);
+	if ((!path_env || !*path_env) || (cmd_name && \
+				ft_strchr(cmd->cmd_name, '/')))
+		ft_putstr_fd(": No such file or directory\n", STDERR_FILENO);
+	else
+		ft_putstr_fd(": command not found\n", STDERR_FILENO);
+	free_env_list(env_list);
+	free(shell->input);
+	free_command_list(shell->commands);
+	exit(127);
+}
+
 static void	handle_command_not_found(t_command *cmd, t_env **env_list,
 	t_shell *shell)
 {
@@ -39,24 +58,6 @@ static void	handle_command_not_found(t_command *cmd, t_env **env_list,
 	free(shell->input);
 	free_command_list(cmd);
 	exit(127);
-}
-
-static void	do_execve(char *full_path, t_command *cmd,
-	char **env_array, t_env **env_list)
-{
-	rl_clear_history();
-	signal(SIGINT, SIG_DFL);
-	signal(SIGQUIT, SIG_DFL);
-	execve(full_path, cmd->args, env_array);
-	ft_putstr_fd("minishell: ", STDERR_FILENO);
-	ft_putstr_fd(full_path, STDERR_FILENO);
-	ft_putstr_fd(": ", STDERR_FILENO);
-	perror("");
-	free(full_path);
-	free_str_array(env_array);
-	free_env_list(env_list);
-	free_command_list(cmd);
-	exit(126);
 }
 
 static void	handle_empty_cmd_name(t_command *cmd, t_env *env_list, \
@@ -85,51 +86,6 @@ static void	handle_empty_cmd_name(t_command *cmd, t_env *env_list, \
 	free(shell->input);
 	free_command_list(cmd);
 	exit(exit_code);
-}
-
-static void	handle_no_executable_found(t_command *cmd, t_env **env_list, \
-				char *cmd_name, t_shell *shell)
-{
-	char	*path_env;
-
-	path_env = get_env_value(*env_list, "PATH");
-	ft_putstr_fd("minishell: ", STDERR_FILENO);
-	ft_putstr_fd(cmd_name, STDERR_FILENO);
-	if ((!path_env || !*path_env) || (cmd_name && \
-				ft_strchr(cmd->cmd_name, '/')))
-		ft_putstr_fd(": No such file or directory\n", STDERR_FILENO);
-	else
-		ft_putstr_fd(": command not found\n", STDERR_FILENO);
-	free_env_list(env_list);
-	free(shell->input);
-	free_command_list(shell->commands);
-	exit(127);
-}
-
-static void	handle_stat_fail(char *path, t_command *cmd, t_env **env_list, \
-								char **env_array)
-{
-	ft_putstr_fd("minishell: ", STDERR_FILENO);
-	ft_putstr_fd(path, STDERR_FILENO);
-	ft_putendl_fd(": No such file or directory", STDERR_FILENO);
-	free_str_array(env_array);
-	free(path);
-	free_env_list(env_list);
-	free_command_list(cmd);
-	exit(127);
-}
-
-static void	handle_no_permission(char *path, t_command *cmd, t_env **env_list, \
-									char **env_array)
-{
-	ft_putstr_fd("minishell: ", STDERR_FILENO);
-	ft_putstr_fd(path, STDERR_FILENO);
-	ft_putendl_fd(": Permission denied", STDERR_FILENO);
-	free_str_array(env_array);
-	free(path);
-	free_env_list(env_list);
-	free_command_list(cmd);
-	exit(126);
 }
 
 void	execute_child_process(t_command *cmd, t_env *env_list, t_shell *shell)
