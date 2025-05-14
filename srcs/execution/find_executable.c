@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 13:06:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/30 01:27:38 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/14 22:29:09 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static char	*check_direct_path(const char *cmd)
 {
 	if (ft_strchr(cmd, '/'))
 	{
-		if (access(cmd, X_OK) == 0)
+		if (access(cmd, F_OK) == 0)
 			return (ft_strdup(cmd));
 		return (NULL);
 	}
@@ -64,7 +64,7 @@ static char	*search_in_paths(char **paths, const char *cmd)
 			free_str_array(paths);
 			return (NULL);
 		}
-		if (access(try_path, X_OK) == 0)
+		if (access(try_path, F_OK) == 0)
 		{
 			free_str_array(paths);
 			return (try_path);
