@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/05/14 21:18:52 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/05/15 05:24:28 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -133,7 +133,6 @@ clean:
 	@echo "$(GREEN)Cleaned object files.$(RESET)"
 
 fclean: clean
-	$(MAKE) fclean -C $(LIBFT_DIR)
 	$(RM) $(NAME)
 	@echo "$(GREEN)Fully cleaned $(NAME).$(RESET)"
 

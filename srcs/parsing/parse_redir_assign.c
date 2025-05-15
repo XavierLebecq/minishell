@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/05 15:20:25 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/05 15:40:24 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/15 05:24:14 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,12 @@ static int	handle_append(t_command *cmd, const char *value)
 
 static int	handle_redir_in(t_command *cmd, const char *value)
 {
+	if (access(value, F_OK) != 0)
+	{
+		perror(value);
+		cmd->exit_status = 1;
+		return (0);
+	}
 	free(cmd->input_file);
 	cmd->input_file = ft_strdup(value);
 	return (1);
