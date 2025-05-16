@@ -12,14 +12,14 @@
 
 #include "minishell.h"
 
-void	handle_dup_pipes(int **pipes, int nb_pipes, int i)
+void	handle_dup_pipes(int **pipes, int nb_pipes, int i, t_command *cmd)
 {
-	if (i > 0)
+	if (i > 0 && cmd->input_file == NULL && cmd->heredoc_delim == NULL)
 	{
 		if (dup2(pipes[i - 1][0], STDIN_FILENO) < 0)
 			perror("dup2 in");
 	}
-	if (i < nb_pipes)
+	if (i < nb_pipes && cmd->output_file == NULL)
 	{
 		if (dup2(pipes[i][1], STDOUT_FILENO) < 0)
 			perror("dup2 out");

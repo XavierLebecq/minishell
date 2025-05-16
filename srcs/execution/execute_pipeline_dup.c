@@ -43,7 +43,7 @@ static void	run_child_process(t_command *cmd, t_shell *shell, t_redir *redir, \
 		close(redir->stdout);
 	signal(SIGINT, SIG_DFL);
 	signal(SIGQUIT, SIG_DFL);
-	handle_dup_pipes(pipes_s->pipes, pipes_s->nb_pipes, pipes_s->index);
+	handle_dup_pipes(pipes_s->pipes, pipes_s->nb_pipes, pipes_s->index, cmd);
 	child_procedure(cmd, shell, shell->commands);
 }
 

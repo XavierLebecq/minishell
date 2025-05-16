@@ -242,7 +242,7 @@ void		handle_middle_and_end(char *buffer, t_shell *shell,
 				t_expand_helper *exp, bool is_space_end);
 void		cleanup_child_and_exit(int exit_code, t_shell *shell);
 int			is_builtin(char *name);
-void		handle_dup_pipes(int **pipes, int nb_pipes, int i);
+void		handle_dup_pipes(int **pipes, int nb_pipes, int i, t_command *cmd);
 int			setup_redirections(t_command *cmd, t_redir *redir);
 void		do_execve(char *full_path, t_command *cmd,
 				char **env_array, t_env **env_list);
