@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 00:28:56 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 21:57:15 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/19 21:54:32 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static t_token	*create_token(char *value, t_tok_type type)
 {
 	t_token	*new_token;
 
-	new_token = (t_token *)malloc(sizeof(t_token));
+	new_token = (t_token *)ft_calloc(sizeof(t_token), 1);
 	if (!new_token)
 		return (NULL);
 	new_token->value = value;
@@ -71,4 +71,16 @@ void	lexer_add(t_shell *shell, const char *str, t_tok_type type)
 		return ;
 	}
 	add_token(&shell->tokens, new);
+}
+
+t_token	*get_last_token(t_token *list)
+{
+	t_token	*tmp;
+
+	tmp = list;
+	if (!tmp)
+		return (NULL);
+	while (tmp->next)
+		tmp = tmp->next;
+	return (tmp);
 }

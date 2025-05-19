@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 15:06:55 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/19 22:06:08 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,7 @@ typedef struct s_token
 {
 	char			*value;
 	t_tok_type		type;
+	bool			quoted;
 	struct s_token	*next;
 }	t_token;
 
@@ -228,7 +229,8 @@ char		*cd_get_oldpwd(t_shell *shell);
 int			cd_execute(t_command *cmd, const char *path, char *oldpwd);
 int			change_directory_and_display(t_command *cmd, const char *path);
 int			check_first_char(const char *word);
-int			parse_redir_assign(t_command *cmd, t_token *tmp, t_token *next);
+int			parse_redir_assign(t_command *cmd, t_token *tmp, t_token *next,
+				t_shell *shell);
 int			create_file_if_needed(const char *filename, int append);
 void		handle_dollar(t_shell *shell, const char *input, t_expando *e);
 void		expand_append(t_expando *e, const char *str);
@@ -250,6 +252,7 @@ void		handle_stat_fail(char *path, t_command *cmd, t_env **env_list, \
 				char **env_array);
 void		handle_no_permission(char *path, t_command *cmd, t_env **env_list, \
 				char **env_array);
+t_token		*get_last_token(t_token *list);
 
 # define TOKEN_BUFFER_SIZE 1024
 # define CLR_RESET "\033[0m"

@@ -6,23 +6,11 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 15:02:25 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/19 21:54:23 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-t_token	*get_last_token(t_token *list)
-{
-	t_token	*tmp;
-
-	tmp = list;
-	if (!tmp)
-		return (NULL);
-	while (tmp->next)
-		tmp = tmp->next;
-	return (tmp);
-}
 
 volatile sig_atomic_t	g_signal = 0;
 

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 22:32:12 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/05 15:32:38 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/19 16:38:15 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,6 @@ int	parse_redirection(t_command *cmd, t_token **tmp, t_shell *shell,
 		shell->exit_status = 2;
 		return (0);
 	}
-	ret = parse_redir_assign(cmd, *tmp, next);
+	ret = parse_redir_assign(cmd, *tmp, next, shell);
 	return (ret);
 }

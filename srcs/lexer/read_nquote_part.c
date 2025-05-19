@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 19:50:03 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/18 00:33:08 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/19 21:51:36 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,8 @@ void	read_nquote_part(char *buffer, t_shell *shell,
 		}
 		if (shell->input[shell->i] == '$')
 		{
-			handle_nquote_dollar(buffer, shell, expand, empty_buffer, in_redir_context);
+			handle_nquote_dollar(buffer, shell, expand, empty_buffer,
+				in_redir_context);
 			continue ;
 		}
 		else
