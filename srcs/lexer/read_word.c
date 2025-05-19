@@ -6,14 +6,14 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 21:46:56 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/12 18:52:18 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/19 14:45:21 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
 static int	fill_buffer(t_shell *shell, char *buffer, int *empty_buffer, \
-							t_expand *expand)
+							t_expand *expand, bool in_redir_context)
 {
 	expand->expanded = NULL;
 	expand->tmp_var = NULL;
@@ -31,13 +31,13 @@ static int	fill_buffer(t_shell *shell, char *buffer, int *empty_buffer, \
 		else if (shell->input[shell->i] == '\"')
 			read_dquoted_part(buffer, shell, expand);
 		else
-			read_nquote_part(buffer, shell, empty_buffer, expand);
+			read_nquote_part(buffer, shell, empty_buffer, expand, in_redir_context);
 	}
 	buffer[shell->j] = '\0';
 	return (1);
 }
 
-char	*read_word(t_shell *shell)
+char	*read_word(t_shell *shell, bool in_redir_context)
 {
 	char		buffer[TOKEN_BUFFER_SIZE];
 	int			empty_buffer;
@@ -48,7 +48,7 @@ char	*read_word(t_shell *shell)
 	shell->j = 0;
 	empty_buffer = 0;
 	ft_bzero(buffer, TOKEN_BUFFER_SIZE);
-	fill_buffer(shell, buffer, &empty_buffer, &expand);
+	fill_buffer(shell, buffer, &empty_buffer, &expand, in_redir_context);
 	if (empty_buffer || ft_strlen(buffer) > 0)
 	{
 		word = ft_strdup(buffer);
@@ -64,3 +64,4 @@ char	*read_word(t_shell *shell)
 	}
 	return (NULL);
 }
+

@@ -6,11 +6,23 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/15 18:42:32 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/19 15:02:25 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+t_token	*get_last_token(t_token *list)
+{
+	t_token	*tmp;
+
+	tmp = list;
+	if (!tmp)
+		return (NULL);
+	while (tmp->next)
+		tmp = tmp->next;
+	return (tmp);
+}
 
 volatile sig_atomic_t	g_signal = 0;
 
@@ -18,6 +30,8 @@ void	lexer(t_shell *shell)
 {
 	int		handled;
 	char	*word;
+	t_token	*last;
+	bool	in_redir_context;
 
 	if (shell->input[shell->i] == '#')
 	{
@@ -28,7 +42,12 @@ void	lexer(t_shell *shell)
 	handled = handle_input(shell->input, &shell->i, shell);
 	if (handled == 0)
 	{
-		word = read_word(shell);
+		in_redir_context = false;
+		last = get_last_token(shell->tokens);
+		if (last && (last->type == TOK_REDIR_IN || last->type == TOK_REDIR_OUT
+				|| last->type == TOK_APPEND || last->type == TOK_HEREDOC))
+			in_redir_context = true;
+		word = read_word(shell, in_redir_context);
 		if (word)
 		{
 			lexer_add(shell, word, TOK_WORD);
