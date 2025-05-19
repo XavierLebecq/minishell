@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 22:06:08 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/19 22:24:21 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,6 +80,7 @@ typedef struct s_shell
 	t_env		*env_list;
 	int			exit_status;
 	char		*input;
+	bool		in_redir_context;
 }	t_shell;
 
 typedef struct s_builtin
@@ -135,7 +136,7 @@ void		handle_sigint(int sig);
 void		handle_sigquit(int sig);
 void		setup_signals(void);
 void		read_nquote_part(char *buffer, t_shell *shell,
-				int *empty_buffer, t_expand *expand, bool in_redir_context);
+				int *empty_buffer, t_expand *expand);
 void		read_squoted_part(t_shell *shell, char *buffer);
 int			handle_input(const char *input, int *i, t_shell *shell);
 int			handle_prompt_iteration(const char *user, t_shell *shell);
@@ -209,7 +210,7 @@ char		*get_var_key(const char *str_after_dollar);
 void		handle_multi_pipes(const char *line, int *i, t_shell *shell);
 void		handle_multi_redirections(const char *input, int *i,
 				t_shell *shell);
-char		*read_word(t_shell *shell, bool in_redir_context);
+char		*read_word(t_shell *shell);
 int			is_valid_number(const char *str);
 int			is_out_of_range(const char *str);
 int			close_all_fd(void);
@@ -235,7 +236,7 @@ int			create_file_if_needed(const char *filename, int append);
 void		handle_dollar(t_shell *shell, const char *input, t_expando *e);
 void		expand_append(t_expando *e, const char *str);
 void		handle_nquote_dollar(char *buffer, t_shell *shell, t_expand *expand,
-				int *empty_buffer, bool in_redir_context);
+				int *empty_buffer);
 void		handle_leading_space(char *buffer, t_shell *shell,
 				t_expand_helper *exp, int *empty_buffer);
 void		handle_no_leading_space(char *buffer, t_shell *shell,

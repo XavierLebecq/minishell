@@ -6,21 +6,39 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 21:46:56 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 21:50:23 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/19 22:43:42 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static int	fill_buffer(t_shell *shell, char *buffer, int *empty_buffer,
-			t_expand *expand, bool in_redir_context)
+static int	condition_ok(t_shell *shell)
 {
-	while (shell->input[shell->i]
+	if (shell->input[shell->i]
 		&& shell->input[shell->i] != ' '
 		&& shell->input[shell->i] != '\t'
 		&& shell->input[shell->i] != '|'
 		&& shell->input[shell->i] != '>'
 		&& shell->input[shell->i] != '<')
+		return (1);
+	return (0);
+}
+
+static void	handle_backslash(t_shell *shell, char *buffer)
+{
+	if (shell->input[shell->i + 1])
+	{
+		buffer[shell->j++] = shell->input[shell->i + 1];
+		shell->i += 2;
+	}
+	else
+		shell->i++;
+}
+
+static int	fill_buffer(t_shell *shell, char *buffer, int *empty_buffer,
+			t_expand *expand)
+{
+	while (condition_ok(shell))
 	{
 		if (shell->input[shell->i] == '\'')
 		{
@@ -34,20 +52,9 @@ static int	fill_buffer(t_shell *shell, char *buffer, int *empty_buffer,
 			read_dquoted_part(buffer, shell, expand);
 		}
 		else if (shell->input[shell->i] == '\\')
-		{
-			if (shell->input[shell->i + 1])
-			{
-				buffer[shell->j++] = shell->input[shell->i + 1];
-				shell->i += 2;
-			}
-			else
-				shell->i++;
-		}
+			handle_backslash(shell, buffer);
 		else if (shell->input[shell->i] == '$')
-		{
-			handle_nquote_dollar(buffer, shell, expand, empty_buffer,
-				in_redir_context);
-		}
+			handle_nquote_dollar(buffer, shell, expand, empty_buffer);
 		else
 		{
 			buffer[shell->j++] = shell->input[shell->i];
@@ -58,7 +65,7 @@ static int	fill_buffer(t_shell *shell, char *buffer, int *empty_buffer,
 	return (1);
 }
 
-char	*read_word(t_shell *shell, bool in_redir_context)
+char	*read_word(t_shell *shell)
 {
 	char		buffer[TOKEN_BUFFER_SIZE];
 	int			empty_buffer;
@@ -69,8 +76,7 @@ char	*read_word(t_shell *shell, bool in_redir_context)
 	shell->j = 0;
 	empty_buffer = 0;
 	ft_bzero(buffer, TOKEN_BUFFER_SIZE);
-	fill_buffer(shell, buffer, &empty_buffer, &expand,
-		in_redir_context);
+	fill_buffer(shell, buffer, &empty_buffer, &expand);
 	if (!empty_buffer && ft_strlen(buffer) == 0)
 		return (NULL);
 	word = ft_strdup(buffer);

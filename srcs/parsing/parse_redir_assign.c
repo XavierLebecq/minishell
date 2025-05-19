@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/05 15:20:25 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 21:53:13 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/19 22:33:35 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,22 +61,19 @@ int	parse_redir_assign(t_command *cmd, t_token *tmp, t_token *next,
 		ft_putstr_fd("bash: ", STDERR_FILENO);
 		ft_putstr_fd(next->value, STDERR_FILENO);
 		ft_putstr_fd(": ambiguous redirect\n", STDERR_FILENO);
-		free(expanded);
 		cmd->exit_status = 1;
-		return (0);
+		return (free(expanded), 0);
 	}
 	if (tmp->type == TOK_REDIR_OUT)
 		return (handle_redir_out(cmd, expanded));
-	else if (tmp->type == TOK_APPEND)
+	if (tmp->type == TOK_APPEND)
 		return (handle_append(cmd, expanded));
-	else if (tmp->type == TOK_REDIR_IN)
+	if (tmp->type == TOK_REDIR_IN)
 		return (handle_redir_in(cmd, expanded));
-	else if (tmp->type == TOK_HEREDOC)
+	if (tmp->type == TOK_HEREDOC)
 	{
 		free(cmd->heredoc_delim);
 		cmd->heredoc_delim = ft_strdup(expanded);
-		free(expanded);
-		return (1);
 	}
 	free(expanded);
 	return (1);

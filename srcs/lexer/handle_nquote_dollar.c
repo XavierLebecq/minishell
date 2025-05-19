@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 19:54:44 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 21:52:28 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/19 22:27:47 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,9 +33,9 @@ static void	ft_je_code_sans_chatgpt(char *expanded, char *buffer,
 }
 
 static void	write_expanded_or_split(t_shell *shell, char *buffer,
-	t_expand *expand, int *empty_buffer, bool in_redir_context)
+	t_expand *expand, int *empty_buffer)
 {
-	if (expand->expanded && (in_redir_context || \
+	if (expand->expanded && (shell->in_redir_context || \
 			ft_strchr(expand->expanded, ' ') == NULL))
 	{
 		expand->k = 0;
@@ -69,7 +69,7 @@ static void	set_expand_delta(t_shell *shell, t_expand *expand)
 }
 
 void	handle_nquote_dollar(char *buffer, t_shell *shell, t_expand *expand,
-	int *empty_buffer, bool in_redir_context)
+	int *empty_buffer)
 {
 	if (!ft_is_valid_start_varname(&shell->input[shell->i + 1]))
 	{
@@ -86,8 +86,7 @@ void	handle_nquote_dollar(char *buffer, t_shell *shell, t_expand *expand,
 		return ;
 	}
 	set_expand_delta(shell, expand);
-	write_expanded_or_split(shell, buffer, expand, empty_buffer,
-		in_redir_context);
+	write_expanded_or_split(shell, buffer, expand, empty_buffer);
 	free(expand->expanded);
 	shell->i += expand->delta;
 }

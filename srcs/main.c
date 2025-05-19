@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 21:54:23 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/19 22:21:56 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,8 @@ volatile sig_atomic_t	g_signal = 0;
 
 void	lexer(t_shell *shell)
 {
-	int		handled;
 	char	*word;
 	t_token	*last;
-	bool	in_redir_context;
 
 	if (shell->input[shell->i] == '#')
 	{
@@ -27,15 +25,14 @@ void	lexer(t_shell *shell)
 			shell->i++;
 		return ;
 	}
-	handled = handle_input(shell->input, &shell->i, shell);
-	if (handled == 0)
+	if (handle_input(shell->input, &shell->i, shell) == 0)
 	{
-		in_redir_context = false;
+		shell->in_redir_context = false;
 		last = get_last_token(shell->tokens);
 		if (last && (last->type == TOK_REDIR_IN || last->type == TOK_REDIR_OUT
 				|| last->type == TOK_APPEND || last->type == TOK_HEREDOC))
-			in_redir_context = true;
-		word = read_word(shell, in_redir_context);
+			shell->in_redir_context = true;
+		word = read_word(shell);
 		if (word)
 		{
 			lexer_add(shell, word, TOK_WORD);

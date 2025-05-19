@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 19:50:03 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 21:51:36 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/19 22:25:04 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ static bool	handle_parens(t_shell *shell, char *buffer)
 }
 
 void	read_nquote_part(char *buffer, t_shell *shell,
-			int *empty_buffer, t_expand *expand, bool in_redir_context)
+			int *empty_buffer, t_expand *expand)
 {
 	expand->k = 0;
 	expand->delta = 0;
@@ -63,8 +63,7 @@ void	read_nquote_part(char *buffer, t_shell *shell,
 		}
 		if (shell->input[shell->i] == '$')
 		{
-			handle_nquote_dollar(buffer, shell, expand, empty_buffer,
-				in_redir_context);
+			handle_nquote_dollar(buffer, shell, expand, empty_buffer);
 			continue ;
 		}
 		else
