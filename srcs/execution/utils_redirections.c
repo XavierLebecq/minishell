@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 20:55:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/14 20:57:47 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/19 22:56:59 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,9 @@ void	handle_dup_pipes(int **pipes, int nb_pipes, int i, t_command *cmd)
 	free_pipes_array(pipes, nb_pipes);
 }
 
-int	redirects_and_heredoc(t_command *cmd, t_redir *fd)
+int	redirects_and_heredoc(t_command *cmd, t_redir *fd, t_shell *shell)
 {
-	if (cmd->heredoc_delim && handle_heredoc(cmd->heredoc_delim, fd, cmd) < 0)
+	if (cmd->heredoc_delim && handle_heredoc(cmd->heredoc_delim, fd, cmd, shell) < 0)
 		return (-1);
 	if (cmd->input_file && handle_input_file(cmd->input_file, fd) < 0)
 		return (-1);
@@ -40,11 +40,11 @@ int	redirects_and_heredoc(t_command *cmd, t_redir *fd)
 	return (0);
 }
 
-int	setup_redirections(t_command *cmd, t_redir *redir)
+int	setup_redirections(t_command *cmd, t_redir *redir, t_shell *shell)
 {
 	redir->stdin = -1;
 	redir->stdout = -1;
-	if (redirects_and_heredoc(cmd, redir) < 0)
+	if (redirects_and_heredoc(cmd, redir, shell) < 0)
 	{
 		if (redir->stdin != -1)
 			close(redir->stdin);

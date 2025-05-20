@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 22:24:21 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/19 22:57:13 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -180,7 +180,7 @@ int			handle_input_file(const char *input_file, t_redir *fd);
 int			handle_output_file(const char *output_file, int append_mode,
 				t_redir *fd);
 int			try_execute_builtin(t_command *cmd, t_shell *shell);
-int			handle_heredoc(const char *delim, t_redir *fd, t_command *cmd_list);
+int			handle_heredoc(const char *delim, t_redir *fd, t_command *cmd_list, t_shell *shell);
 void		execute_child_process(t_command *cmd, t_env *env_list,
 				t_shell *shell);
 char		*find_executable(t_env *env_list, const char *cmd_name);
@@ -246,7 +246,7 @@ void		handle_middle_and_end(char *buffer, t_shell *shell,
 void		cleanup_child_and_exit(int exit_code, t_shell *shell);
 int			is_builtin(char *name);
 void		handle_dup_pipes(int **pipes, int nb_pipes, int i, t_command *cmd);
-int			setup_redirections(t_command *cmd, t_redir *redir);
+int			setup_redirections(t_command *cmd, t_redir *redir, t_shell *shell);
 void		do_execve(char *full_path, t_command *cmd,
 				char **env_array, t_env **env_list);
 void		handle_stat_fail(char *path, t_command *cmd, t_env **env_list, \

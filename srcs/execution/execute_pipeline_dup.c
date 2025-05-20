@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 06:43:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/14 20:56:39 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/19 22:57:27 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ static int	fork_all_children(t_shell *shell, t_pipe *pipe_s, pid_t *last_pid)
 	current = shell->commands;
 	while (current)
 	{
-		if (setup_redirections(current, &redir) < 0)
+		if (setup_redirections(current, &redir, shell) < 0)
 		{
 			current = current->next;
 			continue ;

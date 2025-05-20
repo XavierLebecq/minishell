@@ -6,18 +6,15 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 11:04:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/02 04:05:21 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/20 15:17:48 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static int	prepare_heredoc(int *fds)
+static int	open_heredoc_pipe(int *fds)
 {
-	int	ret;
-
-	ret = pipe(fds);
-	if (ret == -1)
+	if (pipe(fds) == -1)
 	{
 		perror("pipe");
 		return (-1);
@@ -25,9 +22,11 @@ static int	prepare_heredoc(int *fds)
 	return (0);
 }
 
-static void	read_heredoc_input(int *fds, const char *delim, t_command *cmd_list)
+static void	process_heredoc_input(int *fds, const char *delim,
+	t_command *cmd, t_shell *shell)
 {
 	char	*line;
+	char	*expanded;
 
 	while (1)
 	{
@@ -39,68 +38,68 @@ static void	read_heredoc_input(int *fds, const char *delim, t_command *cmd_list)
 			free(line);
 			break ;
 		}
-		if (cmd_list->cmd_name)
-			ft_putendl_fd(line, fds[1]);
+		if (cmd->cmd_name)
+		{
+			expanded = expand_dollars_in_string(shell, line);
+			ft_putendl_fd(expanded, fds[1]);
+			free(expanded);
+		}
 		free(line);
 	}
 }
 
-int	handle_heredoc(const char *delim, t_redir *fd, t_command *cmd_list)
+int	handle_heredoc(const char *delim, t_redir *redir,
+	t_command *cmd, t_shell *shell)
 {
 	int	fds[2];
-	int	ret;
 
 	if (!delim)
 		return (0);
-	ret = prepare_heredoc(fds);
-	if (ret < 0)
+	if (open_heredoc_pipe(fds) < 0)
 		return (-1);
-	read_heredoc_input(fds, delim, cmd_list);
+	process_heredoc_input(fds, delim, cmd, shell);
 	close(fds[1]);
-	if (fd->stdin != -1)
-		close(fd->stdin);
-	fd->stdin = fds[0];
+	if (redir->stdin != -1)
+		close(redir->stdin);
+	redir->stdin = fds[0];
 	return (0);
 }
 
-int	handle_input_file(const char *input_file, t_redir *fd)
+int	handle_input_file(const char *filename, t_redir *redir)
 {
-	int	input_fd;
+	int	fd;
 
-	if (!input_file)
+	if (!filename)
 		return (0);
-	input_fd = open(input_file, O_RDONLY);
-	if (input_fd < 0)
+	fd = open(filename, O_RDONLY);
+	if (fd < 0)
 	{
 		perror("open input_file");
 		return (-1);
 	}
-	if (fd->stdin != -1)
-		close(fd->stdin);
-	fd->stdin = input_fd;
+	if (redir->stdin != -1)
+		close(redir->stdin);
+	redir->stdin = fd;
 	return (0);
 }
 
-int	handle_output_file(const char *output_file, int append_mode, t_redir *fd)
+int	handle_output_file(const char *filename, int append, t_redir *redir)
 {
-	int	output_fd;
+	int	fd;
 	int	flags;
 
-	if (!output_file)
+	if (!filename)
 		return (0);
-	flags = O_WRONLY | O_CREAT;
-	if (append_mode)
-		flags |= O_APPEND;
-	else
-		flags |= O_TRUNC;
-	output_fd = open(output_file, flags, 0644);
-	if (output_fd < 0)
+	flags = O_WRONLY | O_CREAT | (append ? O_APPEND : O_TRUNC);
+	fd = open(filename, flags, 0644);
+	if (fd < 0)
 	{
 		perror("open output_file");
 		return (-1);
 	}
-	if (fd->stdout != -1)
-		close(fd->stdout);
-	fd->stdout = output_fd;
+	if (redir->stdout != -1)
+		close(redir->stdout);
+	redir->stdout = fd;
 	return (0);
 }
+
