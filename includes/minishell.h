@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 22:57:13 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/21 21:47:33 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -180,7 +180,8 @@ int			handle_input_file(const char *input_file, t_redir *fd);
 int			handle_output_file(const char *output_file, int append_mode,
 				t_redir *fd);
 int			try_execute_builtin(t_command *cmd, t_shell *shell);
-int			handle_heredoc(const char *delim, t_redir *fd, t_command *cmd_list, t_shell *shell);
+int			handle_heredoc(const char *delim, t_redir *fd, t_command *cmd_list,
+				t_shell *shell);
 void		execute_child_process(t_command *cmd, t_env *env_list,
 				t_shell *shell);
 char		*find_executable(t_env *env_list, const char *cmd_name);

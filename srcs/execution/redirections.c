@@ -90,7 +90,11 @@ int	handle_output_file(const char *filename, int append, t_redir *redir)
 
 	if (!filename)
 		return (0);
-	flags = O_WRONLY | O_CREAT | (append ? O_APPEND : O_TRUNC);
+	flags = O_WRONLY | O_CREAT;
+	if (append == 1)
+		flags = flags | O_APPEND;
+	else
+		flags = flags | O_TRUNC;
 	fd = open(filename, flags, 0644);
 	if (fd < 0)
 	{
@@ -102,4 +106,3 @@ int	handle_output_file(const char *filename, int append, t_redir *redir)
 	redir->stdout = fd;
 	return (0);
 }
-
