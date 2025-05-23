@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 19:12:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 21:51:00 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/23 15:05:11 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ static void	unexpected_ampersand_semicolon(const char *line, int *i,
 
 static void	handle_unexpected_symbols(const char *input, int *i, t_shell *shell)
 {
-	char	buffer[1024];
+	char	buffer[4000];
 	int		buf_i;
 
 	buf_i = 0;

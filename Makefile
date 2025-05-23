@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/05/15 05:24:28 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/05/23 14:22:19 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -147,7 +147,7 @@ valgrind:
 	@$(MAKE) CFLAGS="$(CFLAGS) -g3"
 	@valgrind --suppressions=./tests/readline_leaks_supp.txt --leak-check=full \
 	--show-leak-kinds=all --track-fds=yes --track-origins=yes \
-	--trace-children=yes --num-callers=20 ./$(NAME)
+	--trace-children=yes --show-reachable=yes --num-callers=20 ./$(NAME)
 
 asan: $(LIBFT) $(NAME)
 	@$(CC) $(CFLAGS) -g3 -fsanitize=address,leak,undefined $(OBJS) \

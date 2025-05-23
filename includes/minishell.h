@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/21 21:47:33 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/23 15:05:18 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -256,7 +256,7 @@ void		handle_no_permission(char *path, t_command *cmd, t_env **env_list, \
 				char **env_array);
 t_token		*get_last_token(t_token *list);
 
-# define TOKEN_BUFFER_SIZE 1024
+# define TOKEN_BUFFER_SIZE 4000
 # define CLR_RESET "\033[0m"
 # define CLR_BLACK "\033[0;30m"
 # define CLR_RED "\033[0;31m"
