@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 21:46:56 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/24 13:05:02 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/24 13:56:12 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,10 +57,7 @@ static int	fill_buffer(t_shell *shell, char *buffer, int *empty_buffer,
 		else if (shell->input[shell->i] == '$')
 			handle_nquote_dollar(buffer, shell, expand, empty_buffer);
 		else
-		{
-			buffer[shell->j++] = shell->input[shell->i];
-			shell->i++;
-		}
+			buffer[shell->j++] = shell->input[shell->i++];
 	}
 	buffer[shell->j] = '\0';
 	return (1);
