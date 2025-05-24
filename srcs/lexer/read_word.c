@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 21:46:56 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/24 13:56:12 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/24 15:14:18 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,7 @@ char	*read_word(t_shell *shell)
 	int			empty_buffer;
 	char		*word;
 	t_expand	expand;
+	char		*tmp;
 
 	ft_bzero(&expand, sizeof(expand));
 	shell->j = 0;
@@ -78,5 +79,13 @@ char	*read_word(t_shell *shell)
 	if (!empty_buffer && ft_strlen(buffer) == 0)
 		return (NULL);
 	word = ft_strdup(buffer);
+	if (!word)
+		return (NULL);
+	if (word[0] == '~')
+	{
+		tmp = expand_tilde(shell, word);
+		free(word);
+		return (tmp);
+	}
 	return (word);
 }

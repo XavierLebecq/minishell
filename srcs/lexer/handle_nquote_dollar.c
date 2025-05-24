@@ -6,13 +6,13 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 19:54:44 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/23 15:01:18 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/24 16:31:50 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static void	ft_je_code_sans_chatgpt(char *expanded, char *buffer,
+static void	handle_expanded(char *expanded, char *buffer,
 	t_shell *shell, int *empty_buffer)
 {
 	t_expand_helper	exp;
@@ -44,7 +44,7 @@ static void	write_expanded_or_split(t_shell *shell, char *buffer,
 	}
 	else if (expand->expanded)
 	{
-		ft_je_code_sans_chatgpt(expand->expanded, buffer, shell,
+		handle_expanded(expand->expanded, buffer, shell,
 			empty_buffer);
 	}
 }
