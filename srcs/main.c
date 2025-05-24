@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 22:21:56 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/24 12:54:47 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,9 +62,9 @@ void	process_input(t_shell *shell)
 		shell->tokens = NULL;
 		return ;
 	}
-	//print_tokens(shell);
+	print_tokens(shell);
 	free_token_list(shell);
-	//print_command_list(shell->commands);
+	print_command_list(shell->commands);
 	execute(shell);
 }
 
@@ -84,7 +84,7 @@ int	handle_prompt_iteration(const char *user, t_shell *shell)
 	}
 	if (g_signal == 130)
 	{
-		shell->exit_status = 130;
+		shell->exit_status = g_signal;
 		g_signal = 0;
 	}
 	add_history(shell->input);

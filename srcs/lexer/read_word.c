@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 21:46:56 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 22:43:42 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/24 13:05:02 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,8 @@ static int	fill_buffer(t_shell *shell, char *buffer, int *empty_buffer,
 		}
 		else if (shell->input[shell->i] == '\"')
 		{
-			shell->tokens->quoted = true;
+			if (shell->tokens)
+				shell->tokens->quoted = true;
 			*empty_buffer = 1;
 			read_dquoted_part(buffer, shell, expand);
 		}
