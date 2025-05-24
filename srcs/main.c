@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/24 12:54:47 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/24 13:07:30 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,9 +82,9 @@ int	handle_prompt_iteration(const char *user, t_shell *shell)
 		ft_putstr_fd("exit\n", STDOUT_FILENO);
 		return (0);
 	}
-	if (g_signal == 130)
+	if (g_signal == 2)
 	{
-		shell->exit_status = g_signal;
+		shell->exit_status = 128 + g_signal;
 		g_signal = 0;
 	}
 	add_history(shell->input);
