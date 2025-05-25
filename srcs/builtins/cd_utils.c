@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/05 13:36:59 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/24 15:16:22 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/25 17:28:48 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,11 +45,13 @@ static char	*check_home(t_shell *shell)
 
 	val = NULL;
 	val = get_env_value(shell->env_list, "HOME");
-	if (!val || !*val)
+	if (!val)
 	{
 		ft_putstr_fd("minishell: cd: HOME not set\n", STDERR_FILENO);
 		return (NULL);
 	}
+	if (*val == '\0')
+		return (ft_strdup("."));
 	return (val);
 }
 

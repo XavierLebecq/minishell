@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:09:07 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/13 01:04:14 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/25 17:34:55 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,10 +100,13 @@ void	ft_cd(t_command *cmd, t_shell *shell)
 {
 	char	*path;
 	char	*oldpwd;
+	bool	path_needs_free = false;
 
 	if (cd_too_many_args(cmd))
 		return ;
 	path = get_target_path(cmd, shell);
+	if (path && ft_strcmp(path, ".") == 0)
+		path_needs_free = true;
 	if (!path)
 	{
 		cmd->exit_status = 1;
@@ -113,5 +116,7 @@ void	ft_cd(t_command *cmd, t_shell *shell)
 	if (!cd_execute(cmd, path, oldpwd))
 		return ;
 	update_pwd_and_oldpwd(shell, oldpwd, path);
+	if (path_needs_free)
+		free(path);
 	cmd->exit_status = 0;
 }

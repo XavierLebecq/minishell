@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/23 15:05:18 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/25 17:21:41 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -163,7 +163,7 @@ void		sort_env_array(char **env_array);
 void		print_env_sorted(char **sorted_env);
 void		free_str_array(char **env_array);
 void		handle_export_plus(t_env **env_list, const char *arg);
-void		update_or_add_env(t_env **env_list, const char *arg);
+void		update_or_add_env(t_env **env_list, const char *arg, t_shell *shell);
 void		update_or_add_env_plus(t_env **env_list, const char *key,
 				const char *to_append);
 t_env		*get_env_node(t_env *env_list, const char *key);
