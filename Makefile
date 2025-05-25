@@ -6,12 +6,12 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/05/23 14:22:19 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/05/25 10:35:24 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = minishell
-CC = clang
+CC = cc
 CFLAGS = -Wall -Wextra -Werror -MMD -Wunused-function -g
 RM = rm -f
 
