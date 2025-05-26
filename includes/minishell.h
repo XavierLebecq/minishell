@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/25 17:21:41 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/26 09:40:02 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,6 +131,15 @@ typedef struct s_expand_helper
 	int		x;
 }	t_expand_helper;
 
+typedef struct s_env_items
+{
+	char	*equal_sign;
+	char	*key;
+	char	*value;
+	size_t	len;
+	char	bad_char;
+}	t_env_items;
+
 bool		ft_is_valid_start_varname(const char *str);
 void		handle_sigint(int sig);
 void		handle_sigquit(int sig);
@@ -163,7 +172,8 @@ void		sort_env_array(char **env_array);
 void		print_env_sorted(char **sorted_env);
 void		free_str_array(char **env_array);
 void		handle_export_plus(t_env **env_list, const char *arg);
-void		update_or_add_env(t_env **env_list, const char *arg, t_shell *shell);
+void		update_or_add_env(t_env **env_list, const char *arg,
+				t_shell *shell);
 void		update_or_add_env_plus(t_env **env_list, const char *key,
 				const char *to_append);
 t_env		*get_env_node(t_env *env_list, const char *key);
@@ -255,6 +265,8 @@ void		handle_stat_fail(char *path, t_command *cmd, t_env **env_list, \
 void		handle_no_permission(char *path, t_command *cmd, t_env **env_list, \
 				char **env_array);
 t_token		*get_last_token(t_token *list);
+bool		contains_forbidden_chars(const char *value, char *bad_char);
+void		print_unexpected_token(t_shell *shell, t_env_items *env);
 
 # define TOKEN_BUFFER_SIZE 4000
 # define CLR_RESET "\033[0m"
