@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 11:11:38 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/14 19:37:53 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/26 11:16:35 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static void	init_minimal_env_posix(t_env **env_list)
 	node = env_list_new_node("SHLVL", "1");
 	node->exported = 1;
 	env_list_add_back(env_list, node);
-	node = env_list_new_node("PATH", "/user/local/bin:/usr/bin:/bin");
+	node = env_list_new_node("PATH", "/usr/local/bin:/usr/bin:/bin");
 	node->exported = 1;
 	env_list_add_back(env_list, node);
 }
