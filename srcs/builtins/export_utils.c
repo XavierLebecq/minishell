@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/26 01:34:27 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/25 17:22:11 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/26 09:38:38 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,55 +46,32 @@ void	handle_export_plus(t_env **env_list, const char *arg)
 	free(value);
 }
 
-static bool	contains_forbidden_chars(const char *value, char *bad_char)
-{
-	while (*value)
-	{
-		if (*value == '(' || *value == ')')
-		{
-			*bad_char = *value;
-			return (true);
-		}
-		value++;
-	}
-	return (false);
-}
-
 void	update_or_add_env(t_env **env_list, const char *arg, t_shell *shell)
 {
-	char	*equal_sign;
-	char	*key;
-	char	*value;
-	size_t	len;
-	t_env	*newv;
-	char	bad_char;
+	t_env		*newv;
+	t_env_items	env;
 
-	bad_char = 0;
-	equal_sign = ft_strchr(arg, '=');
-	if (!equal_sign)
+	env.bad_char = 0;
+	env.equal_sign = ft_strchr(arg, '=');
+	if (!env.equal_sign)
 		return ;
-	len = equal_sign - arg;
-	key = ft_substr(arg, 0, len);
-	value = ft_strdup(equal_sign + 1);
-	if (!key || !value)
-		return ((void)(free(key), free(value)));
-	if (contains_forbidden_chars(value, &bad_char))
+	env.len = env.equal_sign - arg;
+	env.key = ft_substr(arg, 0, env.len);
+	env.value = ft_strdup(env.equal_sign + 1);
+	if (!env.key || !env.value)
+		return ((void)(free(env.key), free(env.value)));
+	if (contains_forbidden_chars(env.value, &env.bad_char))
 	{
-		ft_putstr_fd("minishell: syntax error near unexpected token `", STDERR_FILENO);
-		ft_putchar_fd(bad_char, STDERR_FILENO);
-		ft_putstr_fd("'\n", STDERR_FILENO);
-		shell->exit_status = 2;
-		free(key);
-		free(value);
+		print_unexpected_token(shell, &env);
 		return ;
 	}
-	remove_env_var(env_list, key);
-	newv = env_list_new_node(key, value);
+	remove_env_var(env_list, env.key);
+	newv = env_list_new_node(env.key, env.value);
 	if (newv)
 		newv->exported = 1;
 	env_list_add_back(env_list, newv);
-	free(key);
-	free(value);
+	free(env.key);
+	free(env.value);
 }
 
 void	update_or_add_env_plus(t_env **env_list, const char *key,

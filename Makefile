@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/05/25 10:35:24 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/05/26 09:39:04 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -83,6 +83,7 @@ SRC_BUILTINS = \
 	builtins/cd.c \
 	builtins/export.c \
 	builtins/export_utils.c \
+	builtins/export_utils2.c \
 	builtins/builtins.c \
 	builtins/builtins_exec.c \
 	builtins/cd_utils.c \
