@@ -6,12 +6,12 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/11/15 18:00:37 by xlebecq           #+#    #+#              #
-#    Updated: 2023/12/11 16:59:23 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/05/25 10:36:19 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME=libft.a
-CC=clang
+CC=cc
 CFLAGS=-Wall -Wextra -Werror
 RM=rm -f
 LDFLAGS=-L.

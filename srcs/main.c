@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 22:15:02 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/19 22:14:41 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/25 16:55:17 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,82 +14,84 @@
 
 volatile sig_atomic_t	g_signal = 0;
 
-void	lexer(const char *input, int *i, t_token **tokens, t_shell *shell)
+void	lexer(t_shell *shell)
 {
-	int		handled;
 	char	*word;
+	t_token	*last;
 
-	if (input[*i] == '#')
+	if (shell->input[shell->i] == '#')
 	{
-		while (input[*i] && input[*i] != '\n')
-			(*i)++;
+		while (shell->input[shell->i] && shell->input[shell->i] != '\n')
+			shell->i++;
 		return ;
 	}
-	handled = handle_input(input, i, tokens);
-	if (handled == 0)
+	if (handle_input(shell->input, &shell->i, shell) == 0)
 	{
-		word = read_word(input, i, shell, tokens);
+		shell->in_redir_context = false;
+		last = get_last_token(shell->tokens);
+		if (last && (last->type == TOK_REDIR_IN || last->type == TOK_REDIR_OUT
+				|| last->type == TOK_APPEND || last->type == TOK_HEREDOC))
+			shell->in_redir_context = true;
+		word = read_word(shell);
 		if (word)
 		{
-			lexer_add(tokens, word, TOK_WORD);
+			lexer_add(shell, word, TOK_WORD);
 			free(word);
 		}
 	}
 }
 
-void	process_input(char *input, t_shell *shell)
+void	process_input(t_shell *shell)
 {
-	t_token		*tokens;
-	t_command	*cmds;
-	int			i;
-
-	tokens = NULL;
-	i = 0;
-	while (input[i])
+	shell->tokens = NULL;
+	shell->i = 0;
+	while (shell->input[shell->i])
 	{
-		while (input[i] == ' ' || input[i] == '\t')
-			i++;
-		if (!input[i])
+		while (shell->input[shell->i] == ' ' || shell->input[shell->i] == '\t')
+			shell->i++;
+		if (!shell->input[shell->i])
 			break ;
-		lexer(input, &i, &tokens, shell);
+		lexer(shell);
 	}
-	if (!tokens)
+	if (!shell->tokens)
 		return ;
-	cmds = parser(tokens, shell);
-	print_tokens(tokens);
-	free_token_list(&tokens);
-	if (!cmds)
+	shell->commands = parser(shell);
+	if (!shell->commands)
+	{
+		free_token_list(shell);
+		shell->tokens = NULL;
 		return ;
-	print_command_list(cmds);
-	execute(cmds, shell, input);
+	}
+	print_tokens(shell);
+	free_token_list(shell);
+	print_command_list(shell->commands);
+	execute(shell);
 }
 
 int	handle_prompt_iteration(const char *user, t_shell *shell)
 {
 	char		*prompt;
-	char		*input;
 
 	prompt = ft_strjoin(user, "@minishell> ");
 	if (!prompt)
 		return (1);
-	input = readline(prompt);
+	shell->input = readline(prompt);
 	free(prompt);
-	if (!input)
+	if (!shell->input)
 	{
 		ft_putstr_fd("exit\n", STDOUT_FILENO);
 		return (0);
 	}
-	if (g_signal == 130)
+	if (g_signal == 2)
 	{
-		shell->exit_status = 130;
+		shell->exit_status = 128 + g_signal;
 		g_signal = 0;
 	}
-	add_history(input);
-	input = read_multiline_if_needed(input);
-	shell->last_input = input;
-	process_input(input, shell);
-	free(input);
-	shell->last_input = NULL;
+	add_history(shell->input);
+	shell->input = read_multiline_if_needed(shell->input);
+	process_input(shell);
+	free(shell->input);
+	shell->input = NULL;
 	return (1);
 }
 

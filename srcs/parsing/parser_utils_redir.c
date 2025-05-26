@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 22:32:12 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/01 18:12:38 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/19 16:38:15 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,20 +20,25 @@ int	parse_redir_error(const char *token_value)
 	return (0);
 }
 
-static int	parse_redir_assign(t_command *cmd, t_token *tmp, t_token *next)
+int	create_file_if_needed(const char *filename, int append)
 {
-	if (tmp->type == TOK_REDIR_OUT)
-		cmd->output_file = ft_strdup(next->value);
-	else if (tmp->type == TOK_APPEND)
+	int	fd;
+	int	flags;
+
+	flags = O_WRONLY | O_CREAT;
+	if (append)
+		flags |= O_APPEND;
+	else
+		flags |= O_TRUNC;
+	fd = open(filename, flags, 0644);
+	if (fd < 0)
 	{
-		cmd->output_file = ft_strdup(next->value);
-		cmd->append_mode = 1;
+		ft_putstr_fd("minishell: ", STDERR_FILENO);
+		perror(filename);
+		return (-1);
 	}
-	else if (tmp->type == TOK_REDIR_IN)
-		cmd->input_file = ft_strdup(next->value);
-	else if (tmp->type == TOK_HEREDOC)
-		cmd->heredoc_delim = ft_strdup(next->value);
-	return (1);
+	close(fd);
+	return (0);
 }
 
 int	parse_redirection(t_command *cmd, t_token **tmp, t_shell *shell,
@@ -58,6 +63,6 @@ int	parse_redirection(t_command *cmd, t_token **tmp, t_shell *shell,
 		shell->exit_status = 2;
 		return (0);
 	}
-	ret = parse_redir_assign(cmd, *tmp, next);
+	ret = parse_redir_assign(cmd, *tmp, next, shell);
 	return (ret);
 }

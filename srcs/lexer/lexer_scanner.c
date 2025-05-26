@@ -6,293 +6,96 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 15:25:48 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/20 01:49:27 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/23 14:19:37 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
 #include "minishell.h"
 
-#define TOKEN_BUFFER_SIZE 1024
-
-void	handle_multi_pipes(const char *line, int *i, t_token **tokens)
+void	read_squoted_part(t_shell *shell, char *buffer)
 {
-	int		start;
-	int		count;
+	shell->i++;
+	{
+		while (shell->input[shell->i] && shell->input[shell->i] != '\'')
+		{
+			buffer[shell->j] = shell->input[shell->i];
+			shell->i++;
+			shell->j++;
+		}
+	}
+	buffer[shell->j] = '\0';
+	if (shell->input[shell->i] == '\'')
+		shell->i++;
+}
 
-	start = *i;
-	while (line[*i] == '|')
-		(*i)++;
-	count = *i - start;
-	if (count == 1)
-		lexer_add(tokens, "|", TOK_PIPE);
+static void	set_expand_dquoted(t_shell *shell, t_expand *expand)
+{
+	expand->expanded = expand_one_dollar_var(shell, \
+			&shell->input[shell->i]);
+	if (shell->input[shell->i + 1] == '?')
+		expand->delta = 2;
 	else
-		lexer_add(tokens, "||", TOK_PIPE);
-}
-
-static bool	ft_is_valid_start_varname(const char *str)
-{
-	size_t	i;
-
-	i = 0;
-	if (!ft_isalnum(str[i]) && str[i] != '_' && (str[i] != '?'
-			&& str[i] != '$'))
-		return (false);
-	i++;
-	return (true);
-}
-
-static void	read_squoted_part(const char *input, int *i, char *buffer, int *j)
-{
-	(*i)++;
 	{
-		while (input[*i] && input[*i] != '\'')
+		expand->tmp_var = get_var_key(&shell->input[shell->i + 1]);
+		if (expand->tmp_var)
 		{
-			buffer[*j] = input[*i];
-			(*i)++;
-			(*j)++;
-		}
-	}
-	buffer[*j] = '\0';
-	if (input[*i] == '\'')
-		(*i)++;
-}
-
-static void	ft_je_code_sans_chatgpt(char *expanded, char *buffer, int *j,
-				t_token **tokens, int *empty_buffer)
-{
-	char	**tableau;
-	char	*tmp;
-	int		x;
-	bool	is_space_start;
-	bool	is_space_end;
-
-	is_space_start = expanded[0] == ' ';
-	is_space_end = expanded[ft_strlen(expanded) - 1] == ' ';
-	tableau = ft_split(expanded, ' ');
-	x = 0;
-	if (is_space_start)
-	{
-		if (ft_strlen(buffer) || *empty_buffer)
-		{
-			*empty_buffer = false;
-			lexer_add(tokens, buffer, TOK_WORD);
-			*j = 0;
-			ft_bzero(buffer, TOKEN_BUFFER_SIZE);
-		}
-		if (tableau[x])
-			lexer_add(tokens, tableau[x++], TOK_WORD);
-	}
-	else if (tableau[x])
-	{
-		tmp = ft_strjoin(buffer, tableau[x]);
-		lexer_add(tokens, tmp, TOK_WORD);
-		free(tmp);
-		*j = 0;
-		ft_bzero(buffer, TOKEN_BUFFER_SIZE);
-		x++;
-	}
-	while (tableau[x] && tableau[x + 1])
-	{
-		lexer_add(tokens, tableau[x], TOK_WORD);
-		x++;
-	}
-	if (tableau[x] && is_space_end)
-		lexer_add(tokens, tableau[x], TOK_WORD);
-	else if (tableau[x])
-	{
-		ft_strlcpy(buffer, tableau[x], TOKEN_BUFFER_SIZE);
-		*j = ft_strlen(buffer);
-	}
-	x = 0;
-	while (tableau[x])
-		free(tableau[x++]);
-	free(tableau);
-	return ;
-}
-
-static void	read_nquote_part(const char *line, int *i, char *buffer, int *j,
-				t_shell *shell, t_token **tokens, int *empty_buffer)
-{
-	int		k;
-	int		delta;
-	char	*expanded;
-	char	*tmp_var;
-
-	k = 0;
-	delta = 0;
-	while (line[*i] && line[*i] != ' ' && line[*i] != '"' && line[*i] != '\''
-		&& line[*i] != '\t' && line[*i] != '>' && line[*i] != '<')
-	{
-		if (line[*i] == '\\')
-		{
-			if (line[*i + 1])
-				buffer[(*j)++] = line[*i + 1];
-			(*i) += 2;
-			continue ;
-		}
-		if (line[*i] == '$')
-		{
-			if (!ft_is_valid_start_varname(&line[*i + 1]))
-			{
-				if (line[*i + 1] != '"' && line[*i + 1] != '\'')
-					buffer[(*j)++] = '$';
-				(*i)++;
-				continue ;
-			}
-			if (!line[*i + 1])
-			{
-				buffer[(*j)++] = '$';
-				(*i)++;
-				continue ;
-			}
-			expanded = expand_one_dollar_var(shell, &line[*i]);
-			if (line[*i + 1] == '?')
-				delta = 2;
-			else
-			{
-				tmp_var = get_var_key(&line[*i + 1]);
-				if (tmp_var)
-				{
-					delta = 1 + ft_strlen(tmp_var);
-					free(tmp_var);
-				}
-				else
-					delta = 1;
-			}
-			if (expanded && ft_strchr(expanded, ' ') == NULL)
-			{
-				k = 0;
-				while (expanded[k])
-					buffer[(*j)++] = expanded[k++];
-			}
-			else if (expanded)
-			{
-				ft_je_code_sans_chatgpt(expanded, buffer, j, tokens,
-					empty_buffer);
-			}
-			free(expanded);
-			(*i) += delta;
+			expand->delta = 1 + ft_strlen(expand->tmp_var);
+			free(expand->tmp_var);
 		}
 		else
-		{
-			buffer[(*j)++] = line[*i];
-			(*i)++;
-		}
+			expand->delta = 1;
 	}
 }
 
-void	read_dquoted_part(const char *line, int *i, char *buffer, int *buf_i,
-			t_shell *shell)
+static void	write_expanded_to_buffer(char *buffer, t_shell *shell,
+		t_expand *expand)
 {
-	char	quote;
-	char	*expanded;
-	int		delta;
-	int		k;
-	char	*tmp_var;
-
-	k = 0;
-	quote = line[*i];
-	(*i)++;
-	delta = 1;
+	if (expand->expanded)
 	{
-		while (line[*i] && line[*i] != quote)
-		{
-			if (line[*i] == '\\')
-			{
-				buffer[(*buf_i)] = line[*i + 1];
-				(*buf_i)++;
-				(*i) += 2;
-			}
-			if (line[*i] == '$')
-			{
-				if (!ft_is_valid_start_varname(&line[*i + 1]))
-				{
-					buffer[(*buf_i)++] = '$';
-					(*i)++;
-					continue ;
-				}
-				expanded = expand_one_dollar_var(shell, &line[*i]);
-				if (line[*i + 1] == '?')
-					delta = 2;
-				else
-				{
-					tmp_var = get_var_key(&line[*i + 1]);
-					if (tmp_var)
-					{
-						delta = 1 + ft_strlen(tmp_var);
-						free(tmp_var);
-					}
-					else
-						delta = 1;
-				}
-				if (expanded)
-				{
-					while (expanded[k])
-						buffer[(*buf_i)++] = expanded[k++];
-					k = 0;
-					free(expanded);
-				}
-				(*i) += delta;
-			}
-			else
-			{
-				buffer[*buf_i] = line[*i];
-				(*buf_i)++;
-				(*i)++;
-			}
-		}
-		buffer[*buf_i] = '\0';
-		if (line[*i] == quote)
-			(*i)++;
+		while (expand->expanded[expand->k])
+			buffer[shell->j++] = expand->expanded[expand->k++];
+		expand->k = 0;
+		free(expand->expanded);
 	}
 }
 
-char	*read_word(const char *line, int *i, t_shell *shell, t_token **tokens)
+static bool	handle_dquote_dollar(char *buffer, t_shell *shell, t_expand *expand)
 {
-	char	buffer[TOKEN_BUFFER_SIZE];
-	int		j;
-	int		empty_buffer;
-
-	j = 0;
-	empty_buffer = 0;
-	ft_bzero(buffer, TOKEN_BUFFER_SIZE);
-	while (line[*i]
-		&& line[*i] != ' ' && line[*i] != '\t'
-		&& line[*i] != '|' && line[*i] != '>'
-		&& line[*i] != '<')
+	if (!ft_is_valid_start_varname(&shell->input[shell->i + 1]))
 	{
-		empty_buffer |= (line[*i] == '\'' || line[*i] == '\"');
-		if (line[*i] == '\'')
-			read_squoted_part(line, i, buffer, &j);
-		else if (line[*i] == '\"')
-			read_dquoted_part(line, i, buffer, &j, shell);
+		buffer[shell->j++] = '$';
+		shell->i++;
+		return (true);
+	}
+	set_expand_dquoted(shell, expand);
+	write_expanded_to_buffer(buffer, shell, expand);
+	shell->i += expand->delta;
+	return (false);
+}
+
+void	read_dquoted_part(char *buffer, t_shell *shell, t_expand *expand)
+{
+	expand->quote = shell->input[shell->i++];
+	expand->delta = 1;
+	expand->k = 0;
+	expand->expanded = NULL;
+	expand->tmp_var = NULL;
+	while (shell->input[shell->i] && shell->input[shell->i] != expand->quote)
+	{
+		if (shell->input[shell->i] == '\\')
+		{
+			buffer[shell->j++] = shell->input[shell->i + 1];
+			shell->i += 2;
+		}
+		if (shell->input[shell->i] == '$')
+		{
+			if (handle_dquote_dollar(buffer, shell, expand))
+				continue ;
+		}
 		else
-			read_nquote_part(line, i, buffer, &j, shell, tokens, &empty_buffer);
+			buffer[shell->j++] = shell->input[shell->i++];
 	}
-	buffer[j] = '\0';
-	if (empty_buffer || ft_strlen(buffer))
-		return (ft_strdup(buffer));
-	return (NULL);
-}
-
-int	handle_input(const char *input, int *i, t_token **tokens)
-{
-	if (input[*i] == '&' || input[*i] == ';'
-		|| input[*i] == '(' || input[*i] == ')')
-	{
-		handle_unexpected_symbols(input, i, tokens);
-		return (1);
-	}
-	if (input[*i] == '|')
-	{
-		handle_multi_pipes(input, i, tokens);
-		return (1);
-	}
-	if (input[*i] == '<' || input[*i] == '>')
-	{
-		handle_multi_redirections(input, i, tokens);
-		return (1);
-	}
-	return (0);
+	buffer[shell->j] = '\0';
+	if (shell->input[shell->i] == expand->quote)
+		shell->i++;
 }

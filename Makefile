@@ -6,13 +6,12 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/04/24 21:01:10 by xlebecq          ###   ########.fr        #
-#    Updated: 2025/04/11 15:36:27 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/05/26 09:41:38 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = minishell
-CC = clang
+CC = cc
 CFLAGS = -Wall -Wextra -Werror -MMD -Wunused-function -g
 RM = rm -f
 
@@ -37,7 +36,7 @@ SRC_UTILS = \
 	utils/utils.c \
 	utils/utils_free.c \
 	utils/close_fd.c \
-	debug.c \
+	.debug.c \
 	signals.c
 
 SRC_ENV = \
@@ -46,7 +45,9 @@ SRC_ENV = \
 	env_list/env_conversion.c \
 	env_list/env_list_manip.c \
 	env_list/env_sort.c \
-	env_list/env_print.c
+	env_list/env_print.c \
+	env_list/env_shlvl.c \
+	env_list/env_list_new_node.c
 
 SRC_LEXER = \
 	lexer/lexer.c \
@@ -57,13 +58,20 @@ SRC_LEXER = \
 	lexer/expansions_dollars.c \
 	lexer/expansions_dollars2.c \
 	lexer/expansions_tilde.c \
+	lexer/read_word.c \
+	lexer/read_nquote_part.c \
+	lexer/handle_nquote_dollar.c \
+	lexer/handle_nquote.c
 
 SRC_PARSING = \
 	parsing/parser.c \
 	parsing/parser_utils2.c \
+	parsing/parser_utils3.c \
 	parsing/parser_utils_redir.c \
 	parsing/parser_utils_pipe.c \
-	parsing/parser_utils.c 
+	parsing/parser_utils.c \
+	parsing/parse_redir_assign.c \
+	parsing/handle_dollar.c
 
 SRC_BUILTINS = \
 	builtins/pwd.c \
@@ -75,8 +83,11 @@ SRC_BUILTINS = \
 	builtins/cd.c \
 	builtins/export.c \
 	builtins/export_utils.c \
+	builtins/export_utils2.c \
 	builtins/builtins.c \
-	builtins/builtins_exec.c
+	builtins/builtins_exec.c \
+	builtins/cd_utils.c \
+	builtins/cd_utils2.c
 
 SRC_EXEC = \
 	execution/execute_command.c \
@@ -87,7 +98,9 @@ SRC_EXEC = \
 	execution/utils_execution_pipeline.c \
 	execution/find_executable.c \
 	execution/multiline_input.c \
-	execution/execute_pipeline_dup.c
+	execution/execute_pipeline_dup.c \
+	execution/utils_redirections.c \
+	execution/child_process2.c
 
 SRC_FILES = \
 	$(MAIN_FILE) \
@@ -121,7 +134,6 @@ clean:
 	@echo "$(GREEN)Cleaned object files.$(RESET)"
 
 fclean: clean
-	$(MAKE) fclean -C $(LIBFT_DIR)
 	$(RM) $(NAME)
 	@echo "$(GREEN)Fully cleaned $(NAME).$(RESET)"
 
@@ -136,7 +148,7 @@ valgrind:
 	@$(MAKE) CFLAGS="$(CFLAGS) -g3"
 	@valgrind --suppressions=./tests/readline_leaks_supp.txt --leak-check=full \
 	--show-leak-kinds=all --track-fds=yes --track-origins=yes \
-	--trace-children=yes --num-callers=20 ./$(NAME)
+	--trace-children=yes --show-reachable=yes --num-callers=20 ./$(NAME)
 
 asan: $(LIBFT) $(NAME)
 	@$(CC) $(CFLAGS) -g3 -fsanitize=address,leak,undefined $(OBJS) \

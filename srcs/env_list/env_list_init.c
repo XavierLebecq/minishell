@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 11:11:38 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/17 17:57:04 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/14 19:37:53 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,22 @@
 static void	init_minimal_env_posix(t_env **env_list)
 {
 	char	cwd[PATH_MAX];
+	t_env	*node;
 
 	if (!env_list)
 		return ;
-	if (!getcwd(cwd, sizeof(cwd)))
-		env_list_add_back(env_list, env_list_new_node("PWD", cwd));
-	env_list_add_back(env_list, env_list_new_node("SHLVL", "1"));
-	env_list_add_back(env_list, env_list_new_node("_", "usr/bin/env"));
+	if (getcwd(cwd, sizeof(cwd)))
+	{
+		node = env_list_new_node("PWD", cwd);
+		node->exported = 1;
+		env_list_add_back(env_list, node);
+	}
+	node = env_list_new_node("SHLVL", "1");
+	node->exported = 1;
+	env_list_add_back(env_list, node);
+	node = env_list_new_node("PATH", "/user/local/bin:/usr/bin:/bin");
+	node->exported = 1;
+	env_list_add_back(env_list, node);
 }
 
 static t_env	*env_list_create_node_from_str(char *env_str)
@@ -51,6 +60,23 @@ static t_env	*env_list_create_node_from_str(char *env_str)
 	return (free(key), free(value), new_node);
 }
 
+void	env_list_add_back(t_env	**lst, t_env *new_node)
+{
+	t_env	*tmp;
+
+	if (!lst || !new_node)
+		return ;
+	if (*lst == NULL)
+	{
+		*lst = new_node;
+		return ;
+	}
+	tmp = *lst;
+	while (tmp->next)
+		tmp = tmp->next;
+	tmp->next = new_node;
+}
+
 t_env	*env_list_init(char **envp)
 {
 	t_env	*env_list;
@@ -72,53 +98,6 @@ t_env	*env_list_init(char **envp)
 	}
 	if (!env_list)
 		init_minimal_env_posix(&env_list);
+	adjust_shlvl(env_list);
 	return (env_list);
-}
-
-t_env	*env_list_new_node(const char *key, const char *value)
-{
-	t_env	*new_node;
-
-	new_node = (t_env *)malloc(sizeof(t_env));
-	if (!new_node)
-		return (NULL);
-	new_node->key = ft_strdup(key);
-	if (!new_node->key)
-	{
-		free(new_node);
-		return (NULL);
-	}
-	if (value != NULL)
-	{
-		new_node->value = ft_strdup(value);
-		if (!new_node->value)
-		{
-			free(new_node->key);
-			free(new_node);
-			return (NULL);
-		}
-	}
-	else
-		new_node->value = NULL;
-	new_node->exported = 0;
-	new_node->next = NULL;
-	new_node->aff_env = true;
-	return (new_node);
-}
-
-void	env_list_add_back(t_env	**lst, t_env *new_node)
-{
-	t_env	*tmp;
-
-	if (!lst || !new_node)
-		return ;
-	if (*lst == NULL)
-	{
-		*lst = new_node;
-		return ;
-	}
-	tmp = *lst;
-	while (tmp->next)
-		tmp = tmp->next;
-	tmp->next = new_node;
 }

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/24 19:02:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/03/31 12:48:10 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/01 18:45:08 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,14 +94,14 @@ void	free_env_list(t_env **env)
 	*env = NULL;
 }
 
-void	free_token_list(t_token **lst)
+void	free_token_list(t_shell *shell)
 {
 	t_token	*cur;
 	t_token	*nxt;
 
-	if (!lst || !*lst)
+	if (!shell || !shell->tokens)
 		return ;
-	cur = *lst;
+	cur = shell->tokens;
 	while (cur)
 	{
 		nxt = cur->next;
@@ -109,5 +109,5 @@ void	free_token_list(t_token **lst)
 		free(cur);
 		cur = nxt;
 	}
-	*lst = NULL;
+	shell->tokens = NULL;
 }

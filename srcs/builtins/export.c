@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:25 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/03 18:18:21 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/25 17:21:26 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static void	export_equal(const char *arg, t_shell *shell)
 
 	existing = NULL;
 	remove_env_var(&shell->env_list, arg);
-	update_or_add_env(&shell->env_list, arg);
+	update_or_add_env(&shell->env_list, arg, shell);
 	existing = get_env_node(shell->env_list, arg);
 	if (existing)
 		existing->exported = 1;

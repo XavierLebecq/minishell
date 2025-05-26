@@ -6,11 +6,44 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 19:10:54 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/20 03:08:21 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/14 20:50:20 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	is_builtin(char *name)
+{
+	t_builtin	*builtins;
+	int			i;
+
+	if (!name)
+		return (0);
+	builtins = get_builtins();
+	i = 0;
+	while (builtins[i].name)
+	{
+		if (ft_strcmp(name, builtins[i].name) == 0)
+			return (1);
+		i++;
+	}
+	return (0);
+}
+
+void	cleanup_child_and_exit(int exit_code, t_shell *shell)
+{
+	if (shell->env_list)
+		free_env_list(&shell->env_list);
+	if (shell->commands)
+		free_command_list(shell->commands);
+	if (shell->input)
+	{
+		free(shell->input);
+		shell->input = NULL;
+	}
+	close_all_fd();
+	exit(exit_code);
+}
 
 int	init_pipes(int nb_pipes, int ***pipes)
 {
@@ -32,35 +65,47 @@ int	init_pipes(int nb_pipes, int ***pipes)
 	return (0);
 }
 
-void	wait_all_children(int nb_cmds, t_command *cmd_list, t_shell *shell, pid_t last_pid)
+static void	handle_signal_status(int status, pid_t pid, t_command *cmd, \
+				t_wait_flags *flags)
 {
-	int		i;
-	int		status;
-	pid_t	pid;
-	int		sig;
-	bool	sigint_occurred = false;
+	int	sig;
 
-	(void)shell;
+	sig = WTERMSIG(status);
+	if (sig == SIGINT)
+		*(flags->sigint_occurred) = true;
+	if (pid == flags->last_pid)
+	{
+		cmd->exit_status = 128 + sig;
+		if (sig == SIGQUIT)
+		{
+			ft_putstr_fd("Quit", STDERR_FILENO);
+			if (WCOREDUMP(status))
+				ft_putstr_fd(" (core dumped)", STDERR_FILENO);
+			ft_putchar_fd('\n', STDERR_FILENO);
+		}
+	}
+}
+
+void	wait_all_children(int nb_cmds, t_command *cmd_list, t_shell *shell,
+	pid_t last_pid)
+{
+	int				i;
+	int				status;
+	pid_t			pid;
+	bool			sigint_occurred;
+	t_wait_flags	flags;
+
 	i = 0;
 	status = 0;
+	sigint_occurred = false;
+	flags.last_pid = last_pid;
+	flags.sigint_occurred = &sigint_occurred;
+	(void)shell;
 	while (i < nb_cmds)
 	{
 		pid = wait(&status);
 		if (WIFSIGNALED(status))
-		{
-			sig = WTERMSIG(status);
-			if (sig == SIGINT)
-				sigint_occurred = true;
-			if (pid == last_pid)
-				cmd_list->exit_status = 128 + sig;
-			if (sig == SIGQUIT && pid == last_pid)
-			{
-				ft_putstr_fd("Quit", STDERR_FILENO);
-				if (WCOREDUMP(status))
-					ft_putstr_fd(" (core dumped)", STDERR_FILENO);
-				ft_putchar_fd('\n', STDERR_FILENO);
-			}
-		}
+			handle_signal_status(status, pid, cmd_list, &flags);
 		else if (WIFEXITED(status) && pid == last_pid)
 			cmd_list->exit_status = WEXITSTATUS(status);
 		i++;
@@ -69,4 +114,3 @@ void	wait_all_children(int nb_cmds, t_command *cmd_list, t_shell *shell, pid_t l
 		ft_putchar_fd('\n', STDERR_FILENO);
 	setup_signals();
 }
-

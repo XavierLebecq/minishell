@@ -6,8 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 13:06:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/24 21:00:00 by xlebecq          ###   ########.fr       */
-/*   Updated: 2025/04/20 01:58:45 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/26 09:41:55 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +33,7 @@ static char	*check_direct_path(const char *cmd)
 {
 	if (ft_strchr(cmd, '/'))
 	{
-		if (access(cmd, X_OK) == 0)
+		if (access(cmd, F_OK) == 0)
 			return (ft_strdup(cmd));
 		return (NULL);
 	}
@@ -48,7 +47,6 @@ static char	**get_paths_env(t_env *env_list)
 	path_env = get_env_value(env_list, "PATH");
 	if (!path_env)
 		return (NULL);
-		//return (ft_split("/usr/bin:/bin", ':'));
 	return (ft_split(path_env, ':'));
 }
 
@@ -66,7 +64,7 @@ static char	*search_in_paths(char **paths, const char *cmd)
 			free_str_array(paths);
 			return (NULL);
 		}
-		if (access(try_path, X_OK) == 0)
+		if (access(try_path, F_OK) == 0)
 		{
 			free_str_array(paths);
 			return (try_path);
