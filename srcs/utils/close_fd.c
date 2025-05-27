@@ -6,14 +6,14 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 02:53:17 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/24 13:56:34 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/27 18:49:21 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
 int	close_all_fd(void)
-{
+{/*
 	int	i;
 	int	ret;
 
@@ -25,6 +25,6 @@ int	close_all_fd(void)
 			i++;
 		else
 			i++;
-	}
+	}*/
 	return (0);
 }

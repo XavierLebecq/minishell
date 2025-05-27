@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/27 17:05:05 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/27 18:51:48 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,15 @@ static void	execute_in_child(t_shell *shell, t_redir *redir)
 			shell->commands->append_mode, redir) < 0)
 		cleanup_child_close_fd_exit(1, shell);
 	if (redir->stdin != -1)
+	{
 		dup2(redir->stdin, STDIN_FILENO);
+		close(redir->stdin);
+	}
 	if (redir->stdout != -1)
+	{
 		dup2(redir->stdout, STDOUT_FILENO);
+		close(redir->stdout);
+	}
 	close_all_fd();
 	if (!try_execute_builtin(shell->commands, shell))
 		execute_child_process(shell->commands, shell->env_list, shell);
