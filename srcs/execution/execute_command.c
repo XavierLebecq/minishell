@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 22:55:15 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/27 17:05:05 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,14 +19,14 @@ static void	execute_in_child(t_shell *shell, t_redir *redir)
 	if (shell->commands->heredoc_delim && \
 			handle_heredoc(shell->commands->heredoc_delim, redir,
 			shell->commands, shell) < 0)
-		cleanup_child_and_exit(1, shell);
+		cleanup_child_exit(1, shell);
 	if (shell->commands->input_file && handle_input_file \
 		(shell->commands->input_file, redir) < 0)
-		cleanup_child_and_exit(1, shell);
+		cleanup_child_close_fd_exit(1, shell);
 	if (shell->commands->output_file && \
 		handle_output_file(shell->commands->output_file,
 			shell->commands->append_mode, redir) < 0)
-		cleanup_child_and_exit(1, shell);
+		cleanup_child_close_fd_exit(1, shell);
 	if (redir->stdin != -1)
 		dup2(redir->stdin, STDIN_FILENO);
 	if (redir->stdout != -1)

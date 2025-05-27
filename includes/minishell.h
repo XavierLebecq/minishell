@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/26 09:40:02 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/27 17:04:28 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -200,16 +200,13 @@ int			close_all_pipes_and_free(int **pipes, int nb_pipes);
 int			init_pipes_and_fork(int **pipes,
 				int nb_pipes, t_shell *shell, pid_t *last_pid);
 void		free_pipes_array(int **pipes, int nb_pipes);
-void		wait_all_children(int nb_cmds, t_command *cmds, t_shell *shell,
-				pid_t last_pid);
+void		wait_all_children(int nb_cmds, t_command *cmds, pid_t last_pid);
 int			get_command_count(t_command *cmd_list);
 void		ft_colon(t_command *cmd, t_shell *shell);
 void		ft_exclamation(t_command *cmd, t_shell *shell);
-int			parse_redirection(t_command *cmd, t_token **tmp, t_shell *shell,
-				t_command *cmd_list);
-int			parse_error_token(t_token *tmp, t_command *cmd_list,
-				t_shell *shell);
-int			parse_pipe(t_command **cur, t_token **tmp, t_shell *shell);
+int			parse_redirection(t_command *cmd, t_token **tmp, t_shell *shell);
+int			parse_error_token(t_token *tmp, t_shell *shell);
+int			parse_pipe(t_command **cur, t_token **tmp);
 void		add_argument_or_cmd_name(t_command *cmd, const char *value,
 				t_shell *shell);
 void		execute(t_shell *shell);
@@ -254,7 +251,7 @@ void		handle_no_leading_space(char *buffer, t_shell *shell,
 				t_expand_helper *exp);
 void		handle_middle_and_end(char *buffer, t_shell *shell,
 				t_expand_helper *exp, bool is_space_end);
-void		cleanup_child_and_exit(int exit_code, t_shell *shell);
+void		cleanup_child_close_fd_exit(int exit_code, t_shell *shell);
 int			is_builtin(char *name);
 void		handle_dup_pipes(int **pipes, int nb_pipes, int i, t_command *cmd);
 int			setup_redirections(t_command *cmd, t_redir *redir, t_shell *shell);
@@ -267,6 +264,7 @@ void		handle_no_permission(char *path, t_command *cmd, t_env **env_list, \
 t_token		*get_last_token(t_token *list);
 bool		contains_forbidden_chars(const char *value, char *bad_char);
 void		print_unexpected_token(t_shell *shell, t_env_items *env);
+void		cleanup_child_exit(int exit_code, t_shell *shell);
 
 # define TOKEN_BUFFER_SIZE 4000
 # define CLR_RESET "\033[0m"

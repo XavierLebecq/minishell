@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 22:32:12 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 16:38:15 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/27 15:36:08 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,13 +41,11 @@ int	create_file_if_needed(const char *filename, int append)
 	return (0);
 }
 
-int	parse_redirection(t_command *cmd, t_token **tmp, t_shell *shell,
-	t_command *cmd_list)
+int	parse_redirection(t_command *cmd, t_token **tmp, t_shell *shell)
 {
 	t_token	*next;
 	int		ret;
 
-	(void)cmd_list;
 	next = (*tmp)->next;
 	if (!next)
 	{
