@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 06:43:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 22:57:27 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/28 15:53:33 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@ void	child_procedure(t_command *cmd, t_shell *shell, t_command *cmd_list)
 	int	status;
 
 	status = cmd->exit_status;
-	close_all_fd();
 	if (!try_execute_builtin(cmd, shell))
 		execute_child_process(cmd, shell->env_list, shell);
 	if (shell->input)

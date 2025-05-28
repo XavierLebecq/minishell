@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/28 15:01:58 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/28 15:55:45 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -221,7 +221,6 @@ void		handle_multi_redirections(const char *input, int *i,
 char		*read_word(t_shell *shell);
 int			is_valid_number(const char *str);
 int			is_out_of_range(const char *str);
-int			close_all_fd(void);
 t_builtin	*get_builtins(void);
 int			is_empty_command(t_command *c);
 int			init_pipes(int nb_pipes, int ***pipes);
@@ -251,7 +250,6 @@ void		handle_no_leading_space(char *buffer, t_shell *shell,
 				t_expand_helper *exp);
 void		handle_middle_and_end(char *buffer, t_shell *shell,
 				t_expand_helper *exp, bool is_space_end);
-void		cleanup_child_close_fd_exit(int exit_code, t_shell *shell);
 int			is_builtin(char *name);
 void		handle_dup_pipes(int **pipes, int nb_pipes, int i, t_command *cmd);
 int			setup_redirections(t_command *cmd, t_redir *redir, t_shell *shell);

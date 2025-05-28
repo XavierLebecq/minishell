@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 19:10:54 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/27 17:03:40 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/28 15:55:20 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,21 +28,6 @@ int	is_builtin(char *name)
 		i++;
 	}
 	return (0);
-}
-
-void	cleanup_child_close_fd_exit(int exit_code, t_shell *shell)
-{
-	if (shell->env_list)
-		free_env_list(&shell->env_list);
-	if (shell->commands)
-		free_command_list(shell->commands);
-	if (shell->input)
-	{
-		free(shell->input);
-		shell->input = NULL;
-	}
-	close_all_fd();
-	exit(exit_code);
 }
 
 void	cleanup_child_exit(int exit_code, t_shell *shell)

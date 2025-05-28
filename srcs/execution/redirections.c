@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 11:04:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/28 15:00:09 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/28 15:56:06 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,6 @@ int	handle_heredoc(const char *delim, t_redir *redir,
 	if (redir->stdin != -1)
 		close(redir->stdin);
 	dup2(fds[0], STDIN_FILENO);
-	//redir->stdin = fds[0];
 	close(fds[0]);
 	return (0);
 }
@@ -106,6 +105,5 @@ int	handle_output_file(const char *filename, int append, t_redir *redir)
 	if (redir->stdout != -1)
 		close(redir->stdout);
 	redir->stdout = fd;
-	printf("fd = %d\n", fd);
 	return (0);
 }
