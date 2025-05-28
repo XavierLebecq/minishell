@@ -6,16 +6,17 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 02:55:34 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/27 15:33:36 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/28 19:42:46 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include "minishell.h"
 
 int	is_empty_command(t_command *c)
 {
 	return (c && !c->cmd_name && !c->input_file && !c->output_file
-		&& !c->heredoc_delim && !c->next);
+		&& !c->heredoc_delim[0] && !c->next);
 }
 
 t_command	*init_command(void)
@@ -31,7 +32,7 @@ t_command	*init_command(void)
 	cmd->output_file = NULL;
 	cmd->pipe = 0;
 	cmd->append_mode = 0;
-	cmd->heredoc_delim = NULL;
+	ft_bzero(cmd->heredoc_delim, sizeof(cmd->heredoc_delim));
 	cmd->error_pipe = 0;
 	cmd->next = NULL;
 	cmd->exit_status = 0;

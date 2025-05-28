@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 23:06:57 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/27 16:30:52 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/28 19:43:01 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int	parse_pipe(t_command **cur, t_token **tmp)
 	next = NULL;
 	pipeval = (*tmp)->value;
 	if (!(*cur)->cmd_name && !(*cur)->input_file && !(*cur)->output_file
-		&& !(*cur)->heredoc_delim)
+		&& !(*cur)->heredoc_delim[0])
 	{
 		handle_pipe_error_no_cmd(pipeval);
 		return (0);

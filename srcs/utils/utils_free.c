@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/24 19:02:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 18:45:08 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/28 19:45:38 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,9 @@ void	free_command_list(t_command *cmd)
 			free(cmd->input_file);
 		if (cmd->output_file)
 			free(cmd->output_file);
-		if (cmd->heredoc_delim)
-			free(cmd->heredoc_delim);
+		i = 0;
+		while (cmd->heredoc_delim[i] && i < MAX_HEREDOC)
+			free(cmd->heredoc_delim[i++]);
 		free(cmd);
 		cmd = next;
 	}

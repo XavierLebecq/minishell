@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   debug.c                                            :+:      :+:    :+:   */
+/*   .debug.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 09:32:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/01 18:46:02 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/28 19:48:01 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,8 @@ void	print_command_list(t_command *cmd)
 
 		printf("%sinput_file    : %s%s\n%s", CLR_YELLOW, CLR_GOLD, cmd->input_file ? cmd->input_file : "Default", CLR_RESET);
 		printf("%soutput_file   : %s%s\n%s", CLR_YELLOW, CLR_GOLD, cmd->output_file ? cmd->output_file : "Default", CLR_RESET);
-		printf("%sheredoc_delim : %s%s\n%s", CLR_YELLOW, CLR_GOLD, cmd->heredoc_delim ? cmd->heredoc_delim : "Default", CLR_RESET);
+		for (int i = 0; i < MAX_HEREDOC && cmd->heredoc_delim[i]; i++)
+			printf("%sheredoc [% 3d] : %s%s\n%s", CLR_YELLOW, i, CLR_GOLD, cmd->heredoc_delim[i], CLR_RESET);
 		printf("%spipe          : %s%d\n%s", CLR_YELLOW, CLR_GOLD, cmd->pipe, CLR_RESET);
 		printf("%sappend_mode   : %s%d\n%s", CLR_YELLOW, CLR_GOLD, cmd->append_mode, CLR_RESET);
 		printf("%serror_pipe    : %s%d\n%s", CLR_YELLOW, CLR_GOLD, cmd->error_pipe, CLR_RESET);
