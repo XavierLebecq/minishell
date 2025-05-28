@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 20:55:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/28 12:41:23 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/28 14:29:42 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,8 @@ int	redirects_and_heredoc(t_command *cmd, t_redir *fd, t_shell *shell)
 	if (cmd->output_file
 		&& handle_output_file(cmd->output_file, cmd->append_mode, fd) < 0)
 		return (-1);
+	if (fd->stdout != -1)
+		close(fd->stdout);
 	return (0);
 }
 
