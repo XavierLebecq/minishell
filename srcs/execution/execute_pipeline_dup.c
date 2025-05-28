@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 06:43:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/28 15:53:33 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/28 16:28:54 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,10 @@ static int	fork_all_children(t_shell *shell, t_pipe *pipe_s, pid_t *last_pid)
 		}
 		if (pid == 0)
 			run_child_process(current, shell, &redir, pipe_s);
+		if (redir.stdin != -1)
+			close(redir.stdin);
+		if (redir.stdout != -1)
+			close(redir.stdout);
 		*last_pid = pid;
 		current = current->next;
 		pipe_s->index++;
