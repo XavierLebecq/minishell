@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/26 09:40:02 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/28 19:30:21 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,8 @@
 # include <stdbool.h>
 # include <limits.h>
 # include "libft.h"
+
+#define MAX_HEREDOC 128
 
 extern volatile sig_atomic_t	g_signal;
 
@@ -45,7 +47,7 @@ typedef struct s_command
 	char				*output_file;
 	int					pipe;
 	int					append_mode;
-	char				*heredoc_delim;
+	char				*heredoc_delim[MAX_HEREDOC];
 	int					error_pipe;
 	struct s_command	*next;
 	unsigned char		exit_status;

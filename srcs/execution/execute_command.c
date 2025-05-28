@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 22:55:15 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/28 19:27:16 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,12 @@
 static void	execute_in_child(t_shell *shell, t_redir *redir)
 {
 	int	status;
+	char **delims;
 
-	if (shell->commands->heredoc_delim && \
-			handle_heredoc(shell->commands->heredoc_delim, redir,
-			shell->commands, shell) < 0)
-		cleanup_child_and_exit(1, shell);
+	delims = shell->commands->heredoc_delim;
+	while (*delims)
+		if (handle_heredoc(*(delims++), redir, shell->commands, shell) < 0)
+			cleanup_child_and_exit(1, shell);
 	if (shell->commands->input_file && handle_input_file \
 		(shell->commands->input_file, redir) < 0)
 		cleanup_child_and_exit(1, shell);
@@ -76,7 +77,7 @@ static bool	is_builtin_simple(t_command *cmd)
 		&& cmd->pipe == 0
 		&& !cmd->input_file
 		&& !cmd->output_file
-		&& !cmd->heredoc_delim);
+		&& !cmd->heredoc_delim[0]);
 }
 
 int	execute_command(t_shell *shell)

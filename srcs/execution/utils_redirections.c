@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 20:55:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/21 21:48:27 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/28 19:24:33 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	handle_dup_pipes(int **pipes, int nb_pipes, int i, t_command *cmd)
 {
-	if (i > 0 && cmd->input_file == NULL && cmd->heredoc_delim == NULL)
+	if (i > 0 && cmd->input_file == NULL && cmd->heredoc_delim[0] == NULL)
 	{
 		if (dup2(pipes[i - 1][0], STDIN_FILENO) < 0)
 			perror("dup2 in");
@@ -30,9 +30,13 @@ void	handle_dup_pipes(int **pipes, int nb_pipes, int i, t_command *cmd)
 
 int	redirects_and_heredoc(t_command *cmd, t_redir *fd, t_shell *shell)
 {
-	if (cmd->heredoc_delim && handle_heredoc(cmd->heredoc_delim, fd, cmd,
-			shell) < 0)
-		return (-1);
+	char **delims;
+
+	delims = cmd->heredoc_delim;
+
+	while (*delims)
+		if (handle_heredoc(*(delims++), fd, cmd, shell) < 0)
+			return (-1);
 	if (cmd->input_file && handle_input_file(cmd->input_file, fd) < 0)
 		return (-1);
 	if (cmd->output_file

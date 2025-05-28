@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/05 15:20:25 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/25 17:59:10 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/28 19:30:06 by maiboyer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,7 @@ int	parse_redir_assign(t_command *cmd, t_token *tmp, t_token *next,
 		t_shell *shell)
 {
 	char	*expanded;
+	int		heredoc_count;
 
 	expanded = expand_dollars_in_string(NULL, next->value);
 	if (!shell->tokens->quoted && expanded && ft_strchr(expanded, ' '))
@@ -74,8 +75,16 @@ int	parse_redir_assign(t_command *cmd, t_token *tmp, t_token *next,
 		return (handle_redir_in(cmd, expanded));
 	if (tmp->type == TOK_HEREDOC)
 	{
-		free(cmd->heredoc_delim);
-		cmd->heredoc_delim = ft_strdup(expanded);
+		heredoc_count = 0;
+		while (cmd->heredoc_delim[heredoc_count] != NULL && heredoc_count < MAX_HEREDOC)
+			heredoc_count++;
+		if (cmd->heredoc_delim[heredoc_count] != NULL)
+		{
+			ft_putstr_fd("bash: too many heredoc", STDERR_FILENO);
+			cmd->exit_status = 1;
+			return (free(expanded), 0);
+		}
+		cmd->heredoc_delim[heredoc_count] = ft_strdup(expanded);
 	}
 	free(expanded);
 	return (1);
