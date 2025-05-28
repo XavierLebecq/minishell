@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 10:38:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/28 19:49:53 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/05/28 22:04:24 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,6 @@ static void	handle_empty_cmd_name(t_command *cmd, t_env *env_list, \
 	exit_code = 0;
 	redir.stdin = -1;
 	redir.stdout = -1;
-
 	delim = cmd->heredoc_delim;
 	while (*delim)
 		if (handle_heredoc(*(delim++), &redir, cmd, shell) < 0)

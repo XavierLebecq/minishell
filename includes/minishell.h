@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/28 19:41:29 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/05/28 23:06:04 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@
 # include <limits.h>
 # include "libft.h"
 
-#define MAX_HEREDOC 128
+# define MAX_HEREDOC 128
 
 extern volatile sig_atomic_t	g_signal;
 
@@ -47,7 +47,7 @@ typedef struct s_command
 	char				*output_file;
 	int					pipe;
 	int					append_mode;
-	char				*heredoc_delim[128];
+	char				*heredoc_delim[MAX_HEREDOC];
 	int					error_pipe;
 	struct s_command	*next;
 	unsigned char		exit_status;
@@ -265,6 +265,7 @@ t_token		*get_last_token(t_token *list);
 bool		contains_forbidden_chars(const char *value, char *bad_char);
 void		print_unexpected_token(t_shell *shell, t_env_items *env);
 void		cleanup_child_exit(int exit_code, t_shell *shell);
+void		dup2_in_child_single_command(t_redir *redir);
 
 # define TOKEN_BUFFER_SIZE 4000
 # define CLR_RESET "\033[0m"

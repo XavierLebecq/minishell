@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/05/28 15:51:27 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/05/28 23:04:49 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -99,7 +99,8 @@ SRC_EXEC = \
 	execution/multiline_input.c \
 	execution/execute_pipeline_dup.c \
 	execution/utils_redirections.c \
-	execution/child_process2.c
+	execution/child_process2.c \
+	execution/dup2.c
 
 SRC_FILES = \
 	$(MAIN_FILE) \

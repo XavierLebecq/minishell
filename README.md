@@ -6,5 +6,5 @@ Minishell is a project from École 42 that involves creating a simplified versio
 
 ## Authors
 
--  **anstuder**
+-  **rparodi**
 -  **xlebecq**
