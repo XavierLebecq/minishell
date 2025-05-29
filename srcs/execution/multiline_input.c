@@ -6,11 +6,12 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 02:20:43 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/19 22:12:16 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/29 15:13:25 by rparodi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+#include "readline/readline.h"
 
 int	quotes_are_closed(const char *str)
 {
@@ -55,9 +56,11 @@ static char	*append_multiline_input_loop(char *full_input)
 
 	prompt = NULL;
 	line = NULL;
-	if (!quotes_are_closed(full_input))
+	if (g_signal == 2 || !quotes_are_closed(full_input))
 		prompt = ft_strdup("> ");
 	line = readline(prompt);
+	if (!line)
+		return NULL;
 	free(prompt);
 	return (line);
 }
@@ -72,9 +75,9 @@ static char	*append_multiline_input(char *full_input)
 	while (!quotes_are_closed(full_input))
 	{
 		line = append_multiline_input_loop(full_input);
-		if (!line)
+		if (g_signal == 2 || !line)
 			break ;
-		if (*line)
+		if (ft_strlen(line) != 0 && *line)
 			add_history(line);
 		new_full = join_lines(full_input, line);
 		free(line);
@@ -87,7 +90,10 @@ char	*read_multiline_if_needed(char *initial_input)
 {
 	char	*full_input;
 
+	rl_getc_function = getc;
+	signal(SIGINT, &handle_subreadline);
 	full_input = NULL;
 	full_input = append_multiline_input(initial_input);
+	setup_signals();
 	return (full_input);
 }

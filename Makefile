@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/05/28 23:04:49 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/05/29 14:09:34 by rparodi          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -143,8 +143,7 @@ run: all
 	@echo "$(GREEN)Starting $(NAME)...$(RESET)"
 	./$(NAME)
 
-valgrind:
-	@$(MAKE) fclean
+valgrind: fclean
 	@$(MAKE) CFLAGS="$(CFLAGS) -g3"
 	@valgrind --suppressions=./tests/readline_leaks_supp.txt --leak-check=full \
 	--show-leak-kinds=all --track-fds=yes --track-origins=yes \
