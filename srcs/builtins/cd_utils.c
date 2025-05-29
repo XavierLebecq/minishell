@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/05 13:36:59 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/25 17:28:48 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/29 15:31:11 by rparodi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ static char	*check_home(t_shell *shell)
 		return (NULL);
 	}
 	if (*val == '\0')
-		return (ft_strdup("."));
+		return (NULL);
 	return (val);
 }
 
