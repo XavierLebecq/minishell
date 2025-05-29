@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 23:06:57 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/29 00:33:59 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/30 01:00:32 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,8 @@ static void	handle_pipe_error_no_cmd(char *pipeval)
 
 static int	handle_pipe_error_next(t_token *next, char *pipeval)
 {
-	ft_putstr_fd("minishell: syntax error near unexpected token `", STDERR_FILENO);
+	ft_putstr_fd("minishell: syntax error near unexpected token `",
+		STDERR_FILENO);
 	if (next)
 		ft_putstr_fd(next->value, STDERR_FILENO);
 	else

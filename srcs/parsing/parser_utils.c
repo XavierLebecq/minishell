@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 02:55:34 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/29 00:31:51 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/30 00:59:49 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,8 @@ int	parse_error_token(t_token *tmp, t_shell *shell)
 {
 	shell->exit_status = 2;
 	if (ft_strcmp(tmp->value, "<>") == 0)
-		ft_putstr_fd("minishell: syntax error near unexpected token `newline'\n",
+		ft_putstr_fd
+			("minishell: syntax error near unexpected token `newline'\n",
 			STDERR_FILENO);
 	else
 	{
