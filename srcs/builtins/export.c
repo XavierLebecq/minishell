@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 22:10:25 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/25 17:21:26 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/29 12:08:14 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ static	void	handle_no_arg(t_command *cmd, t_shell *shell)
 	cmd->exit_status = 0;
 }
 
-static void	process_export_arg(const char *arg, t_shell *shell, int *err)
+static void	process_export_arg(const char *arg, t_shell *shell)
 {
 	char	*str_found;
 
@@ -71,7 +71,7 @@ static void	process_export_arg(const char *arg, t_shell *shell, int *err)
 		str_found = (char *)arg;
 		ft_putstr_fd(str_found, STDERR_FILENO);
 		ft_putstr_fd("': not a valid identifier\n", STDERR_FILENO);
-		*err = 1;
+		shell->commands->exit_status = 1;
 		return ;
 	}
 	str_found = ft_strnstr(arg, "+=", ft_strlen(arg));
@@ -92,10 +92,8 @@ static void	process_export_arg(const char *arg, t_shell *shell, int *err)
 void	ft_export(t_command *cmd, t_shell *shell)
 {
 	int		i;
-	int		err;
 
 	i = 1;
-	err = 0;
 	if (!cmd->args[1])
 	{
 		handle_no_arg(cmd, shell);
@@ -103,8 +101,7 @@ void	ft_export(t_command *cmd, t_shell *shell)
 	}
 	while (cmd->args[i])
 	{
-		process_export_arg(cmd->args[i], shell, &err);
+		process_export_arg(cmd->args[i], shell);
 		i++;
 	}
-	cmd->exit_status = err;
 }

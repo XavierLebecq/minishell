@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/26 09:37:39 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/26 09:40:43 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/29 11:53:25 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	print_unexpected_token(t_shell *shell, t_env_items *env)
 		STDERR_FILENO);
 	ft_putchar_fd(env->bad_char, STDERR_FILENO);
 	ft_putstr_fd("'\n", STDERR_FILENO);
-	shell->exit_status = 2;
+	shell->commands->exit_status = 2;
 	free(env->key);
 	free(env->value);
 }
