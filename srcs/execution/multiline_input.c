@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 02:20:43 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/29 15:13:25 by rparodi          ###   ########.fr       */
+/*   Updated: 2025/05/29 15:36:05 by rparodi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,8 +59,10 @@ static char	*append_multiline_input_loop(char *full_input)
 	if (g_signal == 2 || !quotes_are_closed(full_input))
 		prompt = ft_strdup("> ");
 	line = readline(prompt);
-	if (!line)
-		return NULL;
+	if (!line) {
+		free(prompt);
+		return (NULL);
+	}
 	free(prompt);
 	return (line);
 }
