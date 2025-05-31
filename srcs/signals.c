@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 11:10:46 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/31 13:20:35 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/31 16:58:59 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@ void	handle_sigint(int sig)
 	rl_on_new_line();
 	rl_replace_line("", 0);
 	rl_redisplay();
-	rl_done = 1;
 }
 
 void	handle_subreadline(int sig)

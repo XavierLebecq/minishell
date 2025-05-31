@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 11:04:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/31 13:33:04 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/31 16:40:08 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static int	open_heredoc_pipe(int *fds)
 	return (0);
 }
 
-static void	process_heredoc_input(int *fds, const char *delim,
+static int	process_heredoc_input(int *fds, const char *delim,
 	t_command *cmd, t_shell *shell)
 {
 	char	*line;
@@ -32,8 +32,14 @@ static void	process_heredoc_input(int *fds, const char *delim,
 	while (1)
 	{
 		line = readline("> ");
-		if (!line)
-			break ;
+		if (!line || g_signal == 2)
+		{
+			free(line);
+			close(fds[1]);
+			close(fds[0]);
+			setup_signals();
+			return (-1);
+		}
 		if (ft_strcmp(line, delim) == 0)
 		{
 			free(line);
@@ -48,6 +54,7 @@ static void	process_heredoc_input(int *fds, const char *delim,
 		free(line);
 	}
 	setup_signals();
+	return (0);
 }
 
 int	handle_heredoc(const char *delim, t_redir *redir,
@@ -59,7 +66,8 @@ int	handle_heredoc(const char *delim, t_redir *redir,
 		return (0);
 	if (open_heredoc_pipe(fds) < 0)
 		return (-1);
-	process_heredoc_input(fds, delim, cmd, shell);
+	if (process_heredoc_input(fds, delim, cmd, shell) < 0)
+		return (-1);
 	close(fds[1]);
 	if (redir->stdin != -1)
 		close(redir->stdin);
