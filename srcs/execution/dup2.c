@@ -1,30 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   close_fd.c                                         :+:      :+:    :+:   */
+/*   dup2.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/03/25 02:53:17 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/24 13:56:34 by xlebecq          ###   ########.fr       */
+/*   Created: 2025/05/28 23:03:33 by xlebecq           #+#    #+#             */
+/*   Updated: 2025/05/28 23:06:34 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	close_all_fd(void)
+void	dup2_in_child_single_command(t_redir *redir)
 {
-	int	i;
-	int	ret;
-
-	i = 3;
-	while (i < 1024)
+	if (redir->stdin != -1)
 	{
-		ret = close(i);
-		if (ret == -1)
-			i++;
-		else
-			i++;
+		dup2(redir->stdin, STDIN_FILENO);
+		close(redir->stdin);
 	}
-	return (0);
+	if (redir->stdout != -1)
+	{
+		dup2(redir->stdout, STDOUT_FILENO);
+		close(redir->stdout);
+	}
 }

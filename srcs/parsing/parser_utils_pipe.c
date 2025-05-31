@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 23:06:57 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/28 19:25:18 by maiboyer         ###   ########.fr       */
+/*   Updated: 2025/05/31 13:43:03 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,16 @@
 
 static void	handle_pipe_error_no_cmd(char *pipeval)
 {
-	ft_putstr_fd("bash: syntax error near unexpected token `", STDERR_FILENO);
+	ft_putstr_fd("minishell: syntax error near unexpected token `",
+		STDERR_FILENO);
 	ft_putstr_fd(pipeval, STDERR_FILENO);
 	ft_putstr_fd("'\n", STDERR_FILENO);
 }
 
 static int	handle_pipe_error_next(t_token *next, char *pipeval)
 {
-	ft_putstr_fd("bash: syntax error near unexpected token `", STDERR_FILENO);
+	ft_putstr_fd("minishell: syntax error near unexpected token `",
+		STDERR_FILENO);
 	if (next)
 		ft_putstr_fd(next->value, STDERR_FILENO);
 	else
@@ -30,12 +32,11 @@ static int	handle_pipe_error_next(t_token *next, char *pipeval)
 	return (0);
 }
 
-int	parse_pipe(t_command **cur, t_token **tmp, t_shell *shell)
+int	parse_pipe(t_command **cur, t_token **tmp)
 {
 	t_token	*next;
 	char	*pipeval;
 
-	(void)shell;
 	next = NULL;
 	pipeval = (*tmp)->value;
 	if (!(*cur)->cmd_name && !(*cur)->input_file && !(*cur)->output_file

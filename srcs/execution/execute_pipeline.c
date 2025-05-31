@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 12:10:18 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/13 02:15:15 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/29 11:56:16 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ static int	handle_multi_command(t_shell *shell, int nb_cmds)
 		return (-1);
 	}
 	close_all_pipes(pipes, nb_pipes);
-	wait_all_children(nb_cmds, shell->commands, shell, last_pid);
+	wait_all_children(nb_cmds, shell->commands, last_pid);
 	free_pipes_array(pipes, nb_pipes);
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 19:10:54 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/14 20:50:20 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/28 15:55:20 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	is_builtin(char *name)
 	return (0);
 }
 
-void	cleanup_child_and_exit(int exit_code, t_shell *shell)
+void	cleanup_child_exit(int exit_code, t_shell *shell)
 {
 	if (shell->env_list)
 		free_env_list(&shell->env_list);
@@ -41,7 +41,6 @@ void	cleanup_child_and_exit(int exit_code, t_shell *shell)
 		free(shell->input);
 		shell->input = NULL;
 	}
-	close_all_fd();
 	exit(exit_code);
 }
 
@@ -86,8 +85,7 @@ static void	handle_signal_status(int status, pid_t pid, t_command *cmd, \
 	}
 }
 
-void	wait_all_children(int nb_cmds, t_command *cmd_list, t_shell *shell,
-	pid_t last_pid)
+void	wait_all_children(int nb_cmds, t_command *cmd_list, pid_t last_pid)
 {
 	int				i;
 	int				status;
@@ -100,7 +98,6 @@ void	wait_all_children(int nb_cmds, t_command *cmd_list, t_shell *shell,
 	sigint_occurred = false;
 	flags.last_pid = last_pid;
 	flags.sigint_occurred = &sigint_occurred;
-	(void)shell;
 	while (i < nb_cmds)
 	{
 		pid = wait(&status);

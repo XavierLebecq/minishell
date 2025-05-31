@@ -6,21 +6,20 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 17:17:47 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 17:10:51 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/27 16:31:04 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static int	parse_one_token_part2(t_token **ptmp, t_command **cur, t_shell *s,
-	t_command *cmd_list)
+static int	parse_one_token_part2(t_token **ptmp, t_command **cur, t_shell *s)
 {
 	if ((*ptmp)->type == TOK_REDIR_OUT
 		|| (*ptmp)->type == TOK_APPEND
 		|| (*ptmp)->type == TOK_REDIR_IN
 		|| (*ptmp)->type == TOK_HEREDOC)
 	{
-		if (!parse_redirection(*cur, ptmp, s, cmd_list))
+		if (!parse_redirection(*cur, ptmp, s))
 			return (0);
 		if ((*ptmp)->next)
 			*ptmp = (*ptmp)->next;
@@ -28,11 +27,10 @@ static int	parse_one_token_part2(t_token **ptmp, t_command **cur, t_shell *s,
 	return (1);
 }
 
-static int	parse_one_token(t_token **ptmp, t_command **cur, t_command *lst,
-		t_shell *s)
+static int	parse_one_token(t_token **ptmp, t_command **cur, t_shell *s)
 {
 	if ((*ptmp)->type == TOK_ERROR)
-		return (parse_error_token((*ptmp), lst, s));
+		return (parse_error_token((*ptmp), s));
 	if ((*ptmp)->type == TOK_WORD)
 	{
 		add_argument_or_cmd_name(*cur, (*ptmp)->value, s);
@@ -40,11 +38,11 @@ static int	parse_one_token(t_token **ptmp, t_command **cur, t_command *lst,
 	}
 	if ((*ptmp)->type == TOK_PIPE)
 	{
-		if (!parse_pipe(cur, ptmp, s))
+		if (!parse_pipe(cur, ptmp))
 			return (0);
 		return (1);
 	}
-	return (parse_one_token_part2(ptmp, cur, s, lst));
+	return (parse_one_token_part2(ptmp, cur, s));
 }
 
 t_command	*parser(t_shell *shell)
@@ -59,7 +57,7 @@ t_command	*parser(t_shell *shell)
 	tmp = shell->tokens;
 	while (tmp)
 	{
-		ok = parse_one_token(&tmp, &cur, cmd_list, shell);
+		ok = parse_one_token(&tmp, &cur, shell);
 		if (!ok)
 		{
 			shell->exit_status = 2;

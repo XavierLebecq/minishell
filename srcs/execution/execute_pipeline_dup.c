@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 06:43:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/19 22:57:27 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/29 00:10:50 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@ void	child_procedure(t_command *cmd, t_shell *shell, t_command *cmd_list)
 	int	status;
 
 	status = cmd->exit_status;
-	close_all_fd();
 	if (!try_execute_builtin(cmd, shell))
 		execute_child_process(cmd, shell->env_list, shell);
 	if (shell->input)
@@ -47,31 +46,49 @@ static void	run_child_process(t_command *cmd, t_shell *shell, t_redir *redir, \
 	child_procedure(cmd, shell, shell->commands);
 }
 
+static int	handle_child_fork(t_shell *shell, t_pipe *pipe_s,
+				t_command *current, pid_t *last_pid)
+{
+	t_redir	redir;
+	pid_t	pid;
+
+	if (setup_redirections(current, &redir, shell) < 0)
+		return (1);
+	pid = fork();
+	if (pid < 0)
+	{
+		perror("fork");
+		close_all_pipes_and_free(pipe_s->pipes, pipe_s->nb_pipes);
+		return (-1);
+	}
+	if (pid == 0)
+		run_child_process(current, shell, &redir, pipe_s);
+	if (redir.stdin != -1)
+		close(redir.stdin);
+	if (redir.stdout != -1)
+		close(redir.stdout);
+	*last_pid = pid;
+	pipe_s->index++;
+	return (0);
+}
+
 static int	fork_all_children(t_shell *shell, t_pipe *pipe_s, pid_t *last_pid)
 {
 	t_command	*current;
-	t_redir		redir;
-	pid_t		pid;
+	int			ret;
 
 	current = shell->commands;
 	while (current)
 	{
-		if (setup_redirections(current, &redir, shell) < 0)
+		ret = handle_child_fork(shell, pipe_s, current, last_pid);
+		if (ret == -1)
+			return (-1);
+		if (ret == 1)
 		{
 			current = current->next;
 			continue ;
 		}
-		pid = fork();
-		if (pid < 0)
-		{
-			perror("fork");
-			return (close_all_pipes_and_free(pipe_s->pipes, pipe_s->nb_pipes));
-		}
-		if (pid == 0)
-			run_child_process(current, shell, &redir, pipe_s);
-		*last_pid = pid;
 		current = current->next;
-		pipe_s->index++;
 	}
 	return (0);
 }

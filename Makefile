@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/05/26 09:44:29 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/05/31 13:38:24 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -35,7 +35,11 @@ MAIN_FILE = \
 SRC_UTILS = \
 	utils/utils.c \
 	utils/utils_free.c \
+<<<<<<< HEAD
 	utils/close_fd.c \
+=======
+	.debug.c \
+>>>>>>> temp
 	signals.c
 
 SRC_ENV = \
@@ -99,7 +103,8 @@ SRC_EXEC = \
 	execution/multiline_input.c \
 	execution/execute_pipeline_dup.c \
 	execution/utils_redirections.c \
-	execution/child_process2.c
+	execution/child_process2.c \
+	execution/dup2.c
 
 SRC_FILES = \
 	$(MAIN_FILE) \
@@ -142,8 +147,7 @@ run: all
 	@echo "$(GREEN)Starting $(NAME)...$(RESET)"
 	./$(NAME)
 
-valgrind:
-	@$(MAKE) fclean
+valgrind: fclean
 	@$(MAKE) CFLAGS="$(CFLAGS) -g3"
 	@valgrind --suppressions=./tests/readline_leaks_supp.txt --leak-check=full \
 	--show-leak-kinds=all --track-fds=yes --track-origins=yes \

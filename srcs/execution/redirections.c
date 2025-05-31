@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 11:04:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/20 15:17:48 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/31 13:33:04 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ static void	process_heredoc_input(int *fds, const char *delim,
 	char	*line;
 	char	*expanded;
 
+	signal(SIGINT, &handle_subreadline);
 	while (1)
 	{
 		line = readline("> ");
@@ -46,6 +47,7 @@ static void	process_heredoc_input(int *fds, const char *delim,
 		}
 		free(line);
 	}
+	setup_signals();
 }
 
 int	handle_heredoc(const char *delim, t_redir *redir,
