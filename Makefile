@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/05/31 13:38:24 by xlebecq          ###   ########.fr        #
+#    Updated: 2025/05/31 13:44:33 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -35,11 +35,7 @@ MAIN_FILE = \
 SRC_UTILS = \
 	utils/utils.c \
 	utils/utils_free.c \
-<<<<<<< HEAD
-	utils/close_fd.c \
-=======
 	.debug.c \
->>>>>>> temp
 	signals.c
 
 SRC_ENV = \

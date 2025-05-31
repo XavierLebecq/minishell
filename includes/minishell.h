@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/31 13:39:17 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/31 13:44:59 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -265,11 +265,8 @@ void		handle_no_permission(char *path, t_command *cmd, t_env **env_list, \
 t_token		*get_last_token(t_token *list);
 bool		contains_forbidden_chars(const char *value, char *bad_char);
 void		print_unexpected_token(t_shell *shell, t_env_items *env);
-<<<<<<< HEAD
-=======
 void		cleanup_child_exit(int exit_code, t_shell *shell);
 void		dup2_in_child_single_command(t_redir *redir);
->>>>>>> temp
 
 # define TOKEN_BUFFER_SIZE 4000
 # define CLR_RESET "\033[0m"
