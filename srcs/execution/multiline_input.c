@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 02:20:43 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/30 00:59:04 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/05/31 13:15:11 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,6 @@ char	*read_multiline_if_needed(char *initial_input)
 {
 	char	*full_input;
 
-	rl_getc_function = getc;
 	signal(SIGINT, &handle_subreadline);
 	full_input = NULL;
 	full_input = append_multiline_input(initial_input);
