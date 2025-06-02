@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 21:15:24 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/14 21:17:16 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/06/02 13:26:44 by rparodi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,4 +54,24 @@ void	handle_no_permission(char *path, t_command *cmd, t_env **env_list, \
 	free_env_list(env_list);
 	free_command_list(cmd);
 	exit(126);
+}
+
+int	init_pipes(int nb_pipes, int ***pipes)
+{
+	int	i;
+
+	*pipes = malloc(sizeof(int *) * nb_pipes);
+	if (!*pipes)
+		return (-1);
+	i = 0;
+	while (i < nb_pipes)
+	{
+		(*pipes)[i] = malloc(sizeof(int) * 2);
+		if (!(*pipes)[i])
+			return (close_all_pipes_and_free(*pipes, i));
+		if (pipe((*pipes)[i]) == -1)
+			return (close_all_pipes_and_free(*pipes, i));
+		i++;
+	}
+	return (0);
 }
