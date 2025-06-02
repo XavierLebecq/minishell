@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 08:13:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/06/01 23:21:49 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/06/02 13:31:32 by rparodi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,7 @@ static void	execute_in_child(t_shell *shell, t_redir *redir)
 	while (*delim)
 	{
 		if (handle_heredoc(*(delim++), redir, shell->commands, shell) < 0)
-		{
-			if (g_signal == 2)
-				cleanup_child_exit(130, shell);
-			else
-				cleanup_child_exit(1, shell);
-		}
+			exit_m_heredoc(shell);
 	}
 	if (shell->commands->input_file && handle_input_file \
 		(shell->commands->input_file, redir) < 0)

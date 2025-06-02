@@ -6,11 +6,19 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 16:50:23 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/04/17 17:38:25 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/06/02 13:32:22 by rparodi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+void	exit_m_heredoc(t_shell *shell)
+{
+	if (g_signal == 2)
+		cleanup_child_exit(130, shell);
+	else
+		cleanup_child_exit(1, shell);
+}
 
 int	is_valid_number(const char *str)
 {

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/06/01 23:20:12 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/06/02 13:32:35 by rparodi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -149,6 +149,7 @@ void		handle_sigquit(int sig);
 void		setup_signals(void);
 void		read_nquote_part(char *buffer, t_shell *shell,
 				int *empty_buffer, t_expand *expand);
+void		exit_m_heredoc(t_shell *shell);
 void		read_squoted_part(t_shell *shell, char *buffer);
 int			handle_input(const char *input, int *i, t_shell *shell);
 int			handle_prompt_iteration(const char *user, t_shell *shell);
