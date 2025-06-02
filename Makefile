@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 01:04:23 by xlebecq           #+#    #+#              #
-#    Updated: 2025/05/29 14:09:34 by rparodi          ###   ########.fr        #
+#    Updated: 2025/06/02 13:39:51 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -35,7 +35,6 @@ MAIN_FILE = \
 SRC_UTILS = \
 	utils/utils.c \
 	utils/utils_free.c \
-	.debug.c \
 	signals.c
 
 SRC_ENV = \
