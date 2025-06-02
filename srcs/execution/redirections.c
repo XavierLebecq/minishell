@@ -6,27 +6,25 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/25 11:04:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/31 16:40:08 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/06/01 23:19:09 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static int	open_heredoc_pipe(int *fds)
+static void	heredoc_expand(t_shell *shell, char *line, int *fds)
 {
-	if (pipe(fds) == -1)
-	{
-		perror("pipe");
-		return (-1);
-	}
-	return (0);
+	char	*expanded;
+
+	expanded = expand_dollars_in_string(shell, line);
+	ft_putendl_fd(expanded, fds[1]);
+	free(expanded);
 }
 
 static int	process_heredoc_input(int *fds, const char *delim,
 	t_command *cmd, t_shell *shell)
 {
 	char	*line;
-	char	*expanded;
 
 	signal(SIGINT, &handle_subreadline);
 	while (1)
@@ -34,10 +32,7 @@ static int	process_heredoc_input(int *fds, const char *delim,
 		line = readline("> ");
 		if (!line || g_signal == 2)
 		{
-			free(line);
-			close(fds[1]);
-			close(fds[0]);
-			setup_signals();
+			sigint_heredoc(line, fds);
 			return (-1);
 		}
 		if (ft_strcmp(line, delim) == 0)
@@ -46,11 +41,7 @@ static int	process_heredoc_input(int *fds, const char *delim,
 			break ;
 		}
 		if (cmd->cmd_name)
-		{
-			expanded = expand_dollars_in_string(shell, line);
-			ft_putendl_fd(expanded, fds[1]);
-			free(expanded);
-		}
+			heredoc_expand(shell, line, fds);
 		free(line);
 	}
 	setup_signals();

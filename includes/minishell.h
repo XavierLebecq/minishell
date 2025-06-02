@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 00:58:32 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/29 14:41:50 by rparodi          ###   ########.fr       */
+/*   Updated: 2025/06/01 23:20:12 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -267,6 +267,8 @@ bool		contains_forbidden_chars(const char *value, char *bad_char);
 void		print_unexpected_token(t_shell *shell, t_env_items *env);
 void		cleanup_child_exit(int exit_code, t_shell *shell);
 void		dup2_in_child_single_command(t_redir *redir);
+int			open_heredoc_pipe(int *fds);
+void		sigint_heredoc(char *line, int *fds);
 
 # define TOKEN_BUFFER_SIZE 4000
 # define CLR_RESET "\033[0m"

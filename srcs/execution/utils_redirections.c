@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 20:55:35 by xlebecq           #+#    #+#             */
-/*   Updated: 2025/05/28 22:05:29 by xlebecq          ###   ########.fr       */
+/*   Updated: 2025/06/01 23:19:03 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,4 +57,22 @@ int	setup_redirections(t_command *cmd, t_redir *redir, t_shell *shell)
 		return (-1);
 	}
 	return (0);
+}
+
+int	open_heredoc_pipe(int *fds)
+{
+	if (pipe(fds) == -1)
+	{
+		perror("pipe");
+		return (-1);
+	}
+	return (0);
+}
+
+void	sigint_heredoc(char *line, int *fds)
+{
+	free(line);
+	close(fds[1]);
+	close(fds[0]);
+	setup_signals();
 }
